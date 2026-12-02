@@ -64,8 +64,10 @@ async function suite(name, engine, options) {
       assert.equal(await notAligned.getAttribute("aria-pressed"), "true");
       await page.locator(".vigil-dashboard-selection-chip").filter({ hasText: /^Aligned: FC-/ }).waitFor({ state: "detached" });
       const failureRank = page.getByRole("list", { name: "Not aligned Fidelity Classes" }).getByRole("button").first();
+      const failureCount = Number(await failureRank.locator(".vigil-dashboard-failure-count").innerText());
       await failureRank.click();
       await page.locator(".vigil-dashboard-selection-chip").filter({ hasText: /^Not aligned: FC-/ }).waitFor();
+      await page.locator(".vigil-dashboard-filter-match-count").getByText(`${failureCount} matching case ${failureCount === 1 ? "file" : "files"}`, { exact: true }).waitFor();
       await page.getByRole("button", { name: "Remove fidelity class filter" }).click();
       const search = page.getByPlaceholder("Search Case Files…");
       const firstId = await page.locator(row).first().locator(".vigil-case-table-id").innerText();
