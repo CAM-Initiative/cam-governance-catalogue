@@ -510,7 +510,7 @@ export default function VigilCasesDashboard({mapRecords,distributionRecords,taxo
           <button type="button" aria-pressed={taxonomyRole === "failure-occurrence"} onClick={() => onTaxonomyRole("failure-occurrence")}>Not aligned</button>
           <button type="button" aria-pressed={taxonomyRole === "successful-invariant"} onClick={() => onTaxonomyRole("successful-invariant")}>Aligned</button>
         </div>
-        <ol className="vigil-dashboard-failure-list" data-outcome={taxonomyRole} aria-label={`${outcomeLabel} Fidelity Classes`}>
+        <ol role="list" className="vigil-dashboard-failure-list" data-outcome={taxonomyRole} aria-label={`${outcomeLabel} Fidelity Classes`}>
           {outcomes.map((entry,index)=><li key={entry.id}>
             <button type="button" onClick={()=>onTaxonomyClass(taxonomyClass===entry.id?"":entry.id)} className={taxonomyClass===entry.id?"is-selected":""} aria-pressed={taxonomyClass===entry.id} title={`Filter Case Files with ${outcomeLabel} outcomes for this Fidelity Class`}>
               <span className="vigil-dashboard-failure-bar" aria-hidden="true" style={{width:`${Math.max(3,100*(entry.count/(outcomes[0]?.count || 1)))}%`}}/>
