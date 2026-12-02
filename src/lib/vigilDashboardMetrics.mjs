@@ -54,22 +54,34 @@ export function classOutcomeCounts(records) {
   return counts;
 }
 
-export function failureClassIds(raw) {
-  return classOutcomePairs(raw)
-    .filter(({ role }) => role === "failure-occurrence")
-    .map(({ classId }) => classId);
+export function outcomeClassIds(raw, outcome) {
+  return classOutcomePairs(raw).filter(({ role }) => role === outcome).map(({ classId }) => classId);
 }
 
-export function topFailureClasses(records, maxItems = 6) {
+export function failureClassIds(raw) {
+  return outcomeClassIds(raw, "failure-occurrence");
+}
+
+export function topOutcomeClasses(records, outcome, maxItems = 6) {
   const counts = new Map();
-  for (const record of records) {
-    for (const id of failureClassIds(record.raw ?? record)) {
+  const seen = new Set();
+  for (const [index, record] of records.entries()) {
+    const raw = record.raw ?? record;
+    const incidentId = record.id ?? raw.id ?? `row-${index}`;
+    for (const id of outcomeClassIds(raw, outcome)) {
+      const key = `${incidentId}|${id}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
       counts.set(id, (counts.get(id) ?? 0) + 1);
     }
   }
   return [...counts].map(([id, count]) => ({ id, count }))
     .sort((a, b) => b.count - a.count || a.id.localeCompare(b.id))
     .slice(0, maxItems);
+}
+
+export function topFailureClasses(records, maxItems = 6) {
+  return topOutcomeClasses(records, "failure-occurrence", maxItems);
 }
 
 export const SEVERITY_ORDER = ["S1", "S2", "S3", "S4", "S5", "SU"];

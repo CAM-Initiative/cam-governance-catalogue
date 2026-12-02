@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const source = file => readFile(new URL(`../${file}`, import.meta.url), "utf8");
 import { globePosition, globeRotationForLongitude } from "../src/lib/vigilGlobeCoordinates.mjs";
-import { classOutcomePairs, classOutcomeCounts, failureClassIds, topFailureClasses, severityDistribution } from "../src/lib/vigilDashboardMetrics.mjs";
+import { classOutcomePairs, classOutcomeCounts, failureClassIds, topFailureClasses, outcomeClassIds, topOutcomeClasses, severityDistribution } from "../src/lib/vigilDashboardMetrics.mjs";
 import { donutSegmentAppearance } from "../src/lib/vigilDonutSelection.mjs";
 import { matchesClassificationSelection, toggleClassificationSelection } from "../src/lib/vigilClassificationFilter.mjs";
 import { INDEX_FACETS, NOT_INDEXED, indexFacetValues, indexFacetOptions, matchesIndexFacets, toggleIndexFacetSelection, facetOptionLabel } from "../src/lib/vigilIndexFacets.mjs";
@@ -680,7 +680,7 @@ test("Three insight widgets have a single icon-bearing title with no kicker", as
   const dashboard = await source("src/components/vigil/VigilCasesDashboard.tsx");
   assert.match(dashboard, /<h2 id="vigil-dashboard-geography"><Globe2 size=\{19\} aria-hidden="true" \/> Geographic Profile<\/h2>/);
   assert.match(dashboard, /<h2 id="vigil-dashboard-severity"><ShieldAlert size=\{19\} aria-hidden="true" \/> Harm Severity<\/h2>/);
-  assert.match(dashboard, /<h2 id="vigil-dashboard-failures"><Layers3 size=\{19\} aria-hidden="true" \/> Taxonomy Frequent Failures<\/h2>/);
+  assert.match(dashboard, /<h2 id="vigil-dashboard-failures"><Layers3 size=\{19\} aria-hidden="true" \/> Taxonomy Frequent Outcomes<\/h2>/);
   assert.doesNotMatch(dashboard, /vigil-dashboard-kicker|Jurisdiction coverage<\/h2>|Risk profile<\/span>|Most frequent failures<\/h2>/);
 });
 
@@ -706,14 +706,14 @@ test("Taxonomy ranking excludes its own active class so clicking a failure does 
   // while case results continue to use the selected-class intersection.
   assert.match(page, /const rankingBaseCases = useMemo\(\(\) => records\.filter/);
   assert.match(page, /const baseCases = useMemo\(\(\) => rankingBaseCases\.filter\(record =>/);
-  assert.match(page, /!failureClass \|\| failureClassIds\(record\.raw\)\.includes\(failureClass\)/);
+  assert.match(page, /!taxonomyClass \|\| outcomeClassIds\(record\.raw, taxonomyRole\)\.includes\(taxonomyClass\)/);
   assert.match(page, /const taxonomyRecords = useMemo\(\(\) => rankingBaseCases\.filter\(record =>/);
   assert.match(page, /matchesSelectedCountries\(countryByCase\.get\(record\.id\), jurisdictions\)/);
   assert.match(page, /!severity \|\| severityCode\(record\) === severity/);
   assert.match(page, /taxonomyRecords=\{taxonomyRecords\}/);
-  assert.match(dashboard, /topFailureClasses\(taxonomyRecords\)/);
+  assert.match(dashboard, /topOutcomeClasses\(taxonomyRecords,taxonomyRole\)/);
   assert.doesNotMatch(dashboard, /topFailureClasses\(filteredRecords\)/);
-  assert.match(dashboard, /aria-pressed=\{failureClass===entry\.id\}/);
+  assert.match(dashboard, /aria-pressed=\{taxonomyClass===entry\.id\}/);
   assert.match(dashboard, /Selecting a class filters the Case Files and other charts without reordering this list/);
 });
 
@@ -968,4 +968,27 @@ test("Dashboard information popups close accessibly and severity bars match the 
   assert.ok(chipCss.includes("background: hsl(40 92% 61%) !important;"));
   assert.ok(dashboard.includes('backgroundColor: "hsl(40 92% 61%)"'));
   assert.ok(dashboard.includes("stopColor={entry.color}"), "The donut remains colour-distinct");
+});
+
+test("taxonomy rankings and selection use the exact class and outcome, not the headline", () => {
+  const id = "VIGIL-FC-000025";
+  const other = "VIGIL-FC-000062";
+  const mixed = { id: "A", raw: { primary_classification: { class_id: id, classification_role: "failure-occurrence" },
+    secondary_classifications: [{ class_id: id, classification_role: "successful-invariant" }, { class_id: id, classification_role: "successful-invariant" }] } };
+  const boundary = { id: "B", raw: { primary_classification: { class_id: id, classification_role: "ambiguous-boundary" },
+    secondary_classifications: [{ class_id: other, classification_role: "successful-invariant" }] } };
+  const failure = { id: "C", raw: { primary_classification: { class_id: id, classification_role: "failure-occurrence" } } };
+  assert.deepEqual(topOutcomeClasses([mixed, mixed, boundary, failure], "successful-invariant"), [{ id, count: 1 }, { id: other, count: 1 }]);
+  assert.deepEqual(topOutcomeClasses([mixed, mixed, boundary, failure], "failure-occurrence"), [{ id, count: 2 }]);
+  assert.deepEqual([mixed, boundary, failure].filter(row => outcomeClassIds(row.raw, "successful-invariant").includes(id)).map(row => row.id), ["A"]);
+  assert.deepEqual([mixed, boundary, failure].filter(row => outcomeClassIds(row.raw, "failure-occurrence").includes(id)).map(row => row.id), ["A", "C"]);
+  assert.deepEqual(topOutcomeClasses([failure], "successful-invariant"), []);
+});
+test("switching taxonomy outcome clears only the selected class and keeps role explicit", async () => {
+  const [page, dashboard] = await Promise.all([source("src/pages/vigil-cases.tsx"), source("src/components/vigil/VigilCasesDashboard.tsx")]);
+  assert.ok(page.includes('useState<RankedOutcomeRole>("failure-occurrence")'));
+  assert.match(page, /if \(role === taxonomyRole\) return;\s*setTaxonomyClass\(""\);\s*setTaxonomyRole\(role\);/);
+  assert.ok(dashboard.includes('aria-label="Taxonomy alignment outcome"'));
+  assert.ok(dashboard.includes('aria-pressed={taxonomyRole === "successful-invariant"}'));
+  assert.ok(dashboard.includes('aria-pressed={taxonomyRole === "failure-occurrence"}'));
 });
