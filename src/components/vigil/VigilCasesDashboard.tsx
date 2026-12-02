@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState, type PointerEvent
 import { Globe2, HeartPulse, Layers3, ShieldAlert, X } from "lucide-react";
 import type { VigilIndexRecord } from "@/lib/vigilPresentation";
 import { loadFailureTaxonomy } from "@/lib/vigilFailureTaxonomy";
-import { topFailureClasses, severityDistribution } from "@/lib/vigilDashboardMetrics.mjs";
+import { topOutcomeClasses, severityDistribution, type RankedOutcomeRole } from "@/lib/vigilDashboardMetrics.mjs";
 import { harmTypeCounts } from "@/lib/vigilHarmDimensions.mjs";
 import { harmDimensions } from "@/lib/vigilHarmReference";
 import { donutSegmentAppearance } from "@/lib/vigilDonutSelection.mjs";
@@ -41,7 +41,7 @@ type Props = {
   mapRecords: VigilIndexRecord[];
   /** The donut follows all filters except the severity it can select. */
   distributionRecords: VigilIndexRecord[];
-  /** Failure rankings respect all filters except their own selected class. */
+  /** Outcome rankings respect all filters except their own selected class. */
   taxonomyRecords: VigilIndexRecord[];
   harmRecords: VigilIndexRecord[];
   harmById: Map<string, { pathway: string | null; dimensions: [string, string][] }>;
@@ -51,10 +51,12 @@ type Props = {
   onHarmType: (id: string) => void;
   severity: string;
   jurisdictions: string[];
-  failureClass: string;
+  taxonomyClass: string;
+  taxonomyRole: RankedOutcomeRole;
+  onTaxonomyRole: (role: RankedOutcomeRole) => void;
   onSeverity: (code: string) => void;
   onJurisdiction: (id: string) => void;
-  onFailureClass: (id: string) => void;
+  onTaxonomyClass: (id: string) => void;
   countryByCase: Map<string, string[]>;
   geographyAvailable: boolean;
   geographyNote: string;
@@ -371,7 +373,7 @@ function SeverityBars({ records, selected, onSelect }: { records: VigilIndexReco
   </div>;
 }
 
-export default function VigilCasesDashboard({mapRecords,distributionRecords,taxonomyRecords,harmRecords,harmById,harmAvailable,harmNote,harmType,onHarmType,severity,jurisdictions,failureClass,onSeverity,onJurisdiction,onFailureClass,countryByCase,geographyAvailable,geographyNote}: Props) {
+export default function VigilCasesDashboard({mapRecords,distributionRecords,taxonomyRecords,harmRecords,harmById,harmAvailable,harmNote,harmType,onHarmType,severity,jurisdictions,taxonomyClass,taxonomyRole,onTaxonomyRole,onSeverity,onJurisdiction,onTaxonomyClass,countryByCase,geographyAvailable,geographyNote}: Props) {
   const [classNames, setClassNames] = useState<Record<string,string>>({});
   const [severityChart, setSeverityChart] = useState<"bars" | "donut">("bars");
   const [showAllHarmTypes, setShowAllHarmTypes] = useState(false);
@@ -400,7 +402,8 @@ export default function VigilCasesDashboard({mapRecords,distributionRecords,taxo
     const regions = [...counts].flatMap(([id,count]) => { const c=byId.get(id);return c?[{...c,count}]:[]; }).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name));
     return {regions,unmapped,mapped:mapRecords.length-unmapped};
   }, [mapRecords,jurisdictionById]);
-  const failures = useMemo(()=>topFailureClasses(taxonomyRecords),[taxonomyRecords]);
+  const outcomes = useMemo(()=>topOutcomeClasses(taxonomyRecords,taxonomyRole),[taxonomyRecords,taxonomyRole]);
+  const outcomeLabel = taxonomyRole === "successful-invariant" ? "Aligned" : "Not aligned";
   const harmTypes = useMemo(() => harmTypeCounts(harmRecords, harmById, harmDimensions), [harmRecords, harmById]);
   const visibleHarmTypes = showAllHarmTypes ? harmTypes : harmTypes.slice(0, 6);
   const topHarmCount = harmTypes[0]?.count ?? 1;
@@ -495,24 +498,28 @@ export default function VigilCasesDashboard({mapRecords,distributionRecords,taxo
           </div>}
       </section>
       <section className="vigil-dashboard-panel vigil-dashboard-failures-panel" aria-labelledby="vigil-dashboard-failures">
-        <div className="vigil-dashboard-panel-heading"><h2 id="vigil-dashboard-failures"><Layers3 size={19} aria-hidden="true" /> Taxonomy Frequent Failures</h2></div>
+        <div className="vigil-dashboard-panel-heading"><h2 id="vigil-dashboard-failures"><Layers3 size={19} aria-hidden="true" /> Taxonomy Frequent Outcomes</h2></div>
         <details className="vigil-dashboard-panel-info">
           <summary aria-label="Taxonomy intelligence counts information" title="Taxonomy counts information">i</summary>
           <div className="vigil-dashboard-panel-info-body">
             <DashboardInfoClose label="taxonomy counts" />
-            <p>Rankings reflect the current search, severity, jurisdiction and metadata filters, but exclude the failure class you select here. Selecting a class filters the Case Files and other charts without reordering this list. Counts represent distinct Case Files, not mentions or evidence-source citations.</p>
+            <p>Rankings reflect the current search, severity, jurisdiction and metadata filters, but exclude the Fidelity Class you select here. Selecting a class filters the Case Files and other charts without reordering this list. Each ranking counts only the selected alignment outcome. A Case File can appear in both rankings when it has both outcomes for the same class. Counts represent distinct Case Files, not mentions or evidence-source citations.</p>
           </div>
         </details>
-        <ol className="vigil-dashboard-failure-list">
-          {failures.map((entry,index)=><li key={entry.id}>
-            <button type="button" onClick={()=>onFailureClass(failureClass===entry.id?"":entry.id)} className={failureClass===entry.id?"is-selected":""} aria-pressed={failureClass===entry.id} title="Filter case files by this failure class">
-              <span className="vigil-dashboard-failure-bar" aria-hidden="true" style={{width:`${Math.max(3,100*(entry.count/(failures[0]?.count || 1)))}%`}}/>
+        <div className="vigil-dashboard-severity-view-switch vigil-dashboard-taxonomy-view-switch" role="group" aria-label="Taxonomy alignment outcome">
+          <button type="button" aria-pressed={taxonomyRole === "failure-occurrence"} onClick={() => onTaxonomyRole("failure-occurrence")}>Not aligned</button>
+          <button type="button" aria-pressed={taxonomyRole === "successful-invariant"} onClick={() => onTaxonomyRole("successful-invariant")}>Aligned</button>
+        </div>
+        <ol role="list" className="vigil-dashboard-failure-list" data-outcome={taxonomyRole} aria-label={`${outcomeLabel} Fidelity Classes`}>
+          {outcomes.map((entry,index)=><li key={entry.id}>
+            <button type="button" onClick={()=>onTaxonomyClass(taxonomyClass===entry.id?"":entry.id)} className={taxonomyClass===entry.id?"is-selected":""} aria-pressed={taxonomyClass===entry.id} title={`Filter Case Files with ${outcomeLabel} outcomes for this Fidelity Class`}>
+              <span className="vigil-dashboard-failure-bar" aria-hidden="true" style={{width:`${Math.max(3,100*(entry.count/(outcomes[0]?.count || 1)))}%`}}/>
               <span className="vigil-dashboard-failure-rank">{String(index+1).padStart(2,"0")}</span>
               <span className="vigil-dashboard-failure-name"><span>{entry.id.replace("VIGIL-FC-","FC-")}</span><strong>{classNames[entry.id]??"Fidelity Class"}</strong></span>
               <span className="vigil-dashboard-failure-count">{entry.count}</span>
             </button>
           </li>)}
-          {!failures.length && <li className="vigil-dashboard-empty">No evidenced failure-role mappings in this selection.</li>}
+          {!outcomes.length && <li className="vigil-dashboard-empty">No {outcomeLabel} outcomes in this selection.</li>}
         </ol>
       </section>
       <div className="vigil-dashboard-ad"><AdSenseRail/></div>
