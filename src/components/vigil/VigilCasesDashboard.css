@@ -1012,3 +1012,11 @@ html:not([data-theme="dark"]) .vigil-case-library-page .vigil-dashboard-harm-typ
 @media (prefers-reduced-motion: reduce) {
   .vigil-case-library-page .vigil-dashboard-harm-type-choice { transition: none; }
 }
+
+/* Both taxonomy modes reuse the existing theme-aware segmented control. */
+.vigil-case-library-page .vigil-dashboard-taxonomy-view-switch { margin: .65rem 0 .15rem; }
+.vigil-case-library-page .vigil-dashboard-taxonomy-view-switch button { min-height: 32px; }
+.vigil-case-library-page .vigil-dashboard-failure-list[data-outcome="successful-invariant"] .vigil-dashboard-failure-bar {
+  border-right-color: hsl(155 40% 42% / .7);
+  background: linear-gradient(90deg, hsl(155 40% 42% / .27), hsl(155 40% 42% / .08));
+}

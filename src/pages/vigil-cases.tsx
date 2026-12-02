@@ -13,7 +13,7 @@ import { PublicationRecoveryNotice } from "@/components/PublicationErrorBoundary
 import { hasStaticPublicationFallback, reportStaticPublicationFailure, retireStaticPublicationFallback } from "@/lib/staticPublicationFallback";
 import { taxonomyAlignmentOutcomeLabel, taxonomyFailureTypeLabel } from "@/lib/vigilTaxonomyClassification";
 import VigilCasesDashboard, { countryDisplayName, countryFromJurisdiction } from "@/components/vigil/VigilCasesDashboard";
-import { classOutcomePairs, failureClassIds } from "@/lib/vigilDashboardMetrics.mjs";
+import { classOutcomePairs, outcomeClassIds, type RankedOutcomeRole } from "@/lib/vigilDashboardMetrics.mjs";
 import { getSelectedVigilBranch, vigilRawUrl, VIGIL_DEFAULT_BRANCH } from "@/lib/vigilBranchSource";
 import { countryLookupFromProjection, matchesSelectedCountries, toggleSelectedCountry } from "@/lib/vigilDashboardGeography.mjs";
 import { matchesClassificationSelection, toggleClassificationSelection } from "@/lib/vigilClassificationFilter.mjs";
@@ -261,7 +261,13 @@ export default function VigilCases() {
   const [severity, setSeverity] = useState("");
   const [jurisdictions, setJurisdictions] = useState<string[]>([]);
   const toggleJurisdiction = (code: string) => setJurisdictions(current => toggleSelectedCountry(current, code));
-  const [failureClass, setFailureClass] = useState("");
+  const [taxonomyClass, setTaxonomyClass] = useState("");
+  const [taxonomyRole, setTaxonomyRole] = useState<RankedOutcomeRole>("failure-occurrence");
+  const changeTaxonomyRole = (role: RankedOutcomeRole) => {
+    if (role === taxonomyRole) return;
+    setTaxonomyClass("");
+    setTaxonomyRole(role);
+  };
   const [harmType, setHarmType] = useState("");
   const [harmProjection, setHarmProjection] = useState<ReturnType<typeof reconcileHarmSidecar> | null>(null);
   const [harmLoadNote, setHarmLoadNote] = useState("Loading assessed harm dimensions…");
@@ -281,7 +287,7 @@ export default function VigilCases() {
     setSeverity("");
     setHarmType("");
     setJurisdictions([]);
-    setFailureClass("");
+    setTaxonomyClass("");
     setIndexFacets({});
   };
   const [countryByCase, setCountryByCase] = useState<Map<string, string[]>>(new Map());
@@ -411,7 +417,7 @@ export default function VigilCases() {
 
   // Independent instruments exclude only the filter they themselves control.
   // Keep the taxonomy ranking's cohort independent of the selected taxonomy class:
-  // selecting a failure must not promote it to first place or replace the top six.
+  // selecting a class must not promote it to first place or replace the top six.
   const rankingBaseCases = useMemo(() => records.filter((record) => {
     if (!matchesVigilSearch(record.searchText, search)) return false;
     if (!matchesClassificationSelection(classificationOutcomeKeys(record), classifications)) return false;
@@ -419,8 +425,8 @@ export default function VigilCases() {
     return true;
   }), [classifications, indexFacets, records, search]);
   const baseCases = useMemo(() => rankingBaseCases.filter(record =>
-    !failureClass || failureClassIds(record.raw).includes(failureClass)
-  ), [rankingBaseCases, failureClass]);
+    !taxonomyClass || outcomeClassIds(record.raw, taxonomyRole).includes(taxonomyClass)
+  ), [rankingBaseCases, taxonomyClass, taxonomyRole]);
   const harmById = useMemo(() => harmProjection?.byId ?? new Map(), [harmProjection]);
   const matchesHarm = (record: VigilIndexRecord) =>
     !harmType || hasEvidencedHarmType(harmById, record.id, harmType);
@@ -447,8 +453,8 @@ export default function VigilCases() {
 
   const sorted = useMemo(() => [...filtered].sort((a, b) => compareCases(a, b, sort)), [filtered, sort]);
 
-  useEffect(() => setPage(1), [search, classifications, severity, jurisdictions, failureClass, harmType, indexFacets, sort]);
-  const hasActiveFilters = Boolean(search || classifications.length || severity || jurisdictions.length || failureClass || harmType || Object.keys(indexFacets).length);
+  useEffect(() => setPage(1), [search, classifications, severity, jurisdictions, taxonomyClass, harmType, indexFacets, sort]);
+  const hasActiveFilters = Boolean(search || classifications.length || severity || jurisdictions.length || taxonomyClass || harmType || Object.keys(indexFacets).length);
   const pageCount = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
   const pageRecords = sorted.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
@@ -517,7 +523,7 @@ export default function VigilCases() {
                   {classifications.map(key => <button type="button" key={key} className="vigil-dashboard-selection-chip" onClick={() => toggleClassification(key)} aria-label={`Remove ${classificationStates.find(entry => entry.key === key)?.label ?? key} classification filter`}>Classification: {classificationStates.find(entry => entry.key === key)?.label ?? key}<X aria-hidden="true" size={13} /></button>)}
                   {severity && <button type="button" className="vigil-dashboard-selection-chip" onClick={() => setSeverity("")} aria-label="Remove severity filter">{severityLabel(severity)}<X aria-hidden="true" size={13} /></button>}
                   {jurisdictions.map(code => <button type="button" key={code} className="vigil-dashboard-selection-chip" onClick={() => toggleJurisdiction(code)} aria-label={`Remove ${countryDisplayName(code)} jurisdiction filter`}>Jurisdiction: {countryDisplayName(code)}<X aria-hidden="true" size={13} /></button>)}
-                  {failureClass && <button type="button" className="vigil-dashboard-selection-chip" onClick={() => setFailureClass("")} aria-label="Remove fidelity class filter">{failureClass.replace("VIGIL-FC-", "FC-")}<X aria-hidden="true" size={13} /></button>}
+                  {taxonomyClass && <button type="button" className="vigil-dashboard-selection-chip" onClick={() => setTaxonomyClass("")} aria-label="Remove fidelity class filter">{taxonomyRole === "successful-invariant" ? "Aligned" : "Not aligned"}: {taxonomyClass.replace("VIGIL-FC-", "FC-")}<X aria-hidden="true" size={13} /></button>}
                    {harmType && <button type="button" className="vigil-dashboard-selection-chip" onClick={() => setHarmType("")} aria-label="Remove assessed harm type filter">Harm: {harmDimensions.find(d => d.dimension_id === harmType)?.label ?? harmType}<X aria-hidden="true" size={13} /></button>}
                   {Object.entries(indexFacets).flatMap(([id, keys]) => keys.map(key =>
                     <button type="button" key={`${id}:${key}`} className="vigil-dashboard-selection-chip"
@@ -681,10 +687,12 @@ export default function VigilCases() {
                 onHarmType={setHarmType}
                 severity={severity}
                 jurisdictions={jurisdictions}
-                failureClass={failureClass}
+                taxonomyClass={taxonomyClass}
+                taxonomyRole={taxonomyRole}
+                onTaxonomyRole={changeTaxonomyRole}
                 onSeverity={setSeverity}
                 onJurisdiction={toggleJurisdiction}
-                onFailureClass={setFailureClass}
+                onTaxonomyClass={setTaxonomyClass}
                 countryByCase={countryByCase}
                 geographyAvailable={geographyAvailable}
                 geographyNote={geographyNote}
