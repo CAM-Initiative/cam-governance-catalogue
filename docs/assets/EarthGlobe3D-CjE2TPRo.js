@@ -1,4 +1,4 @@
-import{r as Rt,j as Bi}from"./index-wJY2Ptpa.js";/**
+import{r as Rt,j as Bi}from"./index-BkbAMArv.js";/**
  * @license
  * Copyright 2010-2025 Three.js Authors
  * SPDX-License-Identifier: MIT

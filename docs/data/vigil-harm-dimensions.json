@@ -1,5 +1,5 @@
 {
-  "assessed_record_count": 153,
+  "assessed_record_count": 160,
   "entries": [
     {
       "d": [
@@ -422,7 +422,7 @@
       ],
       "id": "VIGIL-INC-000044",
       "p": "specific_consequence",
-      "v": "1.1.25"
+      "v": "1.2.0"
     },
     {
       "d": [
@@ -1935,6 +1935,87 @@
       "id": "VIGIL-INC-000241",
       "p": "specific_consequence",
       "v": "0.1.0"
+    },
+    {
+      "d": [
+        [
+          "property-asset-damage",
+          "S2"
+        ]
+      ],
+      "id": "VIGIL-INC-000243",
+      "p": "specific_consequence",
+      "v": "0.2.0"
+    },
+    {
+      "d": [
+        [
+          "privacy-confidentiality",
+          "S2"
+        ]
+      ],
+      "id": "VIGIL-INC-000244",
+      "p": "specific_consequence",
+      "v": "0.2.0"
+    },
+    {
+      "d": [
+        [
+          "physical-health-safety",
+          "S1"
+        ]
+      ],
+      "id": "VIGIL-INC-000246",
+      "p": "specific_consequence",
+      "v": "0.2.0"
+    },
+    {
+      "d": [
+        [
+          "privacy-confidentiality",
+          "S2"
+        ]
+      ],
+      "id": "VIGIL-INC-000248",
+      "p": "specific_consequence",
+      "v": "0.2.0"
+    },
+    {
+      "d": [
+        [
+          "privacy-confidentiality",
+          "S2"
+        ],
+        [
+          "property-asset-damage",
+          "S2"
+        ]
+      ],
+      "id": "VIGIL-INC-000249",
+      "p": "specific_consequence",
+      "v": "0.2.0"
+    },
+    {
+      "d": [
+        [
+          "privacy-confidentiality",
+          "S3"
+        ]
+      ],
+      "id": "VIGIL-INC-000251",
+      "p": "specific_consequence",
+      "v": "0.2.1"
+    },
+    {
+      "d": [
+        [
+          "reputation-dignity",
+          "S2"
+        ]
+      ],
+      "id": "VIGIL-INC-000252",
+      "p": "specific_consequence",
+      "v": "0.2.0"
     }
   ],
   "generated_notice": "Deterministically projected from canonical VIGIL Harm Impact assessments. Only assessment_status=assessed dimensions are included. Omitted dimensions are not findings of no harm.",
@@ -1949,7 +2030,7 @@
       "vigil/records/incidents/"
     ]
   },
-  "record_count": 233,
+  "record_count": 245,
   "registry_type": "vigil_harm_dimensions",
   "source": "vigil/records/incidents/",
   "version": 1

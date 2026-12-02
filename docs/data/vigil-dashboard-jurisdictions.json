@@ -1,6 +1,6 @@
 {
   "source": "VIGIL canonical Incident jurisdictional_context.primary_jurisdiction",
-  "record_count": 233,
+  "record_count": 245,
   "records": [
     {
       "id": "VIGIL-INC-000001",
@@ -204,7 +204,7 @@
     },
     {
       "id": "VIGIL-INC-000044",
-      "version": "1.1.25",
+      "version": "1.2.0",
       "jurisdiction": "United States"
     },
     {
@@ -1165,6 +1165,66 @@
     {
       "id": "VIGIL-INC-000242",
       "version": "0.1.0",
+      "jurisdiction": ""
+    },
+    {
+      "id": "VIGIL-INC-000243",
+      "version": "0.2.0",
+      "jurisdiction": ""
+    },
+    {
+      "id": "VIGIL-INC-000244",
+      "version": "0.2.0",
+      "jurisdiction": ""
+    },
+    {
+      "id": "VIGIL-INC-000245",
+      "version": "0.2.0",
+      "jurisdiction": ""
+    },
+    {
+      "id": "VIGIL-INC-000246",
+      "version": "0.2.0",
+      "jurisdiction": ""
+    },
+    {
+      "id": "VIGIL-INC-000247",
+      "version": "0.2.0",
+      "jurisdiction": ""
+    },
+    {
+      "id": "VIGIL-INC-000248",
+      "version": "0.2.0",
+      "jurisdiction": ""
+    },
+    {
+      "id": "VIGIL-INC-000249",
+      "version": "0.2.0",
+      "jurisdiction": ""
+    },
+    {
+      "id": "VIGIL-INC-000250",
+      "version": "0.2.0",
+      "jurisdiction": ""
+    },
+    {
+      "id": "VIGIL-INC-000251",
+      "version": "0.2.1",
+      "jurisdiction": ""
+    },
+    {
+      "id": "VIGIL-INC-000252",
+      "version": "0.2.0",
+      "jurisdiction": ""
+    },
+    {
+      "id": "VIGIL-INC-000253",
+      "version": "0.4.0",
+      "jurisdiction": ""
+    },
+    {
+      "id": "VIGIL-INC-000254",
+      "version": "0.3.0",
       "jurisdiction": ""
     }
   ]
