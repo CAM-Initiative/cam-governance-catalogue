@@ -59,57 +59,7 @@ async function suite(name, engine, options) {
       const alignedCount = Number(await alignedRank.locator(".vigil-dashboard-failure-count").innerText());
       await alignedRank.click();
       await page.locator(".vigil-dashboard-selection-chip").filter({ hasText: /^Aligned: FC-/ }).waitFor();
-      await page.locator(".vigil-dashboard-filter-match-count").getByText(new RegExp(`^${alignedCount} matching case files?import { chromium, webkit, devices } from "playwright";
-import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import { createHash } from "node:crypto";
-
-const origin = process.env.HEALTH_ORIGIN || "https://www.cam-initiative.org";
-const target = "/observatory/cases/";
-const expectedHtml = await readFile(process.env.HEALTH_EXPECTED_HTML, "utf8");
-const digest = value => createHash("sha256").update(value).digest("hex");
-const url = (path) => new URL(path, origin).href;
-if (process.env.HEALTH_EXPECTED_MANIFEST) {
-  const manifest = JSON.parse(await readFile(process.env.HEALTH_EXPECTED_MANIFEST, "utf8"));
-  for (const [path, expected] of Object.entries(manifest)) {
-    const response = await fetch(url(path) + "?health=" + Date.now(), { signal: AbortSignal.timeout(30_000) });
-    assert.ok(response.ok, "Published asset unavailable: " + path);
-    assert.equal(digest(Buffer.from(await response.arrayBuffer())), expected, "Publication fingerprint mismatch: " + path);
-  }
-}
-const row = ".vigil-case-table-row-link";
-const errors = [];
-const deadline = 30_000;
-
-async function checkLibrary(page) {
-  await page.locator(row).first().waitFor({ state: "visible", timeout: deadline });
-  await page.locator('[data-static-publication-fallback="vigil-case-index"]').waitFor({ state: "detached", timeout: deadline });
-  assert.ok(await page.locator(row).first().innerText(), "Incident rows must contain content");
-}
-
-async function suite(name, engine, options) {
-  const browser = await engine.launch();
-  try {
-    const context = await browser.newContext(options);
-    const page = await context.newPage();
-    page.on("pageerror", error => errors.push(name + ": " + error.message));
-    try {
-      // Compare actual HTML to the selected deployment commit, not just HTTP 200.
-      const response = await page.goto(url(target + "?health=" + Date.now()), { waitUntil: "domcontentloaded" });
-      assert.ok(response?.ok(), "Public Case Files route did not return success");
-      assert.equal(digest((await response.text()).trim()), digest(expectedHtml.trim()),
-        "Deployment identity mismatch: live HTML differs from the selected commit; may be superseded or cached");
-      await checkLibrary(page);
-
-      // Check a real multi-role facet and search against visible case records.
-      const facet = page.locator(".vigil-dashboard-classification-facet");
-      await facet.locator("summary").click();
-      const aligned = facet.getByText("Safeguards worked", { exact: true });
-      await aligned.click();
-      await page.locator(".vigil-dashboard-selection-chip").filter({ hasText: "Safeguards worked" }).waitFor();
-      await page.locator(row).first().waitFor({ state: "visible" });
-      await facet.getByText("All classifications", { exact: true }).click();
-)).waitFor();
+      await page.locator(".vigil-dashboard-filter-match-count").getByText(`${alignedCount} matching case ${alignedCount === 1 ? "file" : "files"}`, { exact: true }).waitFor();
       await notAligned.click();
       assert.equal(await notAligned.getAttribute("aria-pressed"), "true");
       await page.locator(".vigil-dashboard-selection-chip").filter({ hasText: /^Aligned: FC-/ }).waitFor({ state: "detached" });
