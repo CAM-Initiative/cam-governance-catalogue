@@ -64,6 +64,10 @@ assert.match(clauseAssessmentComponent, /!analysisText && <span>—<\/span>/);
 assert.match(clauseAssessmentComponent, /status === "taxonomy-gap"/);
 assert.match(clauseAssessmentComponent, /status === "unresolved"/);
 
+// Episode identifiers are internal navigation keys, not public Assessment labels.
+assert.doesNotMatch(clauseAssessmentComponent, /vigil-source-episode-id|Episode\s+\{clause\.episodeId\}/);
+assert.match(clauseAssessmentComponent, /id=\{clause\.episodeId \? `vigil-source-episode-\$\{encodeURIComponent\(clause\.episodeId\)\}/);
+
 // Composite (class, role) mappings remain distinct at every reporting surface.
 const mixedRoleClassificationComponent = await readFile(new URL("../src/components/vigil/CaseTaxonomyClassification.tsx", import.meta.url), "utf8");
 const taxonomyReferences = await readFile(new URL("../src/lib/vigilTaxonomyClassification.ts", import.meta.url), "utf8");
