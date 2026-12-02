@@ -108,7 +108,6 @@ function taxonomyAssessmentSummary(relationships: ClauseRelationship[]) {
 
 function SourceClause({ clause }: { clause: ClauseAssessment }) {
   return <div className="vigil-taxonomy-source-wording">
-    {clause.episodeId && <span className="vigil-source-episode-id">Episode {clause.episodeId}</span>}
     {clause.title && <strong className="vigil-source-observation-title">{clause.title}</strong>}
     {clause.sourceAnchor ? <div className="vigil-source-passage">
       {clause.sourceParaphrase && <strong className="vigil-source-label">Original wording</strong>}
