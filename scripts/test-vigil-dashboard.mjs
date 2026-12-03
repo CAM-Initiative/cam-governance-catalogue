@@ -297,7 +297,7 @@ test("All three insight panels retain disclosures and selected leader-line label
   assert.match(dashboard, /<summary aria-label="Harm severity chart information"/);
   assert.match(dashboard, /<summary aria-label="Taxonomy intelligence counts information"/);
   assert.equal((dashboard.match(/Counts represent distinct Case Files, not mentions or evidence-source citations\./g) ?? []).length, 1);
-  assert.match(dashboard, /Selecting a class filters the Case Files and other charts without reordering this list/);
+  assert.match(dashboard, /Select a class to read its definition; the pop-up also lets you filter the Case Files and other charts without reordering this list/);
   assert.doesNotMatch(dashboard, /<p className="vigil-dashboard-source-note">Counts are distinct incidents/);
   assert.match(css, /\.vigil-case-library-page \.vigil-dashboard-panel-info \{\s*position: absolute;\s*z-index: 8;\s*top: \.55rem;\s*right: \.55rem;/);
   assert.match(dashboard, /className=\{`vigil-dashboard-severity-callout\$\{active \? " is-selected"/);
@@ -715,7 +715,7 @@ test("Taxonomy ranking excludes its own active class so clicking a failure does 
   assert.doesNotMatch(dashboard, /topFailureClasses\(filteredRecords\)/);
   assert.match(dashboard, /const isFiltered = taxonomyClass === entry\.id/);
   assert.match(dashboard, /onClick=\{\(\) => onTaxonomyClass\(isFiltered \? "" : entry\.id\)\}/);
-  assert.match(dashboard, /Selecting a class filters the Case Files and other charts without reordering this list/);
+  assert.match(dashboard, /Select a class to read its definition; the pop-up also lets you filter the Case Files and other charts without reordering this list/);
 });
 
 test("Narrow desktop search rail uses concise placeholder without losing the accessible description", async () => {
