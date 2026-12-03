@@ -713,7 +713,8 @@ test("Taxonomy ranking excludes its own active class so clicking a failure does 
   assert.match(page, /taxonomyRecords=\{taxonomyRecords\}/);
   assert.match(dashboard, /topOutcomeClasses\(taxonomyRecords,taxonomyRole\)/);
   assert.doesNotMatch(dashboard, /topFailureClasses\(filteredRecords\)/);
-  assert.match(dashboard, /aria-pressed=\{taxonomyClass===entry\.id\}/);
+  assert.match(dashboard, /const isFiltered = taxonomyClass === entry\.id/);
+  assert.match(dashboard, /onClick=\{\(\) => onTaxonomyClass\(isFiltered \? "" : entry\.id\)\}/);
   assert.match(dashboard, /Selecting a class filters the Case Files and other charts without reordering this list/);
 });
 
@@ -991,4 +992,19 @@ test("switching taxonomy outcome clears only the selected class and keeps role e
   assert.ok(dashboard.includes('aria-label="Taxonomy alignment outcome"'));
   assert.ok(dashboard.includes('aria-pressed={taxonomyRole === "successful-invariant"}'));
   assert.ok(dashboard.includes('aria-pressed={taxonomyRole === "failure-occurrence"}'));
+});
+
+
+test("taxonomy ranking opens canonical definitions without an extra information trigger", async () => {
+  const dashboard = await source("src/components/vigil/VigilCasesDashboard.tsx");
+  const ranking = dashboard.slice(dashboard.indexOf("{outcomes.map((entry,index)"), dashboard.indexOf("{!outcomes.length"));
+  assert.match(dashboard, /classes\[row\.class_id\] = row/);
+  assert.match(ranking, /const taxonomyEntry = taxonomyClasses\[entry\.id\]/);
+  assert.match(ranking, /<DialogTrigger asChild>\s*<button type="button"/);
+  assert.match(ranking, /<DialogDescription[\s\S]*?taxonomyEntry\?\.definition/);
+  assert.match(ranking, /The definition is not available from the configured taxonomy source/);
+  assert.ok(ranking.includes('/observatory/alignment-taxonomy/${entry.id}/'));
+  assert.ok(ranking.includes('onTaxonomyClass(isFiltered ? "" : entry.id)'));
+  assert.equal((ranking.match(/<DialogTrigger\b/g) ?? []).length, 1);
+  assert.doesNotMatch(ranking, /<summary|aria-pressed=/);
 });

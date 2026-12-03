@@ -1061,3 +1061,10 @@ html:not([data-theme="dark"]) .vigil-case-library-page .vigil-dashboard-harm-typ
   border-right-color: hsl(155 40% 42% / .7);
   background: linear-gradient(90deg, hsl(155 40% 42% / .27), hsl(155 40% 42% / .08));
 }
+
+/* The existing ranking row opens the definition, without another icon. */
+.vigil-dashboard-failure-list button:hover .vigil-dashboard-failure-name strong,
+.vigil-dashboard-failure-list button:focus-visible .vigil-dashboard-failure-name strong {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}

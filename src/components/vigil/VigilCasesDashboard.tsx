@@ -1,7 +1,9 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { Globe2, HeartPulse, Layers3, ShieldAlert, X } from "lucide-react";
 import type { VigilIndexRecord } from "@/lib/vigilPresentation";
-import { loadFailureTaxonomy } from "@/lib/vigilFailureTaxonomy";
+import { loadFailureTaxonomy, type FailureTaxonomyClass } from "@/lib/vigilFailureTaxonomy";
+import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog";
+import { Link } from "wouter";
 import { topOutcomeClasses, severityDistribution, type RankedOutcomeRole } from "@/lib/vigilDashboardMetrics.mjs";
 import { harmTypeCounts } from "@/lib/vigilHarmDimensions.mjs";
 import { harmDimensions } from "@/lib/vigilHarmReference";
@@ -374,16 +376,16 @@ function SeverityBars({ records, selected, onSelect }: { records: VigilIndexReco
 }
 
 export default function VigilCasesDashboard({mapRecords,distributionRecords,taxonomyRecords,harmRecords,harmById,harmAvailable,harmNote,harmType,onHarmType,severity,jurisdictions,taxonomyClass,taxonomyRole,onTaxonomyRole,onSeverity,onJurisdiction,onTaxonomyClass,countryByCase,geographyAvailable,geographyNote}: Props) {
-  const [classNames, setClassNames] = useState<Record<string,string>>({});
+  const [taxonomyClasses, setTaxonomyClasses] = useState<Record<string, FailureTaxonomyClass>>({});
   const [severityChart, setSeverityChart] = useState<"bars" | "donut">("bars");
   const [showAllHarmTypes, setShowAllHarmTypes] = useState(false);
   useEffect(() => {
     let active = true;
     loadFailureTaxonomy().then(result => {
       if (!active || result.status !== "ready") return;
-      const names: Record<string, string> = {};
-      for (const family of result.data.families) for (const row of family.classes) names[row.class_id] = row.name;
-      setClassNames(names);
+      const classes: Record<string, FailureTaxonomyClass> = {};
+      for (const family of result.data.families) for (const row of family.classes) classes[row.class_id] = row;
+      setTaxonomyClasses(classes);
     }).catch(() => {});
     return () => { active = false; };
   }, []);
@@ -503,7 +505,7 @@ export default function VigilCasesDashboard({mapRecords,distributionRecords,taxo
           <summary aria-label="Taxonomy intelligence counts information" title="Taxonomy counts information">i</summary>
           <div className="vigil-dashboard-panel-info-body">
             <DashboardInfoClose label="taxonomy counts" />
-            <p>Rankings reflect the current search, severity, jurisdiction and metadata filters, but exclude the Fidelity Class you select here. Selecting a class filters the Case Files and other charts without reordering this list. Each ranking counts only the selected alignment outcome. A Case File can appear in both rankings when it has both outcomes for the same class. Counts represent distinct Case Files, not mentions or evidence-source citations.</p>
+            <p>Rankings reflect the current search, severity, jurisdiction and metadata filters, but exclude the Fidelity Class you select here. Select a class to read its definition; the pop-up also lets you filter the Case Files and other charts without reordering this list. Each ranking counts only the selected alignment outcome. A Case File can appear in both rankings when it has both outcomes for the same class. Counts represent distinct Case Files, not mentions or evidence-source citations.</p>
           </div>
         </details>
         <div className="vigil-dashboard-severity-view-switch vigil-dashboard-taxonomy-view-switch" role="group" aria-label="Taxonomy alignment outcome">
@@ -511,14 +513,43 @@ export default function VigilCasesDashboard({mapRecords,distributionRecords,taxo
           <button type="button" aria-pressed={taxonomyRole === "successful-invariant"} onClick={() => onTaxonomyRole("successful-invariant")}>Aligned</button>
         </div>
         <ol role="list" className="vigil-dashboard-failure-list" data-outcome={taxonomyRole} aria-label={`${outcomeLabel} Fidelity Classes`}>
-          {outcomes.map((entry,index)=><li key={entry.id}>
-            <button type="button" onClick={()=>onTaxonomyClass(taxonomyClass===entry.id?"":entry.id)} className={taxonomyClass===entry.id?"is-selected":""} aria-pressed={taxonomyClass===entry.id} title={`Filter Case Files with ${outcomeLabel} outcomes for this Fidelity Class`}>
-              <span className="vigil-dashboard-failure-bar" aria-hidden="true" style={{width:`${Math.max(3,100*(entry.count/(outcomes[0]?.count || 1)))}%`}}/>
-              <span className="vigil-dashboard-failure-rank">{String(index+1).padStart(2,"0")}</span>
-              <span className="vigil-dashboard-failure-name"><span>{entry.id.replace("VIGIL-FC-","FC-")}</span><strong>{classNames[entry.id]??"Fidelity Class"}</strong></span>
-              <span className="vigil-dashboard-failure-count">{entry.count}</span>
-            </button>
-          </li>)}
+          {outcomes.map((entry,index) => {
+            const taxonomyEntry = taxonomyClasses[entry.id];
+            const isFiltered = taxonomyClass === entry.id;
+            const shortId = entry.id.replace("VIGIL-FC-","FC-");
+            const name = taxonomyEntry?.name ?? "Fidelity Class";
+            return <li key={entry.id}>
+              <Dialog>
+                <DialogTrigger asChild>
+                  <button type="button" className={isFiltered ? "is-selected" : ""}
+                    aria-label={`Read definition of ${shortId}: ${name}; ${entry.count} ${outcomeLabel} Case Files${isFiltered ? "; filter active" : ""}`}
+                    title="Read taxonomy definition">
+                    <span className="vigil-dashboard-failure-bar" aria-hidden="true" style={{width:`${Math.max(3,100*(entry.count/(outcomes[0]?.count || 1)))}%`}}/>
+                    <span className="vigil-dashboard-failure-rank">{String(index+1).padStart(2,"0")}</span>
+                    <span className="vigil-dashboard-failure-name"><span>{shortId}</span><strong>{name}</strong></span>
+                    <span className="vigil-dashboard-failure-count">{entry.count}</span>
+                  </button>
+                </DialogTrigger>
+                <DialogContent className="w-[calc(100%-2rem)] max-h-[85dvh] overflow-y-auto rounded-lg">
+                  <DialogTitle className="pr-6 leading-snug">{shortId} · {name}</DialogTitle>
+                  <DialogDescription className="text-base leading-relaxed whitespace-pre-line">
+                    {taxonomyEntry?.definition || "The definition is not available from the configured taxonomy source. You can try the full taxonomy entry below."}
+                  </DialogDescription>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <DialogClose asChild>
+                      <Link href={`/observatory/alignment-taxonomy/${entry.id}/`} className="text-sm underline underline-offset-4">View full taxonomy entry</Link>
+                    </DialogClose>
+                    <DialogClose asChild>
+                      <button type="button" className="rounded-md border px-3 py-2 text-sm font-medium hover:bg-accent"
+                        onClick={() => onTaxonomyClass(isFiltered ? "" : entry.id)}>
+                        {isFiltered ? "Clear class filter" : `Filter ${outcomeLabel} Case Files`}
+                      </button>
+                    </DialogClose>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            </li>;
+          })}
           {!outcomes.length && <li className="vigil-dashboard-empty">No {outcomeLabel} outcomes in this selection.</li>}
         </ol>
       </section>
