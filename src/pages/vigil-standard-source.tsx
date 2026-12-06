@@ -3,6 +3,7 @@ import { ArrowLeft, ExternalLink } from "lucide-react";
 import { Link, useRoute } from "wouter";
 import { Shell } from "@/components/layout/Shell";
 import { VigilObservatoryNav } from "@/components/vigil/VigilObservatoryNav";
+import { standardSourceHref, standardSourceKeyFromSegment } from "@/lib/vigilStandardRoutes.mjs";
 import { VigilObservatoryMasthead } from "@/components/vigil/VigilObservatoryMasthead";
 import {
   canonicalIdentifierLabel,
@@ -194,7 +195,8 @@ function ReviewHistory({ events }: { events: ExternalReviewEvent[] }) {
 
 export default function VigilStandardSource() {
   const [, params] = useRoute("/observatory/ai-governance-standards/:sourceKey");
-  const requestedKey = decodeURIComponent(params?.sourceKey ?? "");
+  const requestedSegment = decodeURIComponent(params?.sourceKey ?? "");
+  const requestedKey = standardSourceKeyFromSegment(requestedSegment);
   const [state, setState] = useState<DetailState>({ status: "loading" });
 
   useEffect(() => {
@@ -221,6 +223,9 @@ export default function VigilStandardSource() {
 
   const detailById = useMemo(() => state.status === "ready" ? new Map(state.details.map((item) => [item.requirement_id, item])) : new Map<string, ExternalRequirementDetail>(), [state]);
   const source = state.status === "ready" ? state.sources.find((item) => externalSourceKey(item) === requestedKey) : undefined;
+  useEffect(() => {
+    if (source && requestedSegment.includes("|")) window.location.replace(standardSourceHref(source));
+  }, [source, requestedSegment]);
   const scope = state.status === "ready" ? state.scopes.find((item) => sourceScopeKey(item) === requestedKey) : undefined;
   const clauses = state.status === "ready" ? state.requirements
     .filter((item) => requirementSourceKey(item) === requestedKey)

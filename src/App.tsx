@@ -33,7 +33,7 @@ import Privacy from "@/pages/privacy";
 function Router() {
   const [location] = useLocation();
   useEffect(() => {
-    const detail = /^\/observatory\/(?:alignment-taxonomy|ai-governance-standards)\/[^/]+\/?$/.test(location);
+    const detail = /^\/observatory\/(?:alignment-taxonomy|ai-governance-standards|reports)\/[^/]+\/?$/.test(location);
     let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
     if (detail) {
       if (!robots) {

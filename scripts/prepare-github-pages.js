@@ -1,3 +1,4 @@
+import { standardSourceHref } from "../src/lib/vigilStandardRoutes.mjs";
 import { mappingEvidence } from "../src/lib/vigilMappingEvidence.mjs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -121,7 +122,7 @@ function pageHtml({ route, title, description, body = "", canonicalRoute = route
 
   // Detail URLs remain shareable references; overview pages and Case Files
   // are the intended search landing pages.
-  if (/^\/observatory\/(?:alignment-taxonomy|ai-governance-standards)\/[^/]+\/?$/.test(route)) {
+  if (/^\/observatory\/(?:alignment-taxonomy|ai-governance-standards|reports)\/[^/]+\/?$/.test(route)) {
     html = html.replace("</head>", '    <meta name="robots" content="noindex, follow" />\n  </head>');
   }
   if (structuredData) {
@@ -353,7 +354,14 @@ try {
     document: await fetchJson(`${vigilTaxonomyRoot}/${entry.file}`),
   })));
 } catch (error) {
-  console.warn(`Unable to load the VIGIL Observatory Alignment Taxonomy for static crawl routes: ${error instanceof Error ? error.message : error}`);
+  throw new Error(`Cannot publish without the canonical Alignment Taxonomy: ${error instanceof Error ? error.message : error}`);
+}
+
+// A failed or empty upstream fetch must never delete the last published taxonomy.
+if (!taxonomyFamilies.length || taxonomyFamilies.some(({ entry, document }) =>
+  document?.family?.family_id !== entry.family_id ||
+  !Array.isArray(document?.classes) || !document.classes.length)) {
+  throw new Error("Cannot publish an empty or inconsistent canonical Alignment Taxonomy");
 }
 
 const taxonomyRootDirs = [
@@ -787,6 +795,94 @@ if (incidentRecords.length) {
     }),
   );
 }
+
+// Publish auxiliary pages as real, directly addressable HTML documents.
+ // These are reference/print routes, not additional search landing pages.
+const externalRoot = "https://raw.githubusercontent.com/CAM-Initiative/Vigil/main/vigil/external_governance";
+const [sourceRegistry, sourceScope] = await Promise.all([
+  fetchJson(`${externalRoot}/sources/source-registry.json`),
+  fetchJson(`${externalRoot}/requirements/source-scope.json`),
+]);
+if (!Array.isArray(sourceRegistry.entries) || !sourceRegistry.entries.length || !Array.isArray(sourceScope.entries)) {
+  throw new Error("Cannot publish an empty or malformed external source registry");
+}
+const standardRoutes = new Map();
+for (const source of sourceRegistry.entries) {
+  const route = standardSourceHref(source).replace(/\/$/, "");
+  if (standardRoutes.has(route)) throw new Error(`Duplicate standard route: ${route}`);
+  standardRoutes.set(route, source);
+}
+const scopeByKey = new Map(sourceScope.entries.map(scope => [`${scope.vigil_source_id}|${scope.source_version}`, scope]));
+const visibleStandards = [...standardRoutes.entries()].filter(([, source]) => {
+  const scope = scopeByKey.get(`${source.vigil_source_id}|${source.source_version}`);
+  return scope?.extraction_status !== "superseded-version" && scope?.source_role !== "excluded-from-current-scope";
+});
+const standardsRoot = join(docsDir, "observatory", "ai-governance-standards");
+const reportsRoot = join(docsDir, "observatory", "reports");
+for (const root of [standardsRoot, reportsRoot]) {
+  if (existsSync(root)) for (const entry of readdirSync(root, { withFileTypes: true })) {
+    if (entry.isDirectory()) rmSync(join(root, entry.name), { recursive: true, force: true });
+  }
+}
+for (const [route, source] of standardRoutes) {
+  const title = source.title || source.external_source_id || source.vigil_source_id;
+  const summary = source.public_summary || "VIGIL external governance source reference.";
+  const body = `<main data-static-crawl-fallback="vigil-standard-source" style="max-width:72rem;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif">
+    <p>VIGIL Observatory · AI Governance Standards</p>
+    <h1>${escapeHtml(title)}</h1><p>Version: ${escapeHtml(source.source_version)}</p>
+    <p>${escapeHtml(summary)}</p>
+    <p><a href="/observatory/ai-governance-standards/">All AI Governance Standards</a></p>
+  </main>`;
+  writeRoute(route, pageHtml({ route, title: `${title} | VIGIL Observatory`, description: conciseDescription(summary), body }));
+}
+const standardsIndexRoute = "/observatory/ai-governance-standards";
+writeRoute(standardsIndexRoute, pageHtml({
+  route: standardsIndexRoute,
+  title: "VIGIL Observatory AI Governance Standards",
+  description: "External governance standards and source material used by VIGIL Observatory.",
+  body: `<main data-static-crawl-fallback="vigil-governance-standards" style="max-width:72rem;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif">
+    <h1>AI Governance Standards</h1><p>VIGIL external governance sources and references.</p>
+    <ul>${visibleStandards.map(([route, source]) => `<li><a href="${escapeHtml(route + "/")}">${escapeHtml(source.title || source.vigil_source_id)}</a> · ${escapeHtml(source.source_version)}</li>`).join("")}</ul>
+    <p><a href="/observatory/cases/">Browse Case Files</a></p>
+  </main>`,
+}));
+for (const record of incidentRecords) {
+  const route = `/observatory/reports/${encodeURIComponent(record.id)}`;
+  const title = `Printable report: ${record.title || record.id}`;
+  const body = `<main data-static-crawl-fallback="vigil-report" style="max-width:72rem;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif">
+    <h1>${escapeHtml(title)}</h1><p>The interactive printable report is prepared from the canonical Incident record.</p>
+    <p><a href="/observatory/cases/${encodeURIComponent(record.id)}/">Open the corresponding Case File</a></p>
+  </main>`;
+  writeRoute(route, pageHtml({ route, title, description: "Printable VIGIL Case File report.", body }));
+}
+
+// Exact replacements only. GitHub Pages cannot emit per-path HTTP 301s;
+// zero-second HTML redirects work without JS and remain outside the sitemap.
+const historicTaxonomyIds = ["VIGIL-FC-000001","VIGIL-FC-000002","VIGIL-FC-000003","VIGIL-FC-000005","VIGIL-FC-000006","VIGIL-FC-000009","VIGIL-FC-000010","VIGIL-FC-000011","VIGIL-FC-000012","VIGIL-FC-000013","VIGIL-FC-000014","VIGIL-FC-000015","VIGIL-FC-000016","VIGIL-FC-000017","VIGIL-FC-000018","VIGIL-FC-000019","VIGIL-FC-000020","VIGIL-FC-000022","VIGIL-FC-000023","VIGIL-FC-000024","VIGIL-FC-000025","VIGIL-FC-000026","VIGIL-FC-000027","VIGIL-FC-000029","VIGIL-FC-000030","VIGIL-FC-000031","VIGIL-FC-000032","VIGIL-FC-000034","VIGIL-FC-000035","VIGIL-FC-000036","VIGIL-FC-000037","VIGIL-FC-000038","VIGIL-FC-000040","VIGIL-FC-000041","VIGIL-FC-000042","VIGIL-FC-000043","VIGIL-FC-000044","VIGIL-FC-000045","VIGIL-FC-000046","VIGIL-FC-000047","VIGIL-FC-000048","VIGIL-FC-000049","VIGIL-FC-000050","VIGIL-FC-000051","VIGIL-FC-000052","VIGIL-FC-000053","VIGIL-FC-000054","VIGIL-FC-000055","VIGIL-FC-000056","VIGIL-FC-000057","VIGIL-FC-000058","VIGIL-FC-000059","VIGIL-FC-000060","VIGIL-FC-000061","VIGIL-FC-000062","VIGIL-FC-000063","VIGIL-FC-000064","VIGIL-FC-000065","VIGIL-FC-000066","VIGIL-FC-000067","VIGIL-FC-000068","VIGIL-FC-000069","VIGIL-FC-000070","VIGIL-FC-000071","VIGIL-FC-000072","VIGIL-FC-000073","VIGIL-FC-000074","VIGIL-FC-000075","VIGIL-FC-000076","VIGIL-FC-000077","VIGIL-FC-000078","VIGIL-FC-000079","VIGIL-FC-000080","VIGIL-FC-000081","VIGIL-FC-000082","VIGIL-FC-000083","VIGIL-FF-0001","VIGIL-FF-0002","VIGIL-FF-0003","VIGIL-FF-0004","VIGIL-FF-0005","VIGIL-FF-0006","VIGIL-FF-0007","VIGIL-FF-0008","VIGIL-FF-0009","VIGIL-FF-0010","VIGIL-FF-0011","VIGIL-FF-0012","VIGIL-FF-0013","VIGIL-FF-0014","VIGIL-FF-0015"];
+const legacyRedirects = new Map([
+  ["/observatory/about", "/about"],
+  ["/observatory/incidents", "/observatory/cases"],
+  ["/observatory/severity-methodology", "/observatory/harm-impact-assessment"],
+  ["/observatory/knowledge-base", "/knowledge-base"],
+  ["/observatory/knowledge-base/failure-taxonomy", "/observatory/alignment-taxonomy"],
+  ["/observatory/knowledge-base/standards-sources", "/observatory/ai-governance-standards"],
+  ["/observatory/knowledge-base/external-requirements", "/observatory/ai-governance-standards"],
+  ["/observatory/knowledge-base/policy", "/policy"],
+]);
+for (const id of historicTaxonomyIds) {
+  if (taxonomyRoutes.includes(`/observatory/alignment-taxonomy/${id}`)) {
+    legacyRedirects.set(`/observatory/knowledge-base/failure-taxonomy/${id}`, `/observatory/alignment-taxonomy/${id}`);
+  }
+}
+for (const [from, to] of legacyRedirects) {
+  if (!existsSync(join(docsDir, to.replace(/^\//, ""), "index.html"))) throw new Error(`Missing redirect destination: ${to}`);
+  const destination = routeUrl(to);
+  writeRoute(from, `<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>Page moved | CAM Initiative</title>
+  <link rel="canonical" href="${escapeHtml(destination)}" />
+  <meta http-equiv="refresh" content="0; url=${escapeHtml(destination)}" />
+  </head><body><main data-publication-redirect="true"><h1>Page moved</h1><p><a href="${escapeHtml(destination)}">Continue to the current page</a></p></main></body></html>`);
+}
+console.log(`Published ${standardRoutes.size} standard reference pages, ${incidentRecords.length} report entrypoints and ${legacyRedirects.size} historical redirects.`);
 
 // Only publish change dates when VIGIL supplies a trustworthy page-level modification date.
 // Build/deploy timestamps are deliberately not used as content modification dates.
