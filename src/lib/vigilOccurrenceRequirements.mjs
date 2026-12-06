@@ -1,3 +1,5 @@
+import { standardSourceHref } from "./vigilStandardRoutes.mjs";
+
 const labels = { aligned: "Aligned", "not-aligned": "Not aligned", boundary: "Boundary" };
 const forceLabels = {
   "government-voluntary-framework": "Government voluntary framework",
@@ -10,7 +12,7 @@ export const REQUIREMENT_ASSESSMENT_INTRO = "These assessments compare the evide
 
 function standardHref(requirement) {
   if (!requirement?.vigil_source_id || !requirement?.source_version) return undefined;
-  return `/observatory/ai-governance-standards/${encodeURIComponent(`${requirement.vigil_source_id}|${requirement.source_version}`)}/`;
+  return standardSourceHref(requirement);
 }
 
 // Mirror the Case File Section 06 public-source admission and deduplication.

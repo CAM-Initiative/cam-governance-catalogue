@@ -77,7 +77,7 @@ test("SEO publication signals expose canonical-only sitemap routes and crawlable
   assert.match(pages, /"\/observatory\/alignment-taxonomy"/);
   assert.match(pages, /"\/observatory\/harm-impact-assessment"/);
   assert.match(pages, /"\/observatory\/ai-governance-standards"/);
-  assert.match(standards, /`\/observatory\/ai-governance-standards\/\$\{encodeURIComponent\(key\)\}\/`/);
+  assert.match(standards, /standardSourceHref\(source\)/);
   assert.doesNotMatch(standards, /\/observatory\/knowledge-base\/standards-sources/);
   assert.match(pages, /persistentFallbackKind: "vigil-case"/);
   assert.match(pages, /persistentFallbackKind: "vigil-case-index"/);
@@ -1428,7 +1428,7 @@ test("Compliance surfaces alignment results, normative force and internal eviden
   assert.match(component, /row\.assessedOn/);
   assert.doesNotMatch(component, /applicabilityStatus|findingBasis|SecondaryAssessmentGroup/);
   assert.match(rows, /Boundary means a relevant requirement/);
-  assert.match(rows, /\/observatory\/ai-governance-standards\//);
+  assert.match(rows, /standardSourceHref\(requirement\)/);
   assert.match(rows, /#vigil-evidence-reference-/);
   assert.doesNotMatch(rows, /authoritative_locator/);
   assert.doesNotMatch(repairCss, /content: "Assessment Result"/);
@@ -1672,4 +1672,25 @@ test("light-only Observatory fascia veil improves desktop readability without ch
   assert.match(mobile, /@media \(max-width: 820px\)[\s\S]*\.vigil-observatory-masthead\.has-artwork \.vigil-observatory-masthead-artwork \{\s*display: none !important;/);
   assert.doesNotMatch(component, /data-masthead-layout|vigil-observatory-masthead-visual/);
   assert.doesNotMatch(entry, /vigil-masthead-layout-experiment\.css/);
+});
+
+
+test("standards URL segments preserve version identity without unsafe directory characters", async () => {
+  const { standardSourceHref, standardSourceKeyFromSegment } = await import("../src/lib/vigilStandardRoutes.mjs");
+  const source = { vigil_source_id: "EXT-7DB18E82C9D3", source_version: "2024-07-12" };
+  assert.equal(standardSourceHref(source), "/observatory/ai-governance-standards/EXT-7DB18E82C9D3~2024-07-12/");
+  assert.notEqual(standardSourceHref(source), standardSourceHref({ ...source, source_version: "2026-07-27" }));
+  assert.equal(standardSourceKeyFromSegment("EXT-7DB18E82C9D3~2024-07-12"), "EXT-7DB18E82C9D3|2024-07-12");
+  assert.equal(standardSourceKeyFromSegment("EXT-7DB18E82C9D3|2024-07-12"), "EXT-7DB18E82C9D3|2024-07-12");
+  assert.match(standardSourceHref({ ...source, source_version: "4.0.0+gb0b85c5" }), /4\.0\.0\+gb0b85c5/);
+  assert.throws(() => standardSourceHref({ ...source, source_version: "../other" }));
+});
+
+
+test("taxonomy reference preserves historical exemplars without dead Case File hyperlinks", async () => {
+  const [pages, taxonomy] = await Promise.all([read("scripts/prepare-github-pages.js"), read("src/pages/vigil-failure-taxonomy.tsx")]);
+  assert.match(pages, /incidentRecords\.some\(record => record\.id === exemplar\.linked_incident_id\)/);
+  assert.match(pages, /Case File not in the current public registry/);
+  assert.match(taxonomy, /publicCaseIds\?\.has\(exemplar\.linked_incident_id\)/);
+  assert.match(taxonomy, /publicCaseIds\?\.has\(example\.incident_id\)/);
 });

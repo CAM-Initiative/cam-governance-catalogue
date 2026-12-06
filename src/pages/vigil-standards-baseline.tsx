@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { Shell } from "@/components/layout/Shell";
 import { VigilObservatoryNav } from "@/components/vigil/VigilObservatoryNav";
 import { VigilObservatoryMasthead } from "@/components/vigil/VigilObservatoryMasthead";
+import { standardSourceHref } from "@/lib/vigilStandardRoutes.mjs";
 import { VIGIL_MASTHEAD_ARTWORK } from "@/lib/vigilMastheadArtwork";
 import {
   canonicalIdentifierLabel,
@@ -196,7 +197,7 @@ export default function VigilStandardsBaseline() {
             {visibleSources.map((source) => {
               const key = externalSourceKey(source);
               const clauses = clausesBySource.get(key) ?? [];
-              const href = `/observatory/ai-governance-standards/${encodeURIComponent(key)}/`;
+              const href = standardSourceHref(source);
               return <article key={key} className="vigil-case-table-row vigil-standard-list-row">
                 <Link href={href} className="vigil-case-table-row-link vigil-standard-list-row-link" aria-label={`Open standard ${source.title}`}>
                   <div className="vigil-case-table-primary vigil-standard-list-primary">

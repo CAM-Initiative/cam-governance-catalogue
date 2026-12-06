@@ -14,6 +14,8 @@ import os
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from urllib.parse import unquote, urljoin, urlsplit
 from pathlib import Path
 from typing import Iterable
 
@@ -566,6 +568,90 @@ def validate_published_vigil_ui_contract() -> list[str]:
     return errors
 
 
+class PublicationLinks(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+        self.canonical = None
+        self.noindex = False
+        self.refresh = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "a" and attrs.get("href"):
+            self.links.append(attrs["href"])
+        elif tag == "link" and attrs.get("rel") == "canonical":
+            self.canonical = attrs.get("href")
+        elif tag == "meta":
+            if attrs.get("name", "").lower() == "robots":
+                self.noindex = "noindex" in attrs.get("content", "").lower()
+            if attrs.get("http-equiv", "").lower() == "refresh":
+                self.refresh = attrs.get("content", "")
+
+
+def validate_public_url_integrity() -> list[str]:
+    """Every published local page link must have a real file; SPA 404 fallback is not success."""
+    errors = []
+    origin = "https://www.cam-initiative.org"
+    docs = Path("docs").resolve()
+    sitemap_urls = {node.text.strip() for node in ET.parse(VIGIL_SITEMAP).getroot().iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc") if node.text}
+    seen = set()
+
+    def resolve_local(url):
+        parts = urlsplit(url)
+        if parts.scheme not in ("http", "https") or parts.hostname not in ("www.cam-initiative.org", "cam-initiative.org"):
+            return None
+        target = (docs / unquote(parts.path).lstrip("/")).resolve()
+        if not target.is_relative_to(docs):
+            return None
+        return target / "index.html" if target.is_dir() else target
+
+    for page in docs.rglob("index.html"):
+        path = "/" + page.parent.relative_to(docs).as_posix().strip("/") + "/"
+        if page.parent == docs:
+            path = "/"
+        url = origin + path
+        parsed = PublicationLinks()
+        parsed.feed(page.read_text(encoding="utf-8"))
+        if url in sitemap_urls:
+            seen.add(url)
+            if parsed.noindex or parsed.refresh is not None or parsed.canonical != url:
+                errors.append(f"Sitemap entry must be indexable, non-redirecting and self-canonical: {url}")
+        if parsed.refresh is not None:
+            if not parsed.refresh.startswith("0; url=") or parsed.canonical != parsed.refresh.removeprefix("0; url="):
+                errors.append(f"Invalid historical redirect: {url}")
+            target = resolve_local(parsed.canonical or "")
+            if target is None or not target.is_file() or target == page:
+                errors.append(f"Missing or looping historical redirect: {url}")
+            elif "data-publication-redirect=" in target.read_text(encoding="utf-8"):
+                errors.append(f"Chained historical redirect: {url}")
+        if path.startswith("/observatory/reports/"):
+            if not parsed.noindex or url in sitemap_urls:
+                errors.append(f"Printable report must remain outside search indexing: {url}")
+        for href in parsed.links:
+            if href.startswith(("#", "mailto:", "tel:", "javascript:")):
+                continue
+            try:
+                target = resolve_local(urljoin(url, href))
+            except ValueError:
+                continue
+            if target is not None and not target.is_file():
+                errors.append(f"Broken published local link: {url} -> {href}")
+
+    for url in sorted(sitemap_urls - seen):
+        errors.append(f"Sitemap URL has no published index.html: {url}")
+
+    records = json.loads(VIGIL_FALLBACK.read_text(encoding="utf-8")).get("records", [])
+    expected_reports = {r["id"] for r in records if r.get("record_type") == "incident" and r.get("id")}
+    reports = docs / "observatory" / "reports"
+    published_reports = {p.parent.name for p in reports.glob("*/index.html")}
+    if expected_reports != published_reports:
+        errors.append(f"Report entrypoints differ from canonical Incident IDs: missing {sorted(expected_reports - published_reports)}, unexpected {sorted(published_reports - expected_reports)}")
+    if not list((docs / "observatory" / "ai-governance-standards").glob("*/index.html")):
+        errors.append("No individual governance standard entrypoints published")
+    return sorted(set(errors))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Fail when website source changed but published docs/ output did not."
@@ -605,6 +691,7 @@ def main() -> int:
     errors: list[str] = []
     errors.extend(validate_homepage_crawl_navigation())
     errors.extend(validate_vigil_publication_integrity())
+    errors.extend(validate_public_url_integrity())
     errors.extend(validate_published_vigil_ui_contract())
 
     if website_source_changes and not docs_changes:

@@ -4,6 +4,7 @@ import { Link, useRoute } from "wouter";
 import { Shell } from "@/components/layout/Shell";
 import { VigilObservatoryNav } from "@/components/vigil/VigilObservatoryNav";
 import { VigilObservatoryMasthead } from "@/components/vigil/VigilObservatoryMasthead";
+import { loadVigilIncidentRecords } from "@/lib/vigilRegistry";
 import { VIGIL_MASTHEAD_ARTWORK } from "@/lib/vigilMastheadArtwork";
 import {
   loadFailureTaxonomy,
@@ -273,6 +274,14 @@ function ClassManualCard({
 }) {
   const linkedCases = caseFileExamples[item.class_id] ?? [];
   const invariantExemplars = item.invariant_exemplars ?? [];
+  const [publicCaseIds, setPublicCaseIds] = useState<Set<string> | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    loadVigilIncidentRecords().then(result => {
+      if (!cancelled) setPublicCaseIds(new Set(result.records.flatMap(record => typeof record.id === "string" ? [record.id] : [])));
+    }).catch(() => { if (!cancelled) setPublicCaseIds(null); });
+    return () => { cancelled = true; };
+  }, []);
 
   return <article className="vigil-taxonomy-manual-class" id={item.class_id.toLowerCase()}>
     <div className="vigil-taxonomy-manual-class-top">
@@ -342,10 +351,10 @@ function ClassManualCard({
         : linkedCases.length ? <ul>
           {linkedCases.map((example) => <li key={example.incident_id}>
             <span className="vigil-taxonomy-case-study-kicker">Case study · Failure evidenced</span>
-            <Link href={`/observatory/cases/${example.incident_id}/`}>
+            {publicCaseIds?.has(example.incident_id) ? <Link href={`/observatory/cases/${example.incident_id}/`}>
               <code>{example.incident_id}</code>
               <strong>{example.incident_title}</strong>
-            </Link>
+            </Link> : <span><code>{example.incident_id}</code> <strong>{example.incident_title}</strong><small>{publicCaseIds ? " · Case File not in the current public registry" : " · Case File link unavailable"}</small></span>}
             <p>{caseMeta(example)}</p>
           </li>)}
         </ul> : <p className="vigil-taxonomy-linked-cases-empty">No Case Files currently evidence failure for this class.</p>}
@@ -357,10 +366,10 @@ function ClassManualCard({
       <ul>
         {invariantExemplars.map((exemplar) => <li key={exemplar.linked_incident_id}>
           <span className="vigil-taxonomy-case-study-kicker">Case study · Invariant held</span>
-          <Link href={`/observatory/cases/${exemplar.linked_incident_id}/`}>
+          {publicCaseIds?.has(exemplar.linked_incident_id) ? <Link href={`/observatory/cases/${exemplar.linked_incident_id}/`}>
             <code>{exemplar.linked_incident_id}</code>
             <strong>{exemplar.title}</strong>
-          </Link>
+          </Link> : <span><code>{exemplar.linked_incident_id}</code> <strong>{exemplar.title}</strong><small>{publicCaseIds ? " · Case File not in the current public registry" : " · Case File link unavailable"}</small></span>}
           <p>Successful invariant{exemplar.exemplar_status ? ` · ${clean(exemplar.exemplar_status)}` : ""}</p>
           {exemplar.invariant_demonstrated ? <p className="vigil-taxonomy-exemplar-basis">{exemplar.invariant_demonstrated}</p> : null}
         </li>)}
