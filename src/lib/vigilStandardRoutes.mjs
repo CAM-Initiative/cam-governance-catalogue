@@ -3,7 +3,7 @@
 export function standardSourceSegment(source) {
   const id = source?.vigil_source_id;
   const version = source?.source_version;
-  if (typeof id !== "string" || !/^EXT-[A-F0-9]+$/.test(id) ||
+  if (typeof id !== "string" || !/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(id) ||
       typeof version !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._+-]*$/.test(version) || version.endsWith(".")) {
     throw new Error("Cannot publish a standard with an unsafe or missing source identity");
   }

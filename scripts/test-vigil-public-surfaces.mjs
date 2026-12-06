@@ -1428,7 +1428,7 @@ test("Compliance surfaces alignment results, normative force and internal eviden
   assert.match(component, /row\.assessedOn/);
   assert.doesNotMatch(component, /applicabilityStatus|findingBasis|SecondaryAssessmentGroup/);
   assert.match(rows, /Boundary means a relevant requirement/);
-  assert.match(rows, /\/observatory\/ai-governance-standards\//);
+  assert.match(rows, /standardSourceHref\(requirement\)/);
   assert.match(rows, /#vigil-evidence-reference-/);
   assert.doesNotMatch(rows, /authoritative_locator/);
   assert.doesNotMatch(repairCss, /content: "Assessment Result"/);
