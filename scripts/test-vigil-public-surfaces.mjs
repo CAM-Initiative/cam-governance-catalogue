@@ -1685,3 +1685,12 @@ test("standards URL segments preserve version identity without unsafe directory 
   assert.match(standardSourceHref({ ...source, source_version: "4.0.0+gb0b85c5" }), /4\.0\.0\+gb0b85c5/);
   assert.throws(() => standardSourceHref({ ...source, source_version: "../other" }));
 });
+
+
+test("taxonomy reference preserves historical exemplars without dead Case File hyperlinks", async () => {
+  const [pages, taxonomy] = await Promise.all([read("scripts/prepare-github-pages.js"), read("src/pages/vigil-failure-taxonomy.tsx")]);
+  assert.match(pages, /incidentRecords\.some\(record => record\.id === exemplar\.linked_incident_id\)/);
+  assert.match(pages, /Case File not in the current public registry/);
+  assert.match(taxonomy, /publicCaseIds\?\.has\(exemplar\.linked_incident_id\)/);
+  assert.match(taxonomy, /publicCaseIds\?\.has\(example\.incident_id\)/);
+});
