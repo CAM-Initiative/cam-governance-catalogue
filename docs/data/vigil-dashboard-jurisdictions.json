@@ -1,6 +1,6 @@
 {
   "source": "VIGIL canonical Incident jurisdictional_context.primary_jurisdiction",
-  "record_count": 245,
+  "record_count": 246,
   "records": [
     {
       "id": "VIGIL-INC-000001",
@@ -294,7 +294,7 @@
     },
     {
       "id": "VIGIL-INC-000063",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "jurisdiction": "United States"
     },
     {
@@ -354,7 +354,7 @@
     },
     {
       "id": "VIGIL-INC-000076",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "jurisdiction": "United States / Connecticut"
     },
     {
@@ -409,7 +409,7 @@
     },
     {
       "id": "VIGIL-INC-000089",
-      "version": "0.1.20",
+      "version": "0.2.0",
       "jurisdiction": "Australia / Commonwealth Parliament"
     },
     {
@@ -469,7 +469,7 @@
     },
     {
       "id": "VIGIL-INC-000101",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "jurisdiction": "global ChatGPT deployment"
     },
     {
@@ -589,7 +589,7 @@
     },
     {
       "id": "VIGIL-INC-000125",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "jurisdiction": "Not applicable — controlled simulation"
     },
     {
@@ -609,7 +609,7 @@
     },
     {
       "id": "VIGIL-INC-000130",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "jurisdiction": "Not applicable — controlled training"
     },
     {
@@ -644,7 +644,7 @@
     },
     {
       "id": "VIGIL-INC-000137",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "jurisdiction": "Not applicable — controlled training"
     },
     {
@@ -704,7 +704,7 @@
     },
     {
       "id": "VIGIL-INC-000150",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "jurisdiction": "Australia"
     },
     {
@@ -734,7 +734,7 @@
     },
     {
       "id": "VIGIL-INC-000156",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "jurisdiction": "United States / California"
     },
     {
@@ -754,7 +754,7 @@
     },
     {
       "id": "VIGIL-INC-000160",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "jurisdiction": "United States"
     },
     {
@@ -789,7 +789,7 @@
     },
     {
       "id": "VIGIL-INC-000167",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "jurisdiction": "United States / Oregon"
     },
     {
@@ -924,7 +924,7 @@
     },
     {
       "id": "VIGIL-INC-000194",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "jurisdiction": "United States"
     },
     {
@@ -949,17 +949,17 @@
     },
     {
       "id": "VIGIL-INC-000199",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "jurisdiction": "Cross-border"
     },
     {
       "id": "VIGIL-INC-000200",
-      "version": "0.1.10",
+      "version": "0.2.0",
       "jurisdiction": "France"
     },
     {
       "id": "VIGIL-INC-000201",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "jurisdiction": "Not established"
     },
     {
@@ -979,12 +979,12 @@
     },
     {
       "id": "VIGIL-INC-000205",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "jurisdiction": "United States; OpenAI internal evaluation and development"
     },
     {
       "id": "VIGIL-INC-000206",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "jurisdiction": "United States; OpenAI internal evaluation and development"
     },
     {
@@ -1014,7 +1014,7 @@
     },
     {
       "id": "VIGIL-INC-000212",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "jurisdiction": "Australia"
     },
     {
@@ -1225,6 +1225,11 @@
     {
       "id": "VIGIL-INC-000254",
       "version": "0.3.0",
+      "jurisdiction": ""
+    },
+    {
+      "id": "VIGIL-INC-000255",
+      "version": "0.1.2",
       "jurisdiction": ""
     }
   ]

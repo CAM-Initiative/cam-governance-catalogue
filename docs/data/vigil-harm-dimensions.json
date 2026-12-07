@@ -684,7 +684,7 @@
       ],
       "id": "VIGIL-INC-000076",
       "p": "specific_consequence",
-      "v": "1.2.0"
+      "v": "1.2.1"
     },
     {
       "d": [
@@ -814,7 +814,7 @@
       ],
       "id": "VIGIL-INC-000089",
       "p": "specific_consequence",
-      "v": "0.1.20"
+      "v": "0.2.0"
     },
     {
       "d": [
@@ -1301,7 +1301,7 @@
       ],
       "id": "VIGIL-INC-000150",
       "p": "specific_consequence",
-      "v": "0.5.0"
+      "v": "0.5.1"
     },
     {
       "d": [
@@ -1379,7 +1379,7 @@
       ],
       "id": "VIGIL-INC-000156",
       "p": "specific_consequence",
-      "v": "0.4.0"
+      "v": "0.5.0"
     },
     {
       "d": [
@@ -1435,7 +1435,7 @@
       ],
       "id": "VIGIL-INC-000160",
       "p": "specific_consequence",
-      "v": "0.4.0"
+      "v": "0.4.1"
     },
     {
       "d": [
@@ -1675,7 +1675,7 @@
       ],
       "id": "VIGIL-INC-000199",
       "p": "specific_consequence",
-      "v": "0.2.0"
+      "v": "0.3.0"
     },
     {
       "d": [
@@ -1694,7 +1694,7 @@
       ],
       "id": "VIGIL-INC-000200",
       "p": "specific_consequence",
-      "v": "0.1.10"
+      "v": "0.2.0"
     },
     {
       "d": [
@@ -2030,7 +2030,7 @@
       "vigil/records/incidents/"
     ]
   },
-  "record_count": 245,
+  "record_count": 246,
   "registry_type": "vigil_harm_dimensions",
   "source": "vigil/records/incidents/",
   "version": 1
