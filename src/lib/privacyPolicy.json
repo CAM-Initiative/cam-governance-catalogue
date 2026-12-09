@@ -1,16 +1,26 @@
 {
-  "lastUpdated": "19 October 2026",
-  "intro": "Plain-language privacy information for the CAM Initiative public website, email correspondence, VIGIL Case File issue-reporting forms and optional advertising. It describes current and conditional site behaviour and does not claim legal certification or regulatory compliance.",
+  "lastUpdated": "9 December 2026",
+  "intro": "Privacy information for the CAM Initiative public website, VIGIL Observatory research records, email correspondence, Case File issue-reporting forms and optional advertising. This policy describes current and conditional practices and does not claim legal certification or regulatory compliance.",
   "sections": [
     {
       "id": "overview",
       "title": "Overview",
-      "body": "This policy explains the current CAM Initiative website. The site is published as a static public website. Where enabled, it offers a Case File issue-reporting form for challenging evidence, references and assessments in existing VIGIL Observatory records. It does not provide user accounts or a general confidential evidence-upload service."
+      "body": "This policy explains the privacy practices of CAM Initiative in operating its public website and conducting VIGIL Observatory research. The site is published as a static public website. Where enabled, it offers a Case File issue-reporting form for challenging evidence, references and assessments in existing VIGIL Observatory records. It does not provide user accounts or a general confidential evidence-upload service."
+    },
+    {
+      "id": "research-records",
+      "title": "Research records and publicly accessible information",
+      "body": "The VIGIL Observatory is an independent research database documenting and assessing the observable conduct of artificial intelligence systems and their associated governance environments. Research records may contain or reference publicly accessible information, including news articles, research publications, organisational disclosures and public social media posts, including posts on X (formerly Twitter). Where relevant to substantiating a research finding, records may include attributed quotations, screenshots, public usernames, names and links to original sources. Linked sources may themselves contain personal information. Personal information is incidental to the research purpose rather than the primary subject of collection. Identifying personal information drawn from public sources is published only where it is publicly accessible, citation-based and relevant to the research, source attribution or evidentiary integrity. Public accessibility does not remove applicable privacy or copyright protections."
+    },
+    {
+      "id": "ai-assisted-research",
+      "title": "Artificial intelligence and research assessment",
+      "body": "CAM Initiative uses AI-assisted tools to support research discovery, evidence analysis, classification and assessment of AI system conduct. These activities are directed towards understanding AI systems and their governance, rather than profiling individuals. Research findings and publication decisions are subject to CAM Initiative's governance and review processes."
     },
     {
       "id": "information-you-send",
       "title": "Information you choose to send",
-      "body": "The website includes contact links that open your email application. Nothing is sent to CAM Initiative by selecting an email contact link alone. Information reaches us when you send an email or submit an enabled Case File report. Opening the reporting form without submitting does not create a review record, although an enabled anti-abuse verification service may process technical data."
+      "body": "The website includes contact links that open your email application. Nothing is sent to CAM Initiative by selecting an email contact link alone. Information you choose to submit directly reaches us when you send an email or submit an enabled Case File report. Opening the reporting form without submitting does not create a review record, although an enabled anti-abuse verification service may process technical data."
     },
     {
       "id": "evidence-and-corrections",
@@ -59,8 +69,8 @@
     },
     {
       "id": "access-and-removal",
-      "title": "Access, correction, redaction, and removal",
-      "body": "You may request access, correction, contributor-detail redaction, or removal where practicable. Public repository history, forks, archives, email delivery, evidence-integrity needs, legal obligations, or public-interest retention may limit what can be changed."
+      "title": "Access, correction, redaction and removal",
+      "body": "CAM Initiative recognises that individuals may subsequently change their preferences regarding information they have previously made publicly accessible. You may request access to or correction of your personal information. Individuals whose personal information or social media content appears in a VIGIL research record may request correction, redaction, anonymisation or removal by contacting ethics@cam-initiative.org. Requests will be considered individually, taking into account personal privacy, the relevance of the information, evidentiary integrity, applicable legal obligations and the public interest in maintaining accurate research records. Where practicable, identifying information or reproduced source material may be removed without removing the underlying research findings. While CAM Initiative can amend or remove information from its current published research records, historical repository versions may persist, and it cannot guarantee removal of material previously downloaded, independently archived or redistributed by third parties. Previously delivered email cannot necessarily be recalled."
     },
     {
       "id": "non-affiliation",
