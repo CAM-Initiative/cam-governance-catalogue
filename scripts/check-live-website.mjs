@@ -58,6 +58,11 @@ async function suite(name, engine, options) {
       await alignedRank.waitFor({ state: "visible" });
       const alignedCount = Number(await alignedRank.locator(".vigil-dashboard-failure-count").innerText());
       await alignedRank.click();
+      const alignedDialog = page.getByRole("dialog");
+      await alignedDialog.waitFor({ state: "visible", timeout: deadline });
+      assert.equal(await page.getByRole("button", { name: "Remove fidelity class filter" }).count(), 0, "Opening a definition must not apply a filter");
+      await alignedDialog.getByRole("button", { name: "Filter Aligned Case Files", exact: true }).click();
+      await alignedDialog.waitFor({ state: "hidden", timeout: deadline });
       await page.locator(".vigil-dashboard-selection-chip").filter({ hasText: /^Aligned: FC-/ }).waitFor();
       await page.locator(".vigil-dashboard-filter-match-count").getByText(`${alignedCount} matching case ${alignedCount === 1 ? "file" : "files"}`, { exact: true }).waitFor();
       await notAligned.click();
@@ -66,6 +71,11 @@ async function suite(name, engine, options) {
       const failureRank = page.getByRole("list", { name: "Not aligned Fidelity Classes" }).getByRole("button").first();
       const failureCount = Number(await failureRank.locator(".vigil-dashboard-failure-count").innerText());
       await failureRank.click();
+      const failureDialog = page.getByRole("dialog");
+      await failureDialog.waitFor({ state: "visible", timeout: deadline });
+      assert.equal(await page.getByRole("button", { name: "Remove fidelity class filter" }).count(), 0, "Changing outcome mode must clear the earlier class filter");
+      await failureDialog.getByRole("button", { name: "Filter Not aligned Case Files", exact: true }).click();
+      await failureDialog.waitFor({ state: "hidden", timeout: deadline });
       await page.locator(".vigil-dashboard-selection-chip").filter({ hasText: /^Not aligned: FC-/ }).waitFor();
       await page.locator(".vigil-dashboard-filter-match-count").getByText(`${failureCount} matching case ${failureCount === 1 ? "file" : "files"}`, { exact: true }).waitFor();
       await page.getByRole("button", { name: "Remove fidelity class filter" }).click();
