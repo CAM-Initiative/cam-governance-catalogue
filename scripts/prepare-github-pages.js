@@ -28,6 +28,7 @@ const repoRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const harmMethodology = JSON.parse(readFileSync(join(repoRoot, "src", "data", "vigil-harm-methodology.json"), "utf8"));
 const harmReferences = JSON.parse(readFileSync(join(repoRoot, "src", "data", "vigil-harm-references.json"), "utf8"));
 const privacyPolicy = JSON.parse(readFileSync(join(repoRoot, "src", "lib", "privacyPolicy.json"), "utf8"));
+const engagement = JSON.parse(readFileSync(join(repoRoot, "src", "lib", "engagement.json"), "utf8"));
 const docsDir = join(repoRoot, "docs");
 const indexPath = join(docsDir, "index.html");
 const fallbackPath = join(docsDir, "404.html");
@@ -180,6 +181,7 @@ const homepageCrawlFallback = `<main data-static-crawl-fallback="home" style="ma
   <nav aria-label="CAM Initiative primary navigation">
     <ul>
       <li><a href="/about/">About CAM Initiative</a></li>
+      <li><a href="/engagement/">Advisory, Consultation &amp; Media Engagement</a></li>
       <li><a href="/observatory/">VIGIL Observatory</a></li>
       <li><a href="/observatory/cases/">VIGIL Observatory Case Files</a></li>
       <li><a href="/observatory/alignment-taxonomy/">VIGIL Alignment Taxonomy</a></li>
@@ -217,6 +219,7 @@ const vigilAboutFallbackBody = `<main data-static-crawl-fallback="vigil-about" s
   <nav aria-label="CAM Initiative resources">
     <ul>
       <li><a href="/knowledge-base/">Open the CAM Initiative Knowledge Base</a></li>
+      <li><a href="/engagement/">Advisory, Consultation &amp; Media Engagement</a></li>
       <li><a href="/observatory/cases/">Browse VIGIL Observatory Case Files</a></li>
       <li><a href="https://github.com/CAM-Initiative/Vigil" rel="noreferrer">VIGIL Observatory repository</a></li>
       <li><a href="https://github.com/CAM-Initiative/Caelestis" rel="noreferrer">CAELESTIS repository</a></li>
@@ -259,6 +262,7 @@ for (const retiredRouteDir of retiredPublicRouteDirs) {
 
 const staticRoutes = [
   ["/about", "About CAM Initiative", aboutDescription],
+  ["/engagement", `${engagement.title} | CAM Initiative`, engagement.description],
   ["/licensing", "Copyright & Licence | CAM Initiative", "Copyright, citation, reuse and licence information for VIGIL Observatory and CAM Initiative materials."],
   ["/datasets", "CAM Governance Datasets", "Machine-readable CAM and VIGIL Observatory governance datasets and registries."],
   ["/policy", "CAM Initiative Policy", "Policy, governance and publication information for CAM Initiative."],
@@ -284,8 +288,16 @@ const privacyStaticBody = `<main data-static-crawl-fallback="privacy" style="max
   ${privacyPolicy.sections.map(section => `<section id="${escapeHtml(section.id)}"><h2>${escapeHtml(section.title)}</h2><p>${escapeHtml(section.body)}</p></section>`).join("\n  ")}
 </main>`;
 
+const engagementStaticBody = `<main data-static-crawl-fallback="engagement" style="max-width:72rem;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif">
+  <p>CAM Initiative</p><h1>${escapeHtml(engagement.title)}</h1>
+  <p>${escapeHtml(engagement.intro)}</p><p>${escapeHtml(engagement.founder)}</p>
+  <p><a href="mailto:${escapeHtml(engagement.email)}?subject=Advisory%20and%20consultation%20enquiry">Consultation enquiries</a> · <a href="mailto:${escapeHtml(engagement.email)}?subject=Media%20enquiry">Media enquiries</a></p>
+  ${engagement.sections.map(section => `<section id="${escapeHtml(section.id)}"><h2>${escapeHtml(section.title)}</h2><p>${escapeHtml(section.body)}</p>${section.items ? listHtml(section.items) : ""}${section.id === "policy-engagement" ? `<p><a href="/policy/">Explore policy papers and submissions</a>.</p>` : ""}${section.id === "media" ? `<p><a href="/observatory/cases/">Explore VIGIL Observatory Case Files</a> and <a href="/observatory/alignment-taxonomy/">the Alignment Taxonomy</a>.</p>` : ""}${section.id === "contact" ? `<p><a href="mailto:${escapeHtml(engagement.email)}">${escapeHtml(engagement.email)}</a> · <a href="/privacy/">Privacy Policy</a></p>` : ""}</section>`).join("\n  ")}
+</main>`;
+
 const staticRouteBodies = new Map([
   ["/privacy", privacyStaticBody],
+  ["/engagement", engagementStaticBody],
   ["/knowledge-base", `<main data-static-crawl-fallback="knowledge-base" style="max-width:72rem;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif">
     <p>CAM Initiative</p>
     <h1>Knowledge Base</h1>

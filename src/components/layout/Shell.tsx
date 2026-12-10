@@ -7,6 +7,7 @@ import { AdSenseRail, adsenseRailEnabled, adRailEligibleRoute } from "@/componen
 const mobileLinks = [
   { href: "/", label: "Home", internal: true },
   { href: "/about/", label: "About", internal: true },
+  { href: "/engagement/", label: "Advisory & Media", internal: true },
   { href: "/knowledge-base/", label: "Knowledge Base", internal: true },
   { href: "/observatory/cases/", label: "Case Files", internal: true },
   { href: "/observatory/alignment-taxonomy/", label: "Alignment Taxonomy", internal: true },
@@ -22,6 +23,7 @@ const mobileLinks = [
 const homeLinks = [
   { href: "/", label: "Overview" },
   { href: "/about/", label: "About" },
+  { href: "/engagement/", label: "Advisory & Media" },
   { href: "/knowledge-base/", label: "Knowledge Base" },
   { href: "/licensing/", label: "Copyright & Licence" },
   { href: "/privacy/", label: "Privacy" },
@@ -32,6 +34,7 @@ const vigilLinks = [
   { href: "/observatory/alignment-taxonomy/", label: "VIGIL Observatory Alignment Taxonomy", navLabel: "Alignment Taxonomy" },
   { href: "/observatory/harm-impact-assessment/", label: "Harm Impact Assessment", navLabel: "Harm Impact Assessment" },
   { href: "/policy/", label: "VIGIL Observatory Policy", navLabel: "Policy" },
+  { href: "/engagement/", label: "CAM Initiative Advisory, Consultation and Media Engagement", navLabel: "Advisory & Media" },
   { href: "/observatory/ai-governance-standards/", label: "VIGIL Observatory AI Governance Standards", navLabel: "AI Governance Standards" },
 ];
 
@@ -47,7 +50,7 @@ export function Shell({ children }: { children: ReactNode }) {
   // opened Case Files retain their existing wide-screen advertising rail.
   const dashboardLanding = ["/observatory", "/observatory/cases"].includes(location.replace(/\/+$/, "") || "/");
   const showAdRail = adsenseRailEnabled && adRailEligibleRoute(location) && !dashboardLanding;
-  const isHomeActive = location === "/" || location === "/about/" || location === "/licensing/" || location === "/privacy/" || isKnowledgeBaseHome;
+  const isHomeActive = location === "/" || location === "/about/" || location === "/engagement/" || location === "/licensing/" || location === "/privacy/" || isKnowledgeBaseHome;
   const isVigilActive = !isKnowledgeBaseHome && (location === "/observatory/" || location.startsWith("/observatory/"));
   const isDatasetsActive = location === "/datasets/" || location.startsWith("/datasets/");
 
@@ -166,6 +169,8 @@ export function Shell({ children }: { children: ReactNode }) {
             <Link href="/licensing/">Copyright & Licence</Link>
             <span aria-hidden="true">·</span>
             <Link href="/privacy/">Privacy</Link>
+            <span aria-hidden="true">·</span>
+            <Link href="/engagement/">Advisory &amp; Media</Link>
           </div>
 
           <nav aria-label="Footer" className="site-social-links">

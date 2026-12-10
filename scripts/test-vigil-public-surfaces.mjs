@@ -1694,3 +1694,25 @@ test("taxonomy reference preserves historical exemplars without dead Case File h
   assert.match(taxonomy, /publicCaseIds\?\.has\(exemplar\.linked_incident_id\)/);
   assert.match(taxonomy, /publicCaseIds\?\.has\(example\.incident_id\)/);
 });
+
+
+test("Advisory and media engagement has shared public copy, navigation and crawlable publication", async () => {
+  const [copy, app, shell, page, pages, about] = await Promise.all([
+    read("src/lib/engagement.json"), read("src/App.tsx"), read("src/components/layout/Shell.tsx"),
+    read("src/pages/engagement.tsx"), read("scripts/prepare-github-pages.js"), read("src/pages/about.tsx"),
+  ]);
+  const engagement = JSON.parse(copy);
+  assert.equal(engagement.email, "ethics@cam-initiative.org");
+  assert.deepEqual(engagement.sections.map(section => section.id), ["policy-engagement", "consultancy", "media", "topics", "independence", "contact"]);
+  assert.match(engagement.founder, /elected representatives, policymakers and government stakeholders/);
+  assert.match(engagement.sections.find(section => section.id === "independence").body, /political neutrality and research independence/);
+  assert.ok(app.includes('<Route path="/engagement" component={Engagement} />'));
+  assert.ok(shell.includes('href: "/engagement/"'));
+  assert.ok(about.includes('href="/engagement/"'));
+  assert.ok(page.includes('import engagement from "@/lib/engagement.json"'));
+  assert.ok(page.includes("Media%20enquiry"));
+  assert.ok(pages.includes('"engagement.json"'));
+  assert.ok(pages.includes('["/engagement", engagementStaticBody]'));
+  assert.ok(pages.includes('data-static-crawl-fallback="engagement"'));
+  assert.ok(pages.includes('["/engagement",'));
+});

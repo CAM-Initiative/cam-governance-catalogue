@@ -1,0 +1,47 @@
+{
+  "title": "Advisory, Consultation & Media Engagement",
+  "description": "Independent, evidence-informed AI governance advice, policy consultation and media commentary from the CAM Initiative in Western Australia.",
+  "intro": "The CAM Initiative provides independent, evidence-informed perspectives on artificial intelligence governance, emerging technologies and their social, economic and regulatory implications. Its research draws on documented AI incidents, governance failures and successful alignment behaviours examined through the VIGIL Observatory.",
+  "founder": "Founded by Dr Michelle Vivian O’Rourke, an independent AI governance researcher based in Perth, Western Australia, the CAM Initiative engages with elected representatives, policymakers and government stakeholders to inform discussions on emerging technology and AI governance.",
+  "email": "ethics@cam-initiative.org",
+  "sections": [
+    {
+      "id": "policy-engagement",
+      "title": "Policy and government engagement",
+      "body": "We welcome enquiries from political leaders, parliamentary offices, government officials, regulators and public institutions seeking independent research perspectives, evidence briefings and consultation on AI policy and governance."
+    },
+    {
+      "id": "consultancy",
+      "title": "Specialist consultation",
+      "body": "Tailored research, governance analysis, policy development, evidence briefings and specialist advisory services may be arranged by agreement. Scope, deliverables and any applicable fees are agreed in advance, subject to relevant approvals. Enquiries from industry, academic institutions and standards organisations are also welcome."
+    },
+    {
+      "id": "media",
+      "title": "Media enquiries",
+      "body": "Dr O’Rourke is available by arrangement for interviews, expert commentary, research demonstrations and background briefings for radio, television, print, podcasts and digital media. VIGIL provides a research foundation for explaining what real-world AI incidents and successful safeguards reveal about the protections society needs."
+    },
+    {
+      "id": "topics",
+      "title": "Areas of expertise",
+      "body": "Consultation and media discussion may address the following areas:",
+      "items": [
+        "AI governance, regulatory policy and minimum governance protections",
+        "Real-world AI incidents, alignment outcomes, accountability and assurance",
+        "AI companionship, human–AI relationships and human dignity",
+        "Economic displacement, workforce transformation and the distribution of productivity gains",
+        "AI-enabled cybersecurity risks, resilience and organisational preparedness",
+        "Technology-neutral governance obligations and the pace of regulatory change"
+      ]
+    },
+    {
+      "id": "independence",
+      "title": "Research independence",
+      "body": "CAM Initiative maintains political neutrality and research independence across its engagements. Consultation does not imply endorsement, affiliation or a formal appointment by any government or organisation. The VIGIL Observatory remains a publicly accessible research resource; commissioned services do not determine its evidence assessments."
+    },
+    {
+      "id": "contact",
+      "title": "Contact us",
+      "body": "To discuss an interview, policy consultation or advisory engagement, please include your organisation, the subject of your enquiry, the proposed scope or interview format, and any relevant deadline."
+    }
+  ]
+}
