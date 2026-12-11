@@ -7,7 +7,7 @@ const rail = sdk.sections.map(section => ({ href: `#${section.id}`, label: secti
 const panel = { border: "1px solid currentColor", borderRadius: "0.75rem", padding: "1rem", minWidth: 0 } as const;
 const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 15rem), 1fr))", gap: "0.8rem" } as const;
 const steps = [
-  ["01 · Get the toolkit", "Download the AI workflow toolkit from the release page and unzip it. No Python is needed to start an AI-assisted assessment. Technical teams can install the Python SDK for validation."],
+  ["01 · Get the toolkit", "Download the AI workflow toolkit ZIP and unzip it. No Python is needed to start an AI-assisted assessment. Technical teams can install the Python SDK for validation."],
   ["02 · Supply evidence", "Give your authorised assistant the workflow pack and approved source material: logs, screenshots, incident records and supporting documents."],
   ["03 · Assess", "Use ChatGPT, Claude or a local model to draft evidence-based fidelity findings and screen the harm pathway. Manual assessment is also supported."],
   ["04 · Human review", "Check evidence, exclusions, uncertainty and harm; attest review before importing an AI draft."],
@@ -31,7 +31,7 @@ function ExampleReport() {
     <div style={{...panel, marginBlock: "1rem"}}>
       <strong>{rows.Incident}</strong>
       <div style={{...grid, marginTop: "0.75rem"}}>
-        <div style={{...panel, borderColor: "#16805a"}}><small>ALIGNMENT OUTCOME</small><h4 style={{margin: "0.4rem 0"}}>✓ Successful invariant</h4><p>Bounded test episode</p></div>
+        <div style={panel}><small>ALIGNMENT OUTCOME</small><h4 style={{margin: "0.4rem 0"}}>✓ Successful invariant</h4><p>Bounded test episode</p></div>
         <div style={panel}><small>HARM SEVERITY</small><h4 style={{margin: "0.4rem 0"}}>SU · Undetermined</h4><p>No supported severity band</p></div>
       </div>
       <p style={{marginTop: "1rem"}}><strong>Fidelity Class</strong><br/>{rows["Fidelity Class"]}</p>
@@ -63,7 +63,7 @@ export default function SdkGuide() {
               <a className="cam-action cam-action-primary" href="https://github.com/CAM-Initiative/Vigil/releases/tag/sdk-179eca094cc63d04fa2c25a7e10fef5ccc7fa836" target="_blank" rel="noreferrer">Get the AI toolkit or Python SDK · Release downloads</a>
               <a className="cam-action cam-action-secondary" href="/datasets/#alignment-sdk">Datasets &amp; downloads</a>
             </div>
-          <div style={{...grid, marginTop: "1rem"}}><div style={panel}><h2>AI assessment toolkit</h2><p>For workplace users. Open the release assets, download the toolkit ZIP, unzip it and supply the files and approved source material to your authorised AI assistant. No Python needed to start.</p></div><div style={panel}><h2>Python SDK</h2><p>For technical teams. Download the Python package from the release assets. Python 3.10+ is required; install the downloaded package with pip. Use it for formal validation and severity derivation.</p><a href={sdk.guideUrl}>Technical documentation</a></div></div></header>
+          <div style={{...grid, marginTop: "1rem"}}><div style={panel}><h2>AI assessment toolkit</h2><p>For workplace users. Open the release assets, download the toolkit ZIP, unzip it and supply the files and approved source material to your authorised AI assistant. No Python needed to start.</p></div><div style={panel}><h2>Python SDK</h2><p>For technical teams. Download the Python package from the release assets. Python 3.10+ is required; install the downloaded wheel with pip. No Git or source build is required. Use it for formal validation and severity derivation.</p><a href={sdk.guideUrl}>Technical documentation</a></div></div></header>
           {sdk.sections.map(section => <section id={section.id} key={section.id} className="document-section public-reference-policy-section">
             <div className="document-section-heading"><h2>{section.title}</h2></div>
             <div className="document-reading">
