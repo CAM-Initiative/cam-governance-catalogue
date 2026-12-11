@@ -74,8 +74,8 @@ function DatasetSection({
       {onDownload ? <button type="button" className="cam-action cam-action-secondary" onClick={onDownload} disabled={downloading}>
         {downloading ? "Preparing download…" : downloadLabel}<Download aria-hidden="true" />
       </button> : null}
-      {!onDownload && downloadHref ? <a className="cam-action cam-action-secondary" href={downloadHref} target="_blank" rel="noreferrer">
-        {downloadLabel}<Download aria-hidden="true" />
+      {!onDownload && downloadHref ? <a className="cam-action cam-action-secondary" href={downloadHref} target={downloadHref.startsWith("/") ? undefined : "_blank"} rel="noreferrer">
+        {downloadLabel}{!downloadHref.startsWith("/") && <Download aria-hidden="true" />}
       </a> : null}
     </div>
   </section>;
@@ -247,10 +247,10 @@ export default function Datasets() {
             id="alignment-sdk"
             eyebrow="VIGIL Observatory"
             title="VIGIL Alignment SDK"
-            description="A Python toolkit designed for organisations to assess their own AI incidents using the VIGIL Alignment Taxonomy and Harm Impact Matrix. Record evidence-based alignment findings, derive severity across twelve harm dimensions, and generate structured JSON or Markdown reports. A portable workflow supports AI-assisted assessment in an organisation's own ChatGPT, Claude or local model environment. The SDK itself does not transmit incident data to CAM Initiative. Free to use under the VIGIL SDK Free-Use Licence v1.0, including commercial internal assessment and reporting. The alpha source and build instructions are available; a prebuilt public package is not yet available."
-            status="Version 0.1.0 · Alpha · Free to use"
+            description="An AI assessment toolkit and prebuilt Python SDK for organisations to assess their own incidents using the VIGIL Alignment Taxonomy and Harm Impact Matrix. Use your authorised AI assistant to draft findings, then review and validate the assessment with the SDK. Export JSON or Markdown reports. Both packages are available under the VIGIL SDK Free-Use Licence v1.0."
+            status="Alpha · Prebuilt packages available"
             downloadHref="/datasets/sdk/"
-            downloadLabel="Explore the SDK and installation guide"
+            downloadLabel="Assessment guide and downloads"
           />
           <p className="document-reading"><a href="/licensing/#sdk-free-use">VIGIL SDK Free-Use Licence v1.0</a> · Limited proprietary licence; not open source.</p>
 
