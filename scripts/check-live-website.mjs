@@ -88,7 +88,7 @@ async function suite(name, engine, options) {
 
       // Direct landing page and client navigation are distinct execution paths.
       await page.goto(url("/"), { waitUntil: "domcontentloaded" });
-      await page.getByRole("link", { name: "Explore the evidence" }).click();
+      await page.locator("main a[href='/observatory/cases/']").filter({visible: true}).first().click();
       await checkLibrary(page);
       await page.goto(url("/"), { waitUntil: "domcontentloaded" });
       if (options.isMobile) {
@@ -103,6 +103,28 @@ async function suite(name, engine, options) {
       await page.getByRole("tab", { name: /assessment/i }).first().click();
       await page.locator('[role="tabpanel"]').waitFor({ state: "visible" });
       assert.ok((await page.locator('[role="tabpanel"]').innerText()).trim().length > 20, "Assessment is empty");
+      // Exercise actual public destinations, independent of CTA wording or CSS.
+      await page.goto(url("/"), { waitUntil: "domcontentloaded" });
+      await page.locator("main.premium-home a[href='/datasets/sdk/']").waitFor({ state: "visible", timeout: deadline });
+      await page.locator("main.premium-home a[href='/datasets/sdk/']").click();
+      await page.waitForURL("**/datasets/sdk/");
+      await page.locator("main #workflow").waitFor({ state: "visible", timeout: deadline });
+      await page.locator("main #output").waitFor({ state: "visible" });
+      assert.ok(await page.locator("main a[href*='github.com/CAM-Initiative/Vigil/']").first().isVisible(), "SDK guide must expose an accessible repository or release link");
+      await page.goto(url("/engagement/"), { waitUntil: "domcontentloaded" });
+      const expertise = page.locator("main #topics ul");
+      await expertise.waitFor({ state: "visible", timeout: deadline });
+      assert.ok(await expertise.locator("li").count(), "Expertise list must not be empty");
+      for (const item of await expertise.locator("li").all()) {
+        assert.ok(await item.isVisible() && (await item.innerText()).trim(), "Expertise entries must be readable");
+      }
+      const contacts = page.locator("main header a[href^='mailto:']");
+      assert.ok(await contacts.count(), "Engagement must expose a contact action");
+      const addresses = await contacts.evaluateAll(links => links.map(link => link.getAttribute("href").split("?")[0].toLowerCase()));
+      assert.equal(new Set(addresses).size, addresses.length, "Duplicate primary contact actions");
+      if (options.isMobile) {
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), "Engagement page must fit the mobile viewport");
+      }
       assert.deepEqual(errors, [], "Uncaught browser errors");
     } finally { await context.close(); }
 
