@@ -122,6 +122,19 @@ async function suite(name, engine, options) {
       await page.getByRole("figure", {name: "SDK assessment workflow"}).waitFor({state:"visible"});
       await page.getByRole("article", {name:"Fictional report example"}).waitFor({state:"visible"});
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), "SDK guide must fit the viewport");
+      // Verify the real SDK controls remain usable in both appearances.
+      const themeToggle = page.locator("button.theme-toggle:visible");
+      const wasDark = await page.evaluate(() => document.documentElement.dataset.theme === "dark");
+      if (!wasDark) await themeToggle.click();
+      await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
+      for (const suffix of [".zip", ".whl"]) {
+        const link = page.locator("main header a[href$='" + suffix + "']");
+        assert.ok(await link.isVisible(), "SDK download must remain visible in dark appearance");
+      }
+      assert.ok(await page.getByRole("figure", {name:"SDK assessment workflow"}).isVisible());
+      assert.ok(await page.getByRole("article", {name:"Fictional report example"}).isVisible());
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), "Dark appearance must fit the viewport");
+      if (!wasDark) await themeToggle.click();
       if (options.isMobile) {
         await page.getByRole("button", { name: "Menu", exact: true }).click();
         assert.equal(await page.getByRole("navigation", {name:"Mobile navigation"}).locator("a[href='/engagement/']").count(), 1, "Mobile menu must expose one engagement destination");
