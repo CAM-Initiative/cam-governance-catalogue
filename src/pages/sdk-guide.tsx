@@ -7,7 +7,7 @@ const rail = sdk.sections.map(section => ({ href: `#${section.id}`, label: secti
 const panel = { border: "1px solid currentColor", borderRadius: "0.75rem", padding: "1rem", minWidth: 0 } as const;
 const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 15rem), 1fr))", gap: "0.8rem" } as const;
 const steps = [
-  ["01 · Install", "Build and install the SDK locally using the official guide."],
+  ["01 · Get the toolkit", "Download the AI workflow toolkit from the release page and unzip it. No Python is needed to start an AI-assisted assessment. Technical teams can install the Python SDK for validation."],
   ["02 · Supply evidence", "Give your authorised assistant the workflow pack and approved source material: logs, screenshots, incident records and supporting documents."],
   ["03 · Assess", "Use ChatGPT, Claude or a local model to draft evidence-based fidelity findings and screen the harm pathway. Manual assessment is also supported."],
   ["04 · Human review", "Check evidence, exclusions, uncertainty and harm; attest review before importing an AI draft."],
@@ -60,10 +60,10 @@ export default function SdkGuide() {
             <p>{sdk.description}</p>
             <p className="public-reference-meta">{sdk.status}</p>
             <div className="cam-action-row">
-              <a className="cam-action cam-action-primary" href={sdk.guideUrl} target="_blank" rel="noreferrer">Get the SDK · Build and install</a>
+              <a className="cam-action cam-action-primary" href="https://github.com/CAM-Initiative/Vigil/releases/tag/sdk-179eca094cc63d04fa2c25a7e10fef5ccc7fa836" target="_blank" rel="noreferrer">Get the AI toolkit or Python SDK · Release downloads</a>
               <a className="cam-action cam-action-secondary" href="/datasets/#alignment-sdk">Datasets &amp; downloads</a>
             </div>
-          </header>
+          <div style={{...grid, marginTop: "1rem"}}><div style={panel}><h2>AI assessment toolkit</h2><p>For workplace users. Open the release assets, download the toolkit ZIP, unzip it and supply the files and approved source material to your authorised AI assistant. No Python needed to start.</p></div><div style={panel}><h2>Python SDK</h2><p>For technical teams. Download the Python package from the release assets. Python 3.10+ is required; install the downloaded package with pip. Use it for formal validation and severity derivation.</p><a href={sdk.guideUrl}>Technical documentation</a></div></div></header>
           {sdk.sections.map(section => <section id={section.id} key={section.id} className="document-section public-reference-policy-section">
             <div className="document-section-heading"><h2>{section.title}</h2></div>
             <div className="document-reading">
