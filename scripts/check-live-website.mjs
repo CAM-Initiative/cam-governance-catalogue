@@ -122,6 +122,14 @@ async function suite(name, engine, options) {
       await page.getByRole("figure", {name: "SDK assessment workflow"}).waitFor({state:"visible"});
       await page.getByRole("article", {name:"Fictional report example"}).waitFor({state:"visible"});
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), "SDK guide must fit the viewport");
+      if (options.isMobile) {
+        await page.getByRole("button", { name: "Menu", exact: true }).click();
+        assert.equal(await page.getByRole("navigation", {name:"Mobile navigation"}).locator("a[href='/engagement/']").count(), 1, "Mobile menu must expose one engagement destination");
+        await page.getByRole("button", { name: "Menu", exact: true }).click();
+      } else {
+        const nav = page.getByRole("navigation", {name:"Primary navigation"});
+        assert.equal(await nav.locator("a[href='/engagement/']").count(), 1, "Primary navigation must not duplicate the engagement destination");
+      }
       await page.goto(url("/engagement/"), { waitUntil: "domcontentloaded" });
       const expertise = page.locator("main #topics ul");
       await expertise.waitFor({ state: "visible", timeout: deadline });

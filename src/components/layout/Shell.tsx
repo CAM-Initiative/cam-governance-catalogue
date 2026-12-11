@@ -34,7 +34,6 @@ const vigilLinks = [
   { href: "/observatory/alignment-taxonomy/", label: "VIGIL Observatory Alignment Taxonomy", navLabel: "Alignment Taxonomy" },
   { href: "/observatory/harm-impact-assessment/", label: "Harm Impact Assessment", navLabel: "Harm Impact Assessment" },
   { href: "/policy/", label: "VIGIL Observatory Policy", navLabel: "Policy" },
-  { href: "/engagement/", label: "CAM Initiative Advisory, Consultation and Media Engagement", navLabel: "Advisory & Media" },
   { href: "/observatory/ai-governance-standards/", label: "VIGIL Observatory AI Governance Standards", navLabel: "AI Governance Standards" },
 ];
 
