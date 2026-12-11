@@ -89,7 +89,7 @@ export default function Licensing() {
               <p><strong>Free to use for incident assessment and reporting; proprietary, not open source.</strong> The SDK-specific licence permits personal, academic, government and commercial use of the official SDK and its embedded Alignment Taxonomy and Harm Impact Matrix. Organisations may integrate it into internal workflows, use their own authorised AI assistants, and publish their own assessment reports with attribution, version provenance and limitations.</p>
               <p>No registration, licence fee or compulsory incident submission is required. Third-party AI provider fees and data handling terms remain the user's responsibility. Provider processing is limited to the permitted assessment purpose; model training and unrelated reuse are not authorised.</p>
               <p>Redistribution, resale, white-labelling, derivative taxonomies, incorporation into products for resale, unrelated retrieval and model training require separate permission. The licence does not extend to the Observatory incident corpus or third-party source material, nor does it grant certification, endorsement or new reliance rights.</p>
-              <p><a href="https://github.com/CAM-Initiative/Vigil/blob/main/sdk/python/SDK-LICENCE.md" target="_blank" rel="noreferrer">Read the VIGIL SDK Free-Use Licence v1.0 →</a> · <a href="/datasets/#alignment-sdk">View the SDK and installation guide</a></p>
+              <p><a href="https://github.com/CAM-Initiative/Vigil/blob/main/sdk/python/SDK-LICENCE.md" target="_blank" rel="noreferrer">Read the VIGIL SDK Free-Use Licence v1.0 →</a> · <a href="/datasets/sdk/">View the SDK and installation guide</a></p>
             </div>
           </ReferenceSection>
 

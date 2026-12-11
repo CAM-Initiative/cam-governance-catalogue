@@ -1710,7 +1710,7 @@ test("Advisory and media engagement has shared public copy, navigation and crawl
   assert.ok(shell.includes('href: "/engagement/"'));
   assert.ok(about.includes('href="/engagement/"'));
   assert.ok(page.includes('import engagement from "@/lib/engagement.json"'));
-  assert.ok(page.includes("Media%20enquiry"));
+  assert.ok(page.includes("CAM%20Initiative%20engagement%20enquiry"));
   assert.ok(pages.includes('"engagement.json"'));
   assert.ok(pages.includes('["/engagement", engagementStaticBody]'));
   assert.ok(pages.includes('data-static-crawl-fallback="engagement"'));
@@ -1723,19 +1723,19 @@ test("Datasets exposes the VIGIL Alignment SDK and free-use terms", async () => 
   assert.match(page, /href: "#alignment-sdk", label: "Alignment SDK"/);
   assert.match(page, /id="alignment-sdk"[\s\S]*?title="VIGIL Alignment SDK"/);
   assert.match(page, /Version 0\.1\.0 · Alpha · Free to use/);
-  assert.match(page, /https:\/\/github\.com\/CAM-Initiative\/Vigil\/blob\/main\/sdk\/python\/README\.md/);
-  assert.match(page, /View SDK and installation guide/);
+  assert.match(page, /downloadHref="\/datasets\/sdk\/"/);
+  assert.match(page, /Explore the SDK and installation guide/);
 });
 
 
-test("homepage links directly to the Alignment SDK download section", async () => {
+test("homepage links directly to the Alignment SDK guide", async () => {
   const [home, pages, datasets] = await Promise.all([
     read("src/pages/home.tsx"),
     read("scripts/prepare-github-pages.js"),
     read("src/pages/datasets.tsx"),
   ]);
-  assert.match(home, /className="premium-inline-link" href="\/datasets\/#alignment-sdk">VIGIL Alignment SDK/);
-  assert.match(pages, /<a href="\/datasets\/#alignment-sdk">VIGIL Alignment SDK<\/a>/);
+  assert.match(home, /className="premium-hero-actions"[\s\S]*?<a href="\/datasets\/sdk\/" className="premium-secondary" aria-label="Assess your own incidents with the free VIGIL SDK">Assess your own incidents<\/a>[\s\S]*?<\/div>/);
+  assert.match(pages, /<a href="\/datasets\/sdk\/">Assess your own incidents with the free VIGIL SDK<\/a>/);
   assert.match(datasets, /window\.location\.hash === "#alignment-sdk"[\s\S]*?getElementById\("alignment-sdk"\)\?\.scrollIntoView/);
 });
 
@@ -1747,4 +1747,25 @@ test("SDK free-use grant is distinct from the Observatory proprietary corpus lic
   assert.match(licensing, /does not extend to the Observatory incident corpus/);
   assert.match(datasets, /href="\/licensing\/#sdk-free-use"/);
   assert.match(datasets, /a prebuilt public package is not yet available/);
+});
+
+
+test("SDK guide explains workplace use, workflow, report and licence in interactive and static routes", async () => {
+  const [app, page, data, pages] = await Promise.all([read("src/App.tsx"), read("src/pages/sdk-guide.tsx"), read("src/lib/sdkGuide.json"), read("scripts/prepare-github-pages.js")]);
+  const sdk = JSON.parse(data);
+  assert.ok(app.includes('<Route path="/datasets/sdk" component={SdkGuide} />'));
+  assert.deepEqual(sdk.sections.map(x => x.id), ["what", "workflow", "ai", "output", "licence"]);
+  assert.match(sdk.example.heading, /fictional/i);
+  assert.match(sdk.guideUrl, /\/sdk\/python\/README\.md$/);
+  assert.match(page, /sdk\.example\.rows/);
+  assert.ok(pages.includes('["/datasets/sdk", sdkStaticBody]'));
+  assert.match(pages, /data-static-crawl-fallback="sdk-guide"/);
+});
+test("Engagement presents one enquiry action and visibly bulleted expertise", async () => {
+  const [page, data, pages] = await Promise.all([read("src/pages/engagement.tsx"), read("src/lib/engagement.json"), read("scripts/prepare-github-pages.js")]);
+  assert.equal((page.match(/className="cam-action cam-action-/g) || []).length, 1);
+  assert.match(page, /Contact CAM Initiative/);
+  assert.match(page, /listStyleType: "disc"/);
+  assert.equal(JSON.parse(data).sections.find(x => x.id === "topics").items.length, 6);
+  assert.match(pages, /CAM%20Initiative%20engagement%20enquiry/);
 });

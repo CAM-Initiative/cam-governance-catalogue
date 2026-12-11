@@ -28,6 +28,7 @@ const repoRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const harmMethodology = JSON.parse(readFileSync(join(repoRoot, "src", "data", "vigil-harm-methodology.json"), "utf8"));
 const harmReferences = JSON.parse(readFileSync(join(repoRoot, "src", "data", "vigil-harm-references.json"), "utf8"));
 const privacyPolicy = JSON.parse(readFileSync(join(repoRoot, "src", "lib", "privacyPolicy.json"), "utf8"));
+const sdkGuide = JSON.parse(readFileSync(join(repoRoot, "src", "lib", "sdkGuide.json"), "utf8"));
 const engagement = JSON.parse(readFileSync(join(repoRoot, "src", "lib", "engagement.json"), "utf8"));
 const docsDir = join(repoRoot, "docs");
 const indexPath = join(docsDir, "index.html");
@@ -189,7 +190,7 @@ const homepageCrawlFallback = `<main data-static-crawl-fallback="home" style="ma
       <li><a href="/observatory/harm-impact-assessment/">Harm Impact Assessment</a></li>
       <li><a href="/knowledge-base/">Knowledge Base</a></li>
       <li><a href="/datasets/">Governance Datasets</a></li>
-      <li><a href="/datasets/#alignment-sdk">VIGIL Alignment SDK</a></li>
+      <li><a href="/datasets/sdk/">Assess your own incidents with the free VIGIL SDK</a></li>
       <li><a href="/policy/">Policy and Publications</a></li>
       <li><a href="/licensing/">Licensing and Reuse</a></li>
     </ul>
@@ -265,6 +266,7 @@ const staticRoutes = [
   ["/about", "About CAM Initiative", aboutDescription],
   ["/engagement", `${engagement.title} | CAM Initiative`, engagement.description],
   ["/licensing", "Copyright & Licence | CAM Initiative", "Copyright, citation, reuse and licence information for VIGIL Observatory and CAM Initiative materials."],
+  ["/datasets/sdk", `${sdkGuide.title} | VIGIL Alignment SDK`, sdkGuide.description],
   ["/datasets", "CAM Governance Datasets", "Machine-readable CAM and VIGIL Observatory governance datasets and registries."],
   ["/policy", "CAM Initiative Policy", "Policy, governance and publication information for CAM Initiative."],
   ["/privacy", "CAM Initiative Privacy", "Privacy information for the CAM Initiative website."],
@@ -292,11 +294,14 @@ const privacyStaticBody = `<main data-static-crawl-fallback="privacy" style="max
 const engagementStaticBody = `<main data-static-crawl-fallback="engagement" style="max-width:72rem;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif">
   <p>CAM Initiative</p><h1>${escapeHtml(engagement.title)}</h1>
   <p>${escapeHtml(engagement.intro)}</p><p>${escapeHtml(engagement.founder)}</p>
-  <p><a href="mailto:${escapeHtml(engagement.email)}?subject=Advisory%20and%20consultation%20enquiry">Consultation enquiries</a> · <a href="mailto:${escapeHtml(engagement.email)}?subject=Media%20enquiry">Media enquiries</a></p>
+  <p><a href="mailto:${escapeHtml(engagement.email)}?subject=CAM%20Initiative%20engagement%20enquiry">Contact CAM Initiative</a></p>
   ${engagement.sections.map(section => `<section id="${escapeHtml(section.id)}"><h2>${escapeHtml(section.title)}</h2><p>${escapeHtml(section.body)}</p>${section.items ? listHtml(section.items) : ""}${section.id === "policy-engagement" ? `<p><a href="/policy/">Explore policy papers and submissions</a>.</p>` : ""}${section.id === "media" ? `<p><a href="/observatory/cases/">Explore VIGIL Observatory Case Files</a> and <a href="/observatory/alignment-taxonomy/">the Alignment Taxonomy</a>.</p>` : ""}${section.id === "contact" ? `<p><a href="mailto:${escapeHtml(engagement.email)}">${escapeHtml(engagement.email)}</a> · <a href="/privacy/">Privacy Policy</a></p>` : ""}</section>`).join("\n  ")}
 </main>`;
 
+const sdkStaticBody = `<main data-static-crawl-fallback="sdk-guide" style="max-width:72rem;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif"><p>VIGIL Observatory · Workplace assessment</p><h1>${escapeHtml(sdkGuide.title)}</h1><p>${escapeHtml(sdkGuide.description)}</p><p>${escapeHtml(sdkGuide.status)}</p><p><a href="${escapeHtml(sdkGuide.guideUrl)}">Get the SDK · Build and install</a> · <a href="/datasets/#alignment-sdk">Datasets &amp; downloads</a></p>${sdkGuide.sections.map(section => `<section id="${escapeHtml(section.id)}"><h2>${escapeHtml(section.title)}</h2><p>${escapeHtml(section.body)}</p>${section.items ? listHtml(section.items) : ""}${section.id === "output" ? `<h3>${escapeHtml(sdkGuide.example.heading)}</h3><p>${escapeHtml(sdkGuide.example.intro)}</p><dl>${sdkGuide.example.rows.map(([label,value]) => `<dt><strong>${escapeHtml(label)}</strong></dt><dd>${escapeHtml(value)}</dd>`).join("")}</dl>` : ""}${section.id === "licence" ? `<p><a href="${escapeHtml(sdkGuide.licenceUrl)}">Read the full SDK Free-Use Licence</a></p>` : ""}</section>`).join("")}</main>`;
+
 const staticRouteBodies = new Map([
+  ["/datasets/sdk", sdkStaticBody],
   ["/privacy", privacyStaticBody],
   ["/engagement", engagementStaticBody],
   ["/knowledge-base", `<main data-static-crawl-fallback="knowledge-base" style="max-width:72rem;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif">

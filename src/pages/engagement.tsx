@@ -17,15 +17,14 @@ export default function Engagement() {
             <p>{engagement.intro}</p>
             <p>{engagement.founder}</p>
             <div className="cam-action-row">
-              <a className="cam-action cam-action-primary" href={`mailto:${engagement.email}?subject=Advisory%20and%20consultation%20enquiry`}>Consultation enquiries</a>
-              <a className="cam-action cam-action-secondary" href={`mailto:${engagement.email}?subject=Media%20enquiry`}>Media enquiries</a>
+              <a className="cam-action cam-action-primary" href={`mailto:${engagement.email}?subject=CAM%20Initiative%20engagement%20enquiry`}>Contact CAM Initiative</a>
             </div>
           </header>
           {engagement.sections.map(section => <section id={section.id} key={section.id} className="document-section public-reference-policy-section">
             <div className="document-section-heading"><h2>{section.title}</h2></div>
             <div className="document-reading">
               <p>{section.body}</p>
-              {section.items && <ul>{section.items.map(item => <li key={item}>{item}</li>)}</ul>}
+              {section.items && <ul className="engagement-expertise-list" style={{listStyleType: "disc", paddingInlineStart: "1.5rem", marginBlock: "0.75rem"}}>{section.items.map(item => <li key={item} style={{marginBlock: "0.4rem"}}>{item}</li>)}</ul>}
               {section.id === "policy-engagement" && <p><Link href="/policy/">Explore policy papers and submissions</Link>.</p>}
               {section.id === "media" && <p><Link href="/observatory/cases/">Explore VIGIL Observatory Case Files</Link> and <Link href="/observatory/alignment-taxonomy/">the Alignment Taxonomy</Link>.</p>}
               {section.id === "contact" && <p><a href={`mailto:${engagement.email}`}>{engagement.email}</a> · <Link href="/privacy/">Privacy Policy</Link></p>}
