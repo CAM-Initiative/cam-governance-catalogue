@@ -190,6 +190,7 @@ function PremiumHero() {
             <a href="/observatory/cases/" className="premium-primary">Explore the evidence <ArrowRight aria-hidden="true" /></a>
             <a href="/observatory/alignment-taxonomy/" className="premium-secondary">See the taxonomy</a>
           </div>
+          <a className="premium-inline-link" href="/datasets/#alignment-sdk">VIGIL Alignment SDK <ArrowRight aria-hidden="true" /></a>
         </motion.div>
 
         <motion.div className="diagnostic-orbit diagnostic-orbit-v2" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: 0.16 }} aria-label="VIGIL analytical cycle">

@@ -134,6 +134,12 @@ export default function Datasets() {
     return () => { cancelled = true; };
   }, []);
 
+  useEffect(() => {
+    if (window.location.hash === "#alignment-sdk") {
+      document.getElementById("alignment-sdk")?.scrollIntoView({ block: "start" });
+    }
+  }, []);
+
   const caseFilesStatus = !state.loaded
     ? "Loading dataset"
     : state.caseFilesCount === undefined

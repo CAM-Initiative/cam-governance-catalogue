@@ -1726,3 +1726,15 @@ test("Datasets exposes the VIGIL Alignment SDK as a source preview", async () =>
   assert.match(page, /https:\/\/github\.com\/CAM-Initiative\/Vigil\/blob\/main\/sdk\/python\/README\.md/);
   assert.match(page, /View SDK and installation guide/);
 });
+
+
+test("homepage links directly to the Alignment SDK download section", async () => {
+  const [home, pages, datasets] = await Promise.all([
+    read("src/pages/home.tsx"),
+    read("scripts/prepare-github-pages.js"),
+    read("src/pages/datasets.tsx"),
+  ]);
+  assert.match(home, /className="premium-inline-link" href="\/datasets\/#alignment-sdk">VIGIL Alignment SDK/);
+  assert.match(pages, /<a href="\/datasets\/#alignment-sdk">VIGIL Alignment SDK<\/a>/);
+  assert.match(datasets, /window\.location\.hash === "#alignment-sdk"[\s\S]*?getElementById\("alignment-sdk"\)\?\.scrollIntoView/);
+});
