@@ -88,7 +88,7 @@ async function suite(name, engine, options) {
 
       // Direct landing page and client navigation are distinct execution paths.
       await page.goto(url("/"), { waitUntil: "domcontentloaded" });
-      await page.getByRole("link", { name: "Explore the evidence" }).click();
+      await page.locator("main a[href='/observatory/cases/']").filter({visible: true}).first().click();
       await checkLibrary(page);
       await page.goto(url("/"), { waitUntil: "domcontentloaded" });
       if (options.isMobile) {
@@ -103,6 +103,60 @@ async function suite(name, engine, options) {
       await page.getByRole("tab", { name: /assessment/i }).first().click();
       await page.locator('[role="tabpanel"]').waitFor({ state: "visible" });
       assert.ok((await page.locator('[role="tabpanel"]').innerText()).trim().length > 20, "Assessment is empty");
+      // Exercise actual public destinations, independent of CTA wording or CSS.
+      await page.goto(url("/"), { waitUntil: "domcontentloaded" });
+      await page.locator("main.premium-home a[href='/datasets/sdk/']").waitFor({ state: "visible", timeout: deadline });
+      await page.locator("main.premium-home a[href='/datasets/sdk/']").click();
+      await page.waitForURL("**/datasets/sdk/");
+      await page.locator("main #workflow").waitFor({ state: "visible", timeout: deadline });
+      await page.locator("main #output").waitFor({ state: "visible" });
+      for (const suffix of [".zip", ".whl"]) {
+        const download = page.locator("main header a[href*='github.com/CAM-Initiative/Vigil/releases/download/'][href$='" + suffix + "']");
+        await download.waitFor({ state: "visible", timeout: deadline });
+        const href = await download.getAttribute("href");
+        const response = await fetch(href, {redirect: "follow"});
+        assert.ok(response.ok, "Public SDK asset must be downloadable");
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        assert.ok(bytes.length > 0 && bytes[0] === 80 && bytes[1] === 75, "SDK asset must be a ZIP-format package");
+      }
+      await page.getByRole("figure", {name: "SDK assessment workflow"}).waitFor({state:"visible"});
+      await page.getByRole("article", {name:"Fictional report example"}).waitFor({state:"visible"});
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), "SDK guide must fit the viewport");
+      // Verify the real SDK controls remain usable in both appearances.
+      const themeToggle = page.locator("button.theme-toggle:visible");
+      const wasDark = await page.evaluate(() => document.documentElement.dataset.theme === "dark");
+      if (!wasDark) await themeToggle.click();
+      await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
+      for (const suffix of [".zip", ".whl"]) {
+        const link = page.locator("main header a[href$='" + suffix + "']");
+        assert.ok(await link.isVisible(), "SDK download must remain visible in dark appearance");
+      }
+      assert.ok(await page.getByRole("figure", {name:"SDK assessment workflow"}).isVisible());
+      assert.ok(await page.getByRole("article", {name:"Fictional report example"}).isVisible());
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), "Dark appearance must fit the viewport");
+      if (!wasDark) await themeToggle.click();
+      if (options.isMobile) {
+        await page.getByRole("button", { name: "Menu", exact: true }).click();
+        assert.equal(await page.getByRole("navigation", {name:"Mobile navigation"}).locator("a[href='/engagement/']").count(), 1, "Mobile menu must expose one engagement destination");
+        await page.getByRole("button", { name: "Menu", exact: true }).click();
+      } else {
+        const nav = page.getByRole("navigation", {name:"Primary navigation"});
+        assert.equal(await nav.locator("a[href='/engagement/']").count(), 1, "Primary navigation must not duplicate the engagement destination");
+      }
+      await page.goto(url("/engagement/"), { waitUntil: "domcontentloaded" });
+      const expertise = page.locator("main #topics ul");
+      await expertise.waitFor({ state: "visible", timeout: deadline });
+      assert.ok(await expertise.locator("li").count(), "Expertise list must not be empty");
+      for (const item of await expertise.locator("li").all()) {
+        assert.ok(await item.isVisible() && (await item.innerText()).trim(), "Expertise entries must be readable");
+      }
+      const contacts = page.locator("main header a[href^='mailto:']");
+      assert.ok(await contacts.count(), "Engagement must expose a contact action");
+      const addresses = await contacts.evaluateAll(links => links.map(link => link.getAttribute("href").split("?")[0].toLowerCase()));
+      assert.equal(new Set(addresses).size, addresses.length, "Duplicate primary contact actions");
+      if (options.isMobile) {
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), "Engagement page must fit the mobile viewport");
+      }
       assert.deepEqual(errors, [], "Uncaught browser errors");
     } finally { await context.close(); }
 

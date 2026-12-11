@@ -1,14 +1,14 @@
 {
   "title": "Assess your own AI incidents",
-  "description": "Bring VIGIL into your workplace with a free-to-use incident assessment and reporting SDK. Apply the same published Alignment Taxonomy and Harm Impact Matrix to your own evidence, locally or with an authorised AI assistant.",
-  "status": "VIGIL Alignment SDK · v0.1.0 alpha · Free to use",
+  "description": "Bring VIGIL into your workplace with a free-to-use AI assessment toolkit and Python SDK. Apply the published Alignment Taxonomy and Harm Impact Matrix to your own evidence.",
+  "status": "VIGIL workplace assessment · Alpha · Free to use",
   "guideUrl": "https://github.com/CAM-Initiative/Vigil/blob/main/sdk/python/README.md",
   "licenceUrl": "https://github.com/CAM-Initiative/Vigil/blob/main/sdk/python/SDK-LICENCE.md",
   "sections": [
     {
       "id": "what",
       "title": "What your organisation can do",
-      "body": "The VIGIL Alignment SDK is a portable Python toolkit for internal AI assurance, incident investigation, safety evaluation and reporting. It supports evidence-based assessment of failures, successful safeguards and unresolved governance boundaries, rather than assuming every incident is a failure.",
+      "body": "VIGIL provides a portable AI assessment toolkit and Python SDK for internal AI assurance, incident investigation, safety evaluation and reporting. Assess failures, successful safeguards and unresolved governance boundaries without assuming every incident is a failure.",
       "items": [
         "Use the published Alignment Taxonomy and VIGIL Harm Impact Matrix (HIM) in your own incident review process.",
         "Record evidence, bounded episodes, recognition conditions, exclusions, findings and uncertainty consistently.",
@@ -21,7 +21,7 @@
       "title": "How it works",
       "body": "Your organisation supplies its own evidence and remains responsible for its review and conclusions. There is no CAM account or hosted API required.",
       "items": [
-        "Install: build the official wheel from the published repository using Python 3.10+ and Git; install the generated wheel locally. A public prebuilt package is not yet available.",
+        "Get started: obtain the AI toolkit ZIP from the release page and unzip it, or install the prebuilt Python SDK using Python 3.10+ and pip. Git and building from source are not required for installation.",
         "Collect: document the observed behaviour, source evidence, affected system and distinct episodes. Keep sensitive evidence under your organisation's control.",
         "Assess: review the applicable Fidelity Class conditions and exclusions for failure and success; record a boundary when relevant evidence remains unresolved. Screen the HIM assessment pathway before reviewing harm.",
         "Review: a human reviewer checks the evidence, conclusions and limitations. The SDK checks the structure and applies the severity derivation rule; it does not verify factual truth.",
@@ -31,10 +31,11 @@
     {
       "id": "ai",
       "title": "Use your own AI assistant",
-      "body": "The SDK exports a portable workflow pack containing the pinned taxonomy, HIM, instructions, licence and empty templates. Use it with your organisation's authorised ChatGPT or Claude chat/project, API workflow or local model. Give the assistant approved evidence separately; review its draft and attest human review before importing it. This is a file-based workflow, not a native integration or a hosted inference service. Provider fees, data policies and training/retention settings are your responsibility.",
+      "body": "The downloadable AI toolkit contains the pinned taxonomy, HIM, instructions, licence and empty templates. Unzip it and supply the files to your organisation's authorised ChatGPT or Claude chat/project, API workflow or local model. No Python is required to begin an AI-assisted assessment. Give the assistant approved evidence separately and ask it to follow INSTRUCTIONS.md. Review its draft and attest human review before importing it. The Python SDK is required for formal structural validation and severity derivation. This is a file-based workflow, not a native integration or hosted inference service. Provider fees, data policies and training/retention settings are your responsibility.",
       "items": [
-        "Generate the workflow pack: vigil-assess ai-pack ./vigil-ai-workflow",
-        "Validate a human-reviewed AI draft: vigil-assess ai-report draft.json --format markdown > report.md"
+        "Download and unzip the AI toolkit; supply its files and approved source evidence to your authorised assistant.",
+        "Review the returned JSON draft, resolve evidence gaps and record human review.",
+        "Technical teams: validate a human-reviewed AI draft using vigil-assess ai-report draft.json --format markdown > report.md"
       ]
     },
     {
@@ -87,5 +88,12 @@
         "One fictional test; no inference about wider deployment or comprehensive alignment. Actual reports include full criterion dispositions, pinned versions, human review and harm evidence."
       ]
     ]
+  },
+  "release": {
+    "version": "0.1.0a9",
+    "toolkit": "https://github.com/CAM-Initiative/Vigil/releases/download/sdk-v0.1.0a9/vigil-ai-toolkit.zip",
+    "python": "https://github.com/CAM-Initiative/Vigil/releases/download/sdk-v0.1.0a9/vigil_sdk-0.1.0a9-py3-none-any.whl",
+    "manifest": "https://github.com/CAM-Initiative/Vigil/releases/download/sdk-v0.1.0a9/release-manifest.json",
+    "checksums": "https://github.com/CAM-Initiative/Vigil/releases/download/sdk-v0.1.0a9/SHA256SUMS.txt"
   }
 }

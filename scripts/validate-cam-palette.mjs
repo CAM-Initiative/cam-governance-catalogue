@@ -18,8 +18,21 @@ const requireText = (content, text, description) => {
 };
 
 // Scope: this validator protects the shared CAM colour system and theme closures.
-// Content, navigation, layout, typography and VIGIL information architecture belong
-// in their dedicated component / Observatory tests rather than in the palette contract.
+// Shared font-family tokens are also a central design-system contract. Component
+// font sizes, spacing, layout and editorial choices are not part of this gate.
+
+// Canonical shared font families, not individual component typography.
+for (const [token, expected] of [
+  ["sans", "'Space Grotesk', sans-serif"],
+  ["serif", "'Playfair Display', serif"],
+  ["display", "var(--app-font-serif)"],
+  ["mono", "'IBM Plex Mono', monospace"],
+]) {
+  const declarations = [...indexCss.matchAll(new RegExp("--app-font-" + token + "\\s*:\\s*([^;]+);", "gu"))];
+  if (!declarations.length || declarations.some(match => match[1].trim() !== expected)) {
+    failures.push("Shared CAM font token --app-font-" + token + " must retain the approved family: " + expected);
+  }
+}
 
 // Shared CAM Corpus surfaces.
 requireText(indexCss, "--cam-corpus-selected: 38 34% 82%;", "Missing CAM Corpus selected-surface token.");

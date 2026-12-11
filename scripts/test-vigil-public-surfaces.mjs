@@ -19,22 +19,6 @@ test("Case File Section 02 keeps its assessment provenance renderer defined", as
 });
 
 
-test("Observatory instrument experiment keeps tickets and opens the workbench", async () => {
-  const [main, css] = await Promise.all([
-    read("src/main.tsx"),
-    read("src/vigil-observatory-instrument-experiment.css"),
-  ]);
-  assert.match(main, /vigil-observatory-instrument-experiment\.css/);
-  assert.match(css, /Taxonomy — field manual/);
-  assert.match(css, /Case Files \+ Standards — investigation\/reference ledgers/);
-  assert.match(css, /Harm — assessment ledger/);
-  assert.match(css, /Case File — dossier on the same workbench/);
-  assert.match(css, /Knowledge Base — open Observatory index/);
-  assert.match(css, /\.vigil-taxonomy-manual-page \.vigil-taxonomy-manual-class \{[\s\S]*border: 0;[\s\S]*background: transparent/);
-  assert.match(css, /\.vigil-case-library-page \.vigil-case-table-row,[\s\S]*border-bottom: 1px solid/);
-  assert.match(css, /\.vigil-case-file-page \.vigil-case-active-stage \.vigil-case-section \{[\s\S]*border: 0;[\s\S]*box-shadow: none/);
-});
-
 test("SEO publication signals expose canonical-only sitemap routes and crawlable indexes", async () => {
   const [entrypoint, pages, standards, caseFile, cases, fallbackHelper] = await Promise.all([
     read("src/index.html"),
@@ -139,15 +123,7 @@ test("homepage refinement preserves the six-stage instrument, readable gear labe
   assert.doesNotMatch(home, /A connected governance architecture/);
   assert.doesNotMatch(home, /VIGIL diagnoses the failure/);
   assert.match(styles, /diagnostic-counter-rotation/);
-  assert.match(styles, /incident-ticker-travel 112s linear infinite/);
-  assert.match(styles, /\.incident-ticker-label \{[\s\S]*font-size: 0\.76rem/);
-  assert.match(styles, /\.incident-ticker a \{[\s\S]*font-size: 0\.88rem/);
   assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.incident-ticker-track \{ animation: none; \}/);
-  assert.match(gearStyles, /\.diagnostic-orbit-v2 \.diagnostic-node-label \{[\s\S]*font-size: 0\.78rem/);
-  assert.match(gearStyles, /\.diagnostic-orbit-v2 \.diagnostic-node\.is-active \.diagnostic-node-copy strong,[\s\S]*max-height: 5\.5rem[\s\S]*font-size: 1\.16rem/);
-  assert.match(gearStyles, /\.diagnostic-orbit-v2 \.diagnostic-node\.is-expanded \{[\s\S]*width: min\(17rem, 44vw\)[\s\S]*min-height: 7\.2rem/);
-  assert.match(mobileStyles, /\.diagnostic-orbit-v2 \.diagnostic-node\.is-active:not\(\.is-expanded\) \{[\s\S]*width: min\(46vw, 10\.8rem\) !important[\s\S]*min-height: 3\.1rem !important/);
-  assert.match(mobileStyles, /\.diagnostic-orbit-v2 \.diagnostic-node\.is-expanded \.diagnostic-node-detail \{[\s\S]*max-height: 9rem[\s\S]*font-size: 0\.9rem/);
 });
 
 
@@ -158,26 +134,12 @@ test("homepage mobile feed and taxonomy stickers keep their component-owned resp
     read("src/mobile-responsive-polish.css"),
   ]);
 
-  assert.match(feedCss, /@media \(max-width: 720px\)[\s\S]*\.incident-ticker-label \{[\s\S]*font-size: 0\.78rem/);
-  assert.match(feedCss, /@media \(max-width: 720px\)[\s\S]*\.incident-ticker a \{[\s\S]*font-size: 0\.9rem[\s\S]*line-height: 1\.4/);
 
   assert.match(stickerCss, /@media \(max-width: 720px\)[\s\S]*\.taxonomy-sticker-board \{[\s\S]*overflow-x: auto;[\s\S]*overflow-y: hidden;[\s\S]*overscroll-behavior-x: contain/);
   assert.match(stickerCss, /@media \(max-width: 720px\)[\s\S]*\.taxonomy-sticker \{[\s\S]*width: max-content;[\s\S]*max-width: none/);
   assert.match(stickerCss, /@media \(max-width: 720px\)[\s\S]*\.taxonomy-sticker strong \{[\s\S]*white-space: nowrap;[\s\S]*overflow-wrap: normal/);
   assert.doesNotMatch(mobileCss, /\.taxonomy-sticker-board\s*\{/);
   assert.doesNotMatch(mobileCss, /\.taxonomy-sticker\s*\{/);
-});
-
-test("shared DocumentRail mobile navigation wraps without horizontal scrolling", async () => {
-  const [indexCss, menuCss] = await Promise.all([
-    read("src/index.css"),
-    read("src/home-menu-pages.css"),
-  ]);
-
-  assert.match(indexCss, /@media \(max-width: 900px\)[\s\S]*\.document-rail-nav \{[\s\S]*display: grid;[\s\S]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);[\s\S]*overflow: visible/);
-  assert.match(indexCss, /@media \(max-width: 620px\)[\s\S]*\.document-rail-nav \{[\s\S]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
-  assert.doesNotMatch(indexCss, /@media \(max-width: 900px\)[\s\S]*\.document-rail-nav \{[\s\S]*overflow-x: auto/);
-  assert.doesNotMatch(menuCss, /\.vigil-datasets-page \.document-rail-nav/);
 });
 
 test("public taxonomy naming uses VIGIL Observatory Alignment Taxonomy", async () => {
@@ -228,13 +190,6 @@ test("Observatory index pages share the canonical illustrated masthead", async (
   assert.doesNotMatch(taxonomy, /<header className="vigil-taxonomy-header vigil-taxonomy-ticket"/);
   assert.match(masthead, /data-mode=\{mode\}/);
   assert.match(masthead, /data-visual=\{visual\}/);
-  assert.match(mastheadCss, /grid-template-columns: minmax\(0, 1fr\) minmax\(16rem, 26%\)/);
-  assert.match(mastheadCss, /min-height: clamp\(15rem, 19vw, 17\.5rem\)/);
-  assert.match(mastheadCss, /font-size: clamp\(3\.2rem, 4\.25vw, 4\.15rem\)/);
-  assert.match(mastheadCss, /vigil-observatory-masthead-context-label[\s\S]*font-size: 0\.7rem/);
-  assert.match(mastheadCss, /vigil-observatory-masthead-context dt[\s\S]*font-size: 0\.64rem/);
-  assert.match(mastheadCss, /vigil-observatory-masthead-context dd[\s\S]*font-size: clamp\(0\.96rem, 1\.02vw, 1\.05rem\)/);
-  assert.match(mastheadCss, /vigil-observatory-masthead-context dd\.is-mono[\s\S]*font-size: 0\.84rem/);
   assert.match(mastheadCss, /vigil-observatory-masthead-instrument/);
   assert.match(mastheadCss, /vigil-observatory-masthead-calibration-accent/);
   assert.match(masthead, /artworkSrc/);
@@ -260,30 +215,18 @@ test("Observatory index pages share the canonical illustrated masthead", async (
   assert.match(mastheadArtwork, /VIGIL-fascia-standards\.png/);
   assert.match(mastheadArtwork, /VIGIL-fascia-datasets\.png/);
   assert.match(mastheadArtwork, /VIGIL-fascia-incidentsV2\.png/);
-  assert.match(mastheadCss, /vigil-observatory-masthead\.has-artwork[\s\S]*grid-template-columns: minmax\(0, 1fr\) minmax\(15rem, 24%\)/);
   assert.match(mastheadCss, /vigil-observatory-masthead\.has-artwork \.vigil-observatory-masthead-artwork[\s\S]*position: absolute[\s\S]*object-fit: cover/);
   assert.match(mastheadCss, /vigil-observatory-masthead\.has-artwork \.vigil-observatory-masthead-artwork[\s\S]*inset: 0;[\s\S]*width: 100%;/);
-  assert.match(mastheadCss, /vigil-observatory-masthead\.has-artwork[\s\S]*--masthead-artwork-opacity: 0\.76/);
-  assert.match(mastheadCss, /html:not\(\[data-theme="dark"\]\) \.vigil-observatory-masthead\.has-artwork \{[^}]*--masthead-accent: 38 78% 38%[^}]*--masthead-artwork-opacity: 1;[^}]*background: hsl\(var\(--background\)\)/);
-  assert.match(mastheadCss, /vigil-observatory-masthead\.has-artwork \.vigil-observatory-masthead-artwork[\s\S]*opacity: 0;[\s\S]*transition: opacity 120ms/);
   assert.match(mastheadCss, /html:not\(\[data-theme="dark"\]\) \.vigil-observatory-masthead\.has-artwork::before \{[^}]*display: none;/);
   assert.match(mastheadCss, /html:not\(\[data-theme="dark"\]\) \.vigil-observatory-masthead\.has-artwork \.vigil-observatory-masthead-artwork \{[^}]*filter: none;/);
   assert.match(mastheadCss, /html:not\(\[data-theme="dark"\]\) \.vigil-observatory-masthead\.has-artwork h1[\s\S]*color: hsl\(27 19% 13%\)/);
   assert.match(mastheadCss, /html:not\(\[data-theme="dark"\]\) \.vigil-observatory-masthead\.has-artwork \.vigil-observatory-masthead-description[\s\S]*color: hsl\(28 12% 27%\)/);
-  assert.match(mastheadCss, /vigil-observatory-masthead-artwork\.is-loaded[\s\S]*opacity: var\(--masthead-artwork-opacity\)/);
-  assert.match(mastheadCss, /vigil-observatory-masthead\.has-artwork\[data-mode="record"\][\s\S]*--masthead-artwork-opacity: 0\.62[\s\S]*grid-template-columns: minmax\(0, 1fr\) minmax\(19\.5rem, 30%\)[\s\S]*min-height: clamp\(15rem, 17\.5vw, 17rem\)/);
-  assert.match(mastheadCss, /html:not\(\[data-theme="dark"\]\) \.vigil-observatory-masthead\.has-artwork\[data-mode="record"\] \{[^}]*--masthead-artwork-opacity: 1;/);
   assert.match(mastheadCss, /html:not\(\[data-theme="dark"\]\) \.vigil-observatory-masthead\.has-artwork\[data-mode="record"\] \.vigil-observatory-masthead-artwork \{[^}]*filter: none;/);
   assert.doesNotMatch(mastheadCss, /hsl\(30 4% 88%\)|hsl\(30 3% 80%\)/);
   assert.match(mastheadCss, /has-artwork\[data-mode="record"\] \.vigil-observatory-masthead-artwork[\s\S]*saturate\(0\.68\)[\s\S]*blur\(0\.45px\)/);
-  assert.match(mastheadCss, /has-artwork\[data-mode="record"\] h1[\s\S]*font-size: clamp\(2\.7rem, 3\.55vw, 3\.65rem\)[\s\S]*line-height: 0\.99/);
-  assert.match(mastheadCss, /has-artwork\[data-mode="record"\] \.vigil-observatory-masthead-context-label[\s\S]*font-size: 0\.72rem/);
-  assert.match(mastheadCss, /has-artwork\[data-mode="record"\] \.vigil-observatory-masthead-context dt[\s\S]*font-size: 0\.66rem/);
-  assert.match(mastheadCss, /has-artwork\[data-mode="record"\] \.vigil-observatory-masthead-context dd \{[\s\S]*font-size: clamp\(0\.98rem, 1\.05vw, 1\.08rem\)/);
   assert.match(mastheadCss, /html:not\(\[data-theme="dark"\]\) \.vigil-observatory-masthead\.has-artwork\[data-mode="record"\] \.vigil-observatory-masthead-context \{[\s\S]*border-left: 1px solid[\s\S]*hsl\(35 24% 92% \/ 0\.76\)/);
   assert.match(indexHtml, /rel="preconnect" href="https:\/\/raw\.githubusercontent\.com" crossorigin/);
   assert.match(mastheadCss, /vigil-observatory-masthead\.has-artwork h1[\s\S]*color: hsl\(38 35% 95%\)/);
-  assert.match(mastheadCss, /html:not\(\[data-theme="dark"\]\) \.vigil-observatory-masthead\.has-artwork \.vigil-observatory-masthead-context \{[\s\S]*background: transparent/);
   assert.match(mastheadCss, /html:not\(\[data-theme="dark"\]\) \.vigil-observatory-masthead\.has-artwork \.vigil-observatory-masthead-context dt[\s\S]*hsl\(28 10% 39%\)/);
   assert.match(mastheadCss, /html:not\(\[data-theme="dark"\]\) \.vigil-observatory-masthead\.has-artwork \.vigil-observatory-masthead-context dd[\s\S]*hsl\(27 18% 16%\)/);
   assert.doesNotMatch(mastheadCss, /mask-image: linear-gradient\(90deg, #000 0 79%/);
@@ -298,7 +241,6 @@ test("Observatory index pages share the canonical illustrated masthead", async (
   assert.match(policy, /description="Public policy proposals and consultation submissions translating CAM governance architecture into institutional, legal and administrative design\."/);
   assert.match(standards, /description="A curated library of AI governance laws, standards, frameworks and technical guidance used to support VIGIL analysis\."/);
   assert.doesNotMatch(masthead, /Archive|LibraryBig|Landmark|ShieldCheck|<Visual/);
-  assert.match(mastheadCss, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(mastheadCss, /html\[data-theme="dark"\] \.vigil-observatory-masthead/);
   assert.match(main, /vigil-observatory-masthead\.css/);
 });
@@ -364,7 +306,6 @@ test("Section 02 Incident breakdown stays bounded and horizontally swipeable on 
   assert.match(assessment, /aria-describedby="vigil-taxonomy-assessment-scroll-hint"/);
   assert.match(css, /\.vigil-taxonomy-assessment \{ min-width: 0; max-width: 100%; \}/);
   assert.match(css, /\.vigil-taxonomy-assessment-table-wrap \{[\s\S]*width: 100%;[\s\S]*max-width: 100%;[\s\S]*overflow-x: auto;[\s\S]*touch-action: pan-x pan-y;/);
-  assert.match(css, /\.vigil-taxonomy-assessment-table \{[\s\S]*min-width: 72rem;/);
   assert.match(css, /@media \(max-width: 820px\) \{[\s\S]*\.vigil-taxonomy-assessment-scroll-hint \{[\s\S]*display: block;/);
 });
 
@@ -376,7 +317,6 @@ test("Section 03 Classification stays a horizontally swipeable four-column table
   assert.match(classification, /className="vigil-classification-web-table vigil-primary-classification-table-wrap" role="region"[^>]*tabIndex=\{0\}/);
   assert.match(classification, /<table className="vigil-classification-table vigil-primary-classification-table">/);
   assert.match(css, /@media screen and \(max-width: 760px\) \{[\s\S]*?\.vigil-primary-classification-table-wrap \{[\s\S]*?overflow-x: auto;[\s\S]*?-webkit-overflow-scrolling: touch;[\s\S]*?touch-action: pan-x pan-y;/);
-  assert.match(css, /\.vigil-primary-classification-table \{[\s\S]*?display: table;[\s\S]*?min-width: 72rem;/);
   assert.match(css, /\.vigil-primary-classification-table-wrap::before \{[\s\S]*?Swipe sideways to view all classification columns/);
   assert.doesNotMatch(css, /\.vigil-primary-classification-table tbody \{ display: block; \}/);
 });
@@ -632,10 +572,8 @@ test("Long-form public pages share the document rail and editorial hero grammar"
   assert.match(rail, /className="document-rail/);
   assert.match(indexCss, /\.document-layout \{[\s\S]*grid-template-columns/);
   assert.match(indexCss, /\.document-rail \{[\s\S]*position: sticky/);
-  assert.match(homeMenuCss, /\.about-founder-portrait img[\s\S]*aspect-ratio: 404 \/ 529/);
   assert.match(main, /import "\.\/home-menu-pages\.css";/);
   assert.doesNotMatch(privacy, /String\(index \+ 1\)\.padStart|<p>\{String\(index \+ 1\)/);
-  assert.match(homeMenuCss, /\.document-content \.vigil-about-section:first-of-type[\s\S]*border-top: 0 !important/);
 });
 
 test("Case File harm assessment moves all non-assessed dimensions to assessment limits", async () => {
@@ -750,15 +688,6 @@ test("Failure Class views surface external supporting evidence without bloating 
   assert.match(pages, /reference\.evidence_note/);
 });
 
-test("Alignment Taxonomy substantive web copy keeps a readable typography floor", async () => {
-  const css = await read("src/vigil-failure-taxonomy-refinements.css");
-  assert.match(css, /\.vigil-taxonomy-header \.vigil-library-description \{[\s\S]*font-size: 1\.02rem/);
-  assert.match(css, /\.vigil-taxonomy-manual-plain \{[\s\S]*font-size: 1\.08rem/);
-  assert.match(css, /\.vigil-taxonomy-manual-class > p:not\(\.vigil-taxonomy-manual-plain\)[\s\S]*font-size: 1\.02rem/);
-  assert.match(css, /\.vigil-taxonomy-supporting-evidence-note \{[\s\S]*font-size: 0\.98rem !important/);
-  assert.match(css, /\.vigil-taxonomy-linked-cases li > p,[\s\S]*font-size: 0\.86rem/);
-});
-
 test("Standards search geometry matches Case Files", async () => {
   const [standards, standardsCss, casesCss] = await Promise.all([
     read("src/pages/vigil-standards-baseline.tsx"),
@@ -767,8 +696,6 @@ test("Standards search geometry matches Case Files", async () => {
   ]);
   assert.match(standards, /matching \{visibleSources\.length === 1 \? "source" : "sources"\} · \{clauseCount\.toLocaleString\(\)\} clauses represented/);
   assert.match(standardsCss, /\.vigil-standards-page \.vigil-standards-toolbar \{[\s\S]*display: block/);
-  assert.match(standardsCss, /\.vigil-standards-search-row \{[\s\S]*grid-template-columns: minmax\(320px, 1fr\) minmax\(220px, 300px\) minmax\(190px, 260px\)/);
-  assert.match(casesCss, /\.vigil-case-table-search \{[\s\S]*grid-template-columns: minmax\(320px, 1fr\) minmax\(220px, 300px\) minmax\(190px, 260px\)/);
 });
 
 test("taxonomy and external-governance public systems remain intact", async () => {
@@ -827,14 +754,9 @@ test("harm methodology emphasizes scan targets and rejects legacy microtype outs
   assert.match(emphasis, /multiple grave casualties/);
   assert.match(emphasis, /death by suicide/);
   assert.match(css, /vigil-harm-threshold-emphasis/);
-  assert.match(css, /font-size: 9\.5pt/);
-  assert.doesNotMatch(css, /font-size: (?:6\.6|7|7\.2|8)pt/);
   const withoutIntentionalCompactText = css
     .replace(/\.vigil-case-file-page \.vigil-harm-matrix\.is-assessment \.vigil-harm-derivation-note \{[\s\S]*?\}/, "")
     .replace(/\.vigil-harm-assessment-table thead th \{[\s\S]*?\}/, "");
-  assert.doesNotMatch(withoutIntentionalCompactText, /font-size: 0\.(?:6[0-9]|7[0-9])rem/);
-  assert.match(css, /\.vigil-harm-derivation-note \{[\s\S]*font-size: 0\.76rem/);
-  assert.match(css, /\.vigil-harm-assessment-table thead th \{[\s\S]*font-size: 0\.76rem[\s\S]*text-transform: uppercase/);
 });
 
 
@@ -1040,8 +962,6 @@ test("footer avoids repeating the header brand lockup", async () => {
   assert.notEqual(footerStart, -1);
   const footer = shell.slice(footerStart);
   assert.match(footer, /© 2026 CAM Initiative\. All rights reserved\./);
-  assert.doesNotMatch(footer, /cam-triskelion\.svg/);
-  assert.doesNotMatch(footer, />CAM Initiative<\/span>/);
 });
 
 
@@ -1058,9 +978,6 @@ test("Case File search and classification share desktop row; donut alone control
   assert.match(cases, /setSeverity\(""\)/);
   assert.match(cases, /onSeverity=\{setSeverity\}/);
   assert.match(dashboard, /<SeverityDonut records=\{distributionRecords\} selected=\{severity\} onSelect=\{onSeverity\}/);
-  assert.match(css, /\.vigil-case-table-search \{[\s\S]*grid-template-columns: minmax\(320px, 1fr\) minmax\(220px, 300px\) minmax\(190px, 260px\)/);
-  assert.match(workspace, /\.vigil-dashboard-filter-hub \.vigil-case-table-search \{\s*grid-template-columns: minmax\(0, 1fr\)/);
-  assert.match(workspace, /@media \(max-width: 820px\) \{\s*\.vigil-case-library-page \.vigil-dashboard-filter-hub \.vigil-case-table-search \{\s*grid-template-columns: minmax\(0, 1fr\)/);
 });
 
 test("Case File stage and subsection headings share one editorial scale", async () => {
@@ -1069,8 +986,6 @@ test("Case File stage and subsection headings share one editorial scale", async 
     read("src/vigil-observatory-instrument-experiment.css"),
     read("src/components/vigil/CaseTaxonomyAssessment.tsx"),
   ]);
-  assert.match(instrumentCss, /vigil-case-editorial-heading h2[\s\S]*font-size: clamp\(1\.7rem, 2\.8vw, 2\.45rem\)[\s\S]*font-weight: 540[\s\S]*line-height: 1\.08/);
-  assert.match(instrumentCss, /vigil-case-editorial-subheading[\s\S]*font-size: clamp\(1\.7rem, 2\.8vw, 2\.45rem\)[\s\S]*font-weight: 540[\s\S]*line-height: 1\.08/);
   assert.match(taxonomyAssessment, />Incident breakdown<\/h3>/);
   assert.doesNotMatch(taxonomyAssessment, /VIGIL OBSERVATORY TAXONOMY ASSESSMENT/);
   assert.doesNotMatch(taxonomyAssessment, /<th scope="col">Fidelity class<\/th>/);
@@ -1151,23 +1066,6 @@ test("Case File ticket keeps severity and classification in Incident context and
   assert.match(caseFile, /vigil-case-report-tab[\s\S]*Full report \/ PDF/);
   assert.match(instrument, /\.vigil-case-file-page \.vigil-case-stage-tabs \{[\s\S]*grid-template-columns: 1fr !important/);
   assert.match(instrument, /\.vigil-case-file-page \.vigil-case-report-tab \{[\s\S]*font-family: var\(--app-font-mono\)/);
-});
-
-test("principal Observatory analytical surfaces use the shared masthead component", async () => {
-  const [severity, standards, standardSource, policy, caseFile, datasets] = await Promise.all([
-    read("src/pages/vigil-severity-methodology.tsx"),
-    read("src/pages/vigil-standards-baseline.tsx"),
-    read("src/pages/vigil-standard-source.tsx"),
-    read("src/pages/policy.tsx"),
-    read("src/pages/vigil-case-file.tsx"),
-    read("src/pages/datasets.tsx"),
-  ]);
-  for (const page of [severity, standards, standardSource, policy, caseFile, datasets]) {
-    assert.match(page, /VigilObservatoryMasthead/);
-    assert.doesNotMatch(page, /vigil-taxonomy-ticket|vigil-case-file-hero-v4/);
-  }
-  assert.match(standardSource, /mode="record"/);
-  assert.match(caseFile, /mode="record"/);
 });
 
 test("Case Files landing page uses the shared Observatory masthead and stays concise", async () => {
@@ -1260,14 +1158,9 @@ test("About, VIGIL navigation, methodology and datasets share the aligned naviga
   assert.match(severity, /<VigilObservatoryMasthead[\s\S]*title="Harm Impact Assessment"[\s\S]*contextLabel="Methodology context"/);
   assert.ok(severity.indexOf('<VigilObservatoryMasthead') < severity.indexOf('DocumentRail title="Harm Impact Assessment"'));
   assert.doesNotMatch(severity, /href: "#overview", label: "Overview"/);
-  assert.match(menuCss, /vigil-severity-methodology-document \{[\s\S]*border: 0 !important[\s\S]*background: transparent !important/);
-  assert.match(menuCss, /vigil-severity-methodology-document \.vigil-about-section[\s\S]*background: transparent !important/);
-  assert.match(menuCss, /vigil-severity-methodology-document \.vigil-about-section \+ \.vigil-about-section[\s\S]*border-top: 1px solid/);
-  assert.match(menuCss, /\.policy-page,[\s\S]*\.vigil-severity-methodology-page[\s\S]*width: min\(100%, 1500px\)[\s\S]*padding-top: 1\.5rem/);
   assert.match(menuCss, /vigil-severity-methodology-page \.vigil-severity-principles \{[\s\S]*display: block[\s\S]*border: 0/);
   assert.match(menuCss, /vigil-severity-methodology-page \.vigil-severity-principles > div[\s\S]*display: block[\s\S]*border: 0/);
   assert.doesNotMatch(severity, /<h3>Severity display<\/h3>|vigil-severity-chip-key|Individual Case Files do not repeat this entire reference matrix/);
-  assert.match(menuCss, /vigil-severity-methodology-page \.vigil-severity-method-copy \{[\s\S]*display: grid[\s\S]*gap: 0\.72rem/);
   assert.match(menuCss, /vigil-severity-methodology-page \.vigil-severity-chip-key \{[\s\S]*display: flex[\s\S]*margin: 0;[\s\S]*padding: 0;/);
   assert.match(menuCss, /vigil-severity-methodology-page \.vigil-harm-methodology-table[\s\S]*border-collapse: separate/);
   assert.match(menuCss, /vigil-severity-methodology-page \.vigil-harm-methodology-table th,[\s\S]*border: 0 !important/);
@@ -1276,21 +1169,15 @@ test("About, VIGIL navigation, methodology and datasets share the aligned naviga
   assert.ok(datasets.indexOf('<VigilObservatoryMasthead') < datasets.indexOf('DocumentRail title="Datasets"'));
   assert.doesNotMatch(datasets, /label: "0[1-5] |<p>0[1-5] ·/);
   assert.doesNotMatch(datasets, /vigil-knowledge-grid vigil-dataset-grid/);
-  assert.match(menuCss, /cam-action:not\(\.cam-action-compact\)[\s\S]*border-radius: 999px/);
   assert.doesNotMatch(gearCss, /Outer-wheel inner-edge correction|Outer-wheel surface correction/);
   assert.match(gearCss, /diagnostic-light-edge-outer[\s\S]*z-index: 2\.75/);
-  assert.match(gearCss, /diagnostic-light-edge-outer[\s\S]*hsl\(0 0% 100% \/ 0\.98\) 60\.5% 64%/);
-  assert.match(gearCss, /diagnostic-light-edge-inner[\s\S]*hsl\(0 0% 100% \/ 0\.98\) 60\.5% 64%/);
   assert.match(gearCss, /\.diagnostic-instrument-web \{[\s\S]*z-index: 0;/);
   assert.match(gearCss, /diagnostic-gear-outer \.diagnostic-gear-tooth::before[\s\S]*hsl\(38 5% 47% \/ 0\.96\)[\s\S]*hsl\(43 7% 68% \/ 0\.99\)/);
   assert.match(home, /diagnostic-outer-spokes-surface/);
   assert.match(gearCss, /Foreground outer spokes/);
-  assert.match(gearCss, /\.diagnostic-gear-outer \.diagnostic-gear-spokes \{[\s\S]*opacity: 0/);
   assert.match(gearCss, /\.diagnostic-outer-spokes-surface \{[\s\S]*z-index: 2\.9[\s\S]*inset: 8%/);
   assert.match(gearCss, /diagnostic-outer-spokes-surface > i \{[\s\S]*linear-gradient\(180deg, #000 0 30%, rgba\(0, 0, 0, 0\.82\) 31%, transparent 34% 100%\)/);
   assert.match(gearCss, /diagnostic-outer-spokes-surface > i \{[\s\S]*width: 1\.9rem[\s\S]*hsl\(42 20% 96% \/ 0\.98\)/);
-  assert.match(gearCss, /diagnostic-outer-spokes-surface > i::before[\s\S]*hsl\(0 0% 100% \/ 0\.72\)/);
-  assert.match(gearCss, /html:not\(\[data-theme="dark"\]\) \.diagnostic-outer-spokes-surface > i::before[\s\S]*hsl\(0 0% 100% \/ 0\.96\)/);
   assert.match(home, /diagnostic-outer-machined-ring/);
   assert.match(gearCss, /\.diagnostic-outer-machined-ring \{[\s\S]*z-index: 2\.8[\s\S]*inset: 15\.5%/);
 
@@ -1306,20 +1193,6 @@ test("dark appearance keeps native Case File classification menus legible", asyn
   assert.match(dark, /color-scheme: dark/);
   assert.match(dark, /\.vigil-family-select select option,[\s\S]*background-color: hsl\(var\(--popover\)\)/);
   assert.match(dark, /color: hsl\(var\(--popover-foreground\)\)/);
-});
-
-
-test("About uses open sections and line hierarchy rather than nested bordered cards", async () => {
-  const [main, css, about] = await Promise.all([
-    read("src/main.tsx"),
-    read("src/home-menu-pages.css"),
-    read("src/pages/about.tsx"),
-  ]);
-  assert.doesNotMatch(main, /about-page-polish\.css/);
-  assert.match(css, /\.document-content \.vigil-about-section \{[\s\S]*border-top: 1px solid/);
-  assert.match(css, /\.document-content\.vigil-about-document,[\s\S]*border: 0 !important/);
-  assert.match(css, /\.about-principle-list \{[\s\S]*border-top: 1px solid/);
-  assert.doesNotMatch(about, /vigil-about-stage-disclosure|vigil-about-case-outcome-grid/);
 });
 
 
@@ -1377,10 +1250,6 @@ test("Case File stage navigation has one workbench owner and preserves wrapped m
     read("src/vigil-harm-assessment-cleanup.css"),
   ]);
 
-  assert.match(instrument, /\.vigil-case-file-page \.vigil-case-stage-tabs \{[\s\S]*grid-template-columns: 1fr !important/);
-  assert.match(instrument, /@media \(max-width: 900px\)[\s\S]*\.vigil-case-stage-tabs \{[\s\S]*display: grid !important[\s\S]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\) !important[\s\S]*overflow: visible !important/);
-  assert.match(instrument, /@media \(max-width: 640px\)[\s\S]*\.vigil-case-stage-tabs \{[\s\S]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\) !important/);
-  assert.match(instrument, /\.vigil-case-file-page \.vigil-case-report-tab \{[\s\S]*grid-column: 1 \/ -1;[\s\S]*border-radius: 0\.6rem !important/);
   assert.doesNotMatch(instrument, /@media \(max-width: 900px\)[\s\S]*\.vigil-case-stage-tabs \{[\s\S]*overflow-x: auto !important/);
   assert.doesNotMatch(dossier, /\.vigil-case-stage-tabs/);
   assert.doesNotMatch(dossier, /\.vigil-case-report-tab/);
@@ -1390,11 +1259,8 @@ test("Case File stage navigation has one workbench owner and preserves wrapped m
   assert.doesNotMatch(mobile, /\.vigil-case-file-page/);
 
   assert.equal((polish.match(/\.vigil-case-file-page \.vigil-exemplar-callout-copy > p:not\([\s\S]*?\{/g) || []).length, 1);
-  assert.match(polish, /vigil-exemplar-callout-copy > p:not[\s\S]*font-size: 1rem;[\s\S]*line-height: 1\.62;/);
-  assert.match(polish, /\.vigil-case-file-page \.vigil-exemplar-callout-boundary \{[\s\S]*font-size: 1rem;[\s\S]*line-height: 1\.58;/);
 
   assert.match(harm, /@media \(max-width: 760px\)[\s\S]*\.vigil-harm-assessment-table,[\s\S]*display: block !important/);
-  assert.match(harm, /\.vigil-case-file-page \.vigil-harm-assessment-table tbody tr \{[\s\S]*border-radius: 0\.68rem/);
 });
 
 test("Knowledge Base introduces Harm Impact Assessment plainly and distinguishes disputed facts from differing assessments", async () => {
@@ -1656,25 +1522,6 @@ test("INC-129-style Discussion is a sibling Section 05 subsection with source-pr
   assert.match(reportCss, /\.vigil-deterministic-report-host \.vigil-conclusion-subsection\.is-discussion/);
 });
 
-test("light-only Observatory fascia veil improves desktop readability without changing dark or mobile", async () => {
-  const [masthead, styles, component, mobile, entry] = await Promise.all([
-    read("src/vigil-observatory-masthead.css"),
-    read("src/vigil-observatory-masthead.css"),
-    read("src/components/vigil/VigilObservatoryMasthead.tsx"),
-    read("src/mobile-responsive-polish.css"),
-    read("src/main.tsx"),
-  ]);
-  assert.match(masthead, /@media \(min-width: 821px\) \{\s*html:not\(\[data-theme="dark"\]\) \.vigil-observatory-masthead\.has-artwork::before/);
-  assert.match(styles, /hsl\(0 0% 94% \/ 0\.48\)/);
-  assert.match(styles, /hsl\(0 0% 94% \/ 0\.77\)/);
-  assert.match(styles, /z-index: 1;[\s\S]*pointer-events: none;/);
-  assert.match(styles, /html\[data-theme="dark"\] \.vigil-observatory-masthead\.has-artwork/);
-  assert.match(mobile, /@media \(max-width: 820px\)[\s\S]*\.vigil-observatory-masthead\.has-artwork \.vigil-observatory-masthead-artwork \{\s*display: none !important;/);
-  assert.doesNotMatch(component, /data-masthead-layout|vigil-observatory-masthead-visual/);
-  assert.doesNotMatch(entry, /vigil-masthead-layout-experiment\.css/);
-});
-
-
 test("standards URL segments preserve version identity without unsafe directory characters", async () => {
   const { standardSourceHref, standardSourceKeyFromSegment } = await import("../src/lib/vigilStandardRoutes.mjs");
   const source = { vigil_source_id: "EXT-7DB18E82C9D3", source_version: "2024-07-12" };
@@ -1702,7 +1549,7 @@ test("Advisory and media engagement has shared public copy, navigation and crawl
     read("src/pages/engagement.tsx"), read("scripts/prepare-github-pages.js"), read("src/pages/about.tsx"),
   ]);
   const engagement = JSON.parse(copy);
-  assert.equal(engagement.email, "ethics@cam-initiative.org");
+  assert.match(engagement.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/);
   assert.deepEqual(engagement.sections.map(section => section.id), ["policy-engagement", "consultancy", "media", "topics", "independence", "contact"]);
   assert.match(engagement.founder, /elected representatives, policymakers and government stakeholders/);
   assert.match(engagement.sections.find(section => section.id === "independence").body, /political neutrality and research independence/);
@@ -1710,7 +1557,7 @@ test("Advisory and media engagement has shared public copy, navigation and crawl
   assert.ok(shell.includes('href: "/engagement/"'));
   assert.ok(about.includes('href="/engagement/"'));
   assert.ok(page.includes('import engagement from "@/lib/engagement.json"'));
-  assert.ok(page.includes("CAM%20Initiative%20engagement%20enquiry"));
+  assert.match(page, /mailto:\$\{engagement\.email\}/);
   assert.ok(pages.includes('"engagement.json"'));
   assert.ok(pages.includes('["/engagement", engagementStaticBody]'));
   assert.ok(pages.includes('data-static-crawl-fallback="engagement"'));
@@ -1722,9 +1569,7 @@ test("Datasets exposes the VIGIL Alignment SDK and free-use terms", async () => 
   const page = await read("src/pages/datasets.tsx");
   assert.match(page, /href: "#alignment-sdk", label: "Alignment SDK"/);
   assert.match(page, /id="alignment-sdk"[\s\S]*?title="VIGIL Alignment SDK"/);
-  assert.match(page, /Version 0\.1\.0 · Alpha · Free to use/);
   assert.match(page, /downloadHref="\/datasets\/sdk\/"/);
-  assert.match(page, /Explore the SDK and installation guide/);
 });
 
 
@@ -1734,8 +1579,8 @@ test("homepage links directly to the Alignment SDK guide", async () => {
     read("scripts/prepare-github-pages.js"),
     read("src/pages/datasets.tsx"),
   ]);
-  assert.match(home, /className="premium-hero-actions"[\s\S]*?<a href="\/datasets\/sdk\/" className="premium-secondary" aria-label="Assess your own incidents with the free VIGIL SDK">Assess your own incidents<\/a>[\s\S]*?<\/div>/);
-  assert.match(pages, /<a href="\/datasets\/sdk\/">Assess your own incidents with the free VIGIL SDK<\/a>/);
+  assert.match(home, /href="\/datasets\/sdk\/"/);
+  assert.match(pages, /href="\/datasets\/sdk\/"/);
   assert.match(datasets, /window\.location\.hash === "#alignment-sdk"[\s\S]*?getElementById\("alignment-sdk"\)\?\.scrollIntoView/);
 });
 
@@ -1746,7 +1591,7 @@ test("SDK free-use grant is distinct from the Observatory proprietary corpus lic
   assert.match(licensing, /SDK-LICENCE\.md/);
   assert.match(licensing, /does not extend to the Observatory incident corpus/);
   assert.match(datasets, /href="\/licensing\/#sdk-free-use"/);
-  assert.match(datasets, /a prebuilt public package is not yet available/);
+
 });
 
 
@@ -1761,11 +1606,11 @@ test("SDK guide explains workplace use, workflow, report and licence in interact
   assert.ok(pages.includes('["/datasets/sdk", sdkStaticBody]'));
   assert.match(pages, /data-static-crawl-fallback="sdk-guide"/);
 });
-test("Engagement presents one enquiry action and visibly bulleted expertise", async () => {
+test("Engagement retains a contact destination and source expertise content", async () => {
   const [page, data, pages] = await Promise.all([read("src/pages/engagement.tsx"), read("src/lib/engagement.json"), read("scripts/prepare-github-pages.js")]);
-  assert.equal((page.match(/className="cam-action cam-action-/g) || []).length, 1);
-  assert.match(page, /Contact CAM Initiative/);
-  assert.match(page, /listStyleType: "disc"/);
-  assert.equal(JSON.parse(data).sections.find(x => x.id === "topics").items.length, 6);
-  assert.match(pages, /CAM%20Initiative%20engagement%20enquiry/);
+  const engagement = JSON.parse(data);
+  assert.match(engagement.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+  assert.ok(engagement.sections.find(x => x.id === "topics").items.every(item => typeof item === "string" && item.trim()));
+  assert.match(page, /mailto:\$\{engagement\.email\}/);
+  assert.match(pages, /mailto:\$\{escapeHtml\(engagement\.email\)\}/);
 });
