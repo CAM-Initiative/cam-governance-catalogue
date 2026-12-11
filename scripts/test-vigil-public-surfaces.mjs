@@ -1710,7 +1710,7 @@ test("Advisory and media engagement has shared public copy, navigation and crawl
   assert.ok(shell.includes('href: "/engagement/"'));
   assert.ok(about.includes('href="/engagement/"'));
   assert.ok(page.includes('import engagement from "@/lib/engagement.json"'));
-  assert.ok(page.includes("Media%20enquiry"));
+  assert.ok(page.includes("CAM%20Initiative%20engagement%20enquiry"));
   assert.ok(pages.includes('"engagement.json"'));
   assert.ok(pages.includes('["/engagement", engagementStaticBody]'));
   assert.ok(pages.includes('data-static-crawl-fallback="engagement"'));
