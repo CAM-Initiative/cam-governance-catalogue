@@ -1716,3 +1716,13 @@ test("Advisory and media engagement has shared public copy, navigation and crawl
   assert.ok(pages.includes('data-static-crawl-fallback="engagement"'));
   assert.ok(pages.includes('["/engagement",'));
 });
+
+
+test("Datasets exposes the VIGIL Alignment SDK as a source preview", async () => {
+  const page = await read("src/pages/datasets.tsx");
+  assert.match(page, /href: "#alignment-sdk", label: "Alignment SDK"/);
+  assert.match(page, /id="alignment-sdk"[\s\S]*?title="VIGIL Alignment SDK"/);
+  assert.match(page, /Version 0\.1\.0 · Alpha source preview/);
+  assert.match(page, /https:\/\/github\.com\/CAM-Initiative\/Vigil\/blob\/main\/sdk\/python\/README\.md/);
+  assert.match(page, /View SDK and installation guide/);
+});
