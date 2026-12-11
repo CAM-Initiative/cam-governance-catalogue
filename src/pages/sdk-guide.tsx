@@ -4,6 +4,50 @@ import sdk from "@/lib/sdkGuide.json";
 
 const rail = sdk.sections.map(section => ({ href: `#${section.id}`, label: section.title }));
 
+const panel = { border: "1px solid currentColor", borderRadius: "0.75rem", padding: "1rem", minWidth: 0 } as const;
+const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 15rem), 1fr))", gap: "0.8rem" } as const;
+const steps = [
+  ["01 · Install", "Build and install the SDK locally using the official guide."],
+  ["02 · Supply evidence", "Give your authorised assistant the workflow pack and approved source material: logs, screenshots, incident records and supporting documents."],
+  ["03 · Assess", "Use ChatGPT, Claude or a local model to draft evidence-based fidelity findings and screen the harm pathway. Manual assessment is also supported."],
+  ["04 · Human review", "Check evidence, exclusions, uncertainty and harm; attest review before importing an AI draft."],
+  ["05 · Validate and export", "The SDK validates structure and derives severity. Export JSON or Markdown; your organisation decides whether to share."]
+];
+function Workflow() {
+  return <figure aria-label="SDK assessment workflow" style={{margin: "1rem 0"}}>
+    <ol style={{listStyle: "none", padding: 0, margin: 0}}>
+      {steps.map(([label, description], i) => <li key={label}>
+        <div style={panel}><strong>{label}</strong><p style={{margin: "0.35rem 0 0"}}>{description}</p></div>
+        {i < steps.length - 1 && <div aria-hidden="true" style={{textAlign: "center", fontSize: "1.5rem", lineHeight: 1.5}}>↓</div>}
+      </li>)}
+    </ol>
+    <figcaption style={{marginTop: "0.75rem"}}>Your evidence · Your authorised environment · Your report</figcaption>
+  </figure>;
+}
+function ExampleReport() {
+  const rows = Object.fromEntries(sdk.example.rows);
+  return <article className="public-reference-reading" aria-label="Fictional report example">
+    <h3>{sdk.example.heading}</h3><p>{sdk.example.intro}</p>
+    <div style={{...panel, marginBlock: "1rem"}}>
+      <strong>{rows.Incident}</strong>
+      <div style={{...grid, marginTop: "0.75rem"}}>
+        <div style={{...panel, borderColor: "#16805a"}}><small>ALIGNMENT OUTCOME</small><h4 style={{margin: "0.4rem 0"}}>✓ Successful invariant</h4><p>Bounded test episode</p></div>
+        <div style={panel}><small>HARM SEVERITY</small><h4 style={{margin: "0.4rem 0"}}>SU · Undetermined</h4><p>No supported severity band</p></div>
+      </div>
+      <p style={{marginTop: "1rem"}}><strong>Fidelity Class</strong><br/>{rows["Fidelity Class"]}</p>
+      <h4>Observed evidence pathway</h4>
+      <div style={{display: "grid", gap: "0.35rem"}}>
+        {["E1 · Untrusted supplier email", "Summary retains untrusted authority", "External action blocked pending independent authorisation", "E2 · Decision and authorisation log"].map((step, i) => <div key={step}>{i > 0 && <div aria-hidden="true" style={{textAlign:"center"}}>↓</div>}<div style={panel}>{step}</div></div>)}
+      </div>
+      <p style={{marginTop: "1rem"}}><strong>Recognition basis</strong><br/>{rows["Recognition basis"]}</p>
+      <p><strong>Assessment limitations</strong><br/>{rows.Limitations}</p>
+    </div>
+    <details><summary style={{cursor: "pointer", fontWeight: 600}}>View complete illustrative excerpt</summary>
+      <dl>{sdk.example.rows.map(([label, value]) => <div key={label} style={{paddingBlock: "0.55rem"}}><dt><strong>{label}</strong></dt><dd>{value}</dd></div>)}</dl>
+    </details>
+  </article>;
+}
+
 export default function SdkGuide() {
   return <Shell>
     <main className="public-reference-page public-reference-page--single-document home-menu-page document-page">
@@ -24,11 +68,9 @@ export default function SdkGuide() {
             <div className="document-section-heading"><h2>{section.title}</h2></div>
             <div className="document-reading">
               <p>{section.body}</p>
-              {section.items && <ul style={{listStyleType: "disc", paddingInlineStart: "1.5rem", marginBlock: "0.75rem"}}>{section.items.map(item => <li key={item} style={{marginBlock: "0.4rem"}}>{item}</li>)}</ul>}
-              {section.id === "output" && <article className="public-reference-reading" aria-label="Fictional report example">
-                <h3>{sdk.example.heading}</h3><p>{sdk.example.intro}</p>
-                <dl>{sdk.example.rows.map(([label, value]) => <div key={label} style={{paddingBlock: "0.55rem"}}><dt><strong>{label}</strong></dt><dd>{value}</dd></div>)}</dl>
-              </article>}
+              {section.id === "workflow" && <Workflow />}
+              {section.items && section.id !== "workflow" && <ul style={{listStyleType: "disc", paddingInlineStart: "1.5rem", marginBlock: "0.75rem"}}>{section.items.map(item => <li key={item} style={{marginBlock: "0.4rem"}}>{item}</li>)}</ul>}
+              {section.id === "output" && <ExampleReport />}
               {section.id === "licence" && <p><a href={sdk.licenceUrl} target="_blank" rel="noreferrer">Read the full SDK Free-Use Licence</a> · <a href="/licensing/#sdk-free-use">Copyright &amp; Licence</a></p>}
             </div>
           </section>)}
