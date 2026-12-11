@@ -1,7 +1,7 @@
 {
   "title": "Assess your own AI incidents",
   "description": "Bring VIGIL into your workplace with a free-to-use AI assessment toolkit and Python SDK. Apply the published Alignment Taxonomy and Harm Impact Matrix to your own evidence.",
-  "status": "VIGIL Alignment SDK · v0.1.0 alpha · Free to use",
+  "status": "VIGIL workplace assessment · Alpha · Free to use",
   "guideUrl": "https://github.com/CAM-Initiative/Vigil/blob/main/sdk/python/README.md",
   "licenceUrl": "https://github.com/CAM-Initiative/Vigil/blob/main/sdk/python/SDK-LICENCE.md",
   "sections": [
@@ -88,5 +88,12 @@
         "One fictional test; no inference about wider deployment or comprehensive alignment. Actual reports include full criterion dispositions, pinned versions, human review and harm evidence."
       ]
     ]
+  },
+  "release": {
+    "version": "0.1.0a9",
+    "toolkit": "https://github.com/CAM-Initiative/Vigil/releases/download/sdk-v0.1.0a9/vigil-ai-toolkit.zip",
+    "python": "https://github.com/CAM-Initiative/Vigil/releases/download/sdk-v0.1.0a9/vigil_sdk-0.1.0a9-py3-none-any.whl",
+    "manifest": "https://github.com/CAM-Initiative/Vigil/releases/download/sdk-v0.1.0a9/release-manifest.json",
+    "checksums": "https://github.com/CAM-Initiative/Vigil/releases/download/sdk-v0.1.0a9/SHA256SUMS.txt"
   }
 }

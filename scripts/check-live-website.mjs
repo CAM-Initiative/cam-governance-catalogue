@@ -110,7 +110,18 @@ async function suite(name, engine, options) {
       await page.waitForURL("**/datasets/sdk/");
       await page.locator("main #workflow").waitFor({ state: "visible", timeout: deadline });
       await page.locator("main #output").waitFor({ state: "visible" });
-      assert.ok(await page.locator("main a[href*='github.com/CAM-Initiative/Vigil/']").first().isVisible(), "SDK guide must expose an accessible repository or release link");
+      for (const suffix of [".zip", ".whl"]) {
+        const download = page.locator("main header a[href*='github.com/CAM-Initiative/Vigil/releases/download/'][href$='" + suffix + "']");
+        await download.waitFor({ state: "visible", timeout: deadline });
+        const href = await download.getAttribute("href");
+        const response = await fetch(href, {redirect: "follow"});
+        assert.ok(response.ok, "Public SDK asset must be downloadable");
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        assert.ok(bytes.length > 0 && bytes[0] === 80 && bytes[1] === 75, "SDK asset must be a ZIP-format package");
+      }
+      await page.getByRole("figure", {name: "SDK assessment workflow"}).waitFor({state:"visible"});
+      await page.getByRole("article", {name:"Fictional report example"}).waitFor({state:"visible"});
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), "SDK guide must fit the viewport");
       await page.goto(url("/engagement/"), { waitUntil: "domcontentloaded" });
       const expertise = page.locator("main #topics ul");
       await expertise.waitFor({ state: "visible", timeout: deadline });
