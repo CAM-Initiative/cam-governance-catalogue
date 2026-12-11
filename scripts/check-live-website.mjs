@@ -120,7 +120,7 @@ async function suite(name, engine, options) {
         assert.ok(bytes.length > 0 && bytes[0] === 80 && bytes[1] === 75, "SDK asset must be a ZIP-format package");
       }
       await page.getByRole("figure", {name: "SDK assessment workflow"}).waitFor({state:"visible"});
-      await page.getByRole("article", {name:"Fictional report example"}).waitFor({state:"visible"});
+      await page.getByRole("article", {name:"Example assessment"}).waitFor({state:"visible"});
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), "SDK guide must fit the viewport");
       // Verify the real SDK controls remain usable in both appearances.
       const themeToggle = page.locator("button.theme-toggle:visible");
@@ -132,7 +132,7 @@ async function suite(name, engine, options) {
         assert.ok(await link.isVisible(), "SDK download must remain visible in dark appearance");
       }
       assert.ok(await page.getByRole("figure", {name:"SDK assessment workflow"}).isVisible());
-      assert.ok(await page.getByRole("article", {name:"Fictional report example"}).isVisible());
+      assert.ok(await page.getByRole("article", {name:"Example assessment"}).isVisible());
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), "Dark appearance must fit the viewport");
       if (!wasDark) await themeToggle.click();
       if (options.isMobile) {
@@ -142,6 +142,19 @@ async function suite(name, engine, options) {
       } else {
         const nav = page.getByRole("navigation", {name:"Primary navigation"});
         assert.equal(await nav.locator("a[href='/engagement/']").count(), 1, "Primary navigation must not duplicate the engagement destination");
+      }
+      await page.goto(url("/knowledge-base/"), { waitUntil: "domcontentloaded" });
+      const knowledgeSdk = page.locator("main #assess-your-own-incidents a[href='/datasets/sdk/']");
+      await knowledgeSdk.waitFor({state:"visible",timeout:deadline});
+      await knowledgeSdk.click();
+      await page.waitForURL("**/datasets/sdk/");
+      await page.locator("main header a[href$='.zip']").waitFor({state:"visible",timeout:deadline});
+      if (options.isMobile) {
+        await page.getByRole("button", {name:"Menu",exact:true}).click();
+        await page.getByRole("navigation",{name:"Mobile navigation"}).locator("a[href='/datasets/sdk/']").waitFor({state:"visible"});
+        await page.getByRole("button", {name:"Menu",exact:true}).click();
+      } else {
+        assert.equal(await page.getByRole("navigation",{name:"Primary navigation"}).locator("a[href='/datasets/sdk/']").count(),1,"Guide must have a unique menu destination");
       }
       await page.goto(url("/engagement/"), { waitUntil: "domcontentloaded" });
       const expertise = page.locator("main #topics ul");

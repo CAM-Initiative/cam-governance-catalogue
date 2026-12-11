@@ -1600,7 +1600,8 @@ test("SDK guide explains workplace use, workflow, report and licence in interact
   const sdk = JSON.parse(data);
   assert.ok(app.includes('<Route path="/datasets/sdk" component={SdkGuide} />'));
   assert.deepEqual(sdk.sections.map(x => x.id), ["what", "workflow", "ai", "output", "licence"]);
-  assert.match(sdk.example.heading, /fictional/i);
+  assert.ok(sdk.example.rows.some(([label, value]) => label === "Evidence" && value.trim()));
+  assert.ok(sdk.example.rows.some(([label, value]) => label === "Limitations" && value.trim()));
   assert.match(sdk.guideUrl, /\/sdk\/python\/README\.md$/);
   assert.match(page, /sdk\.example\.rows/);
   assert.ok(pages.includes('["/datasets/sdk", sdkStaticBody]'));

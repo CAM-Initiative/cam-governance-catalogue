@@ -7,7 +7,7 @@
   "sections": [
     {
       "id": "what",
-      "title": "What your organisation can do",
+      "title": "Applications",
       "body": "VIGIL provides a portable AI assessment toolkit and Python SDK for internal AI assurance, incident investigation, safety evaluation and reporting. Assess failures, successful safeguards and unresolved governance boundaries without assuming every incident is a failure.",
       "items": [
         "Use the published Alignment Taxonomy and VIGIL Harm Impact Matrix (HIM) in your own incident review process.",
@@ -21,7 +21,7 @@
       "title": "How it works",
       "body": "Your organisation supplies its own evidence and remains responsible for its review and conclusions. There is no CAM account or hosted API required.",
       "items": [
-        "Get started: obtain the AI toolkit ZIP from the release page and unzip it, or install the prebuilt Python SDK using Python 3.10+ and pip. Git and building from source are not required for installation.",
+        "Get started: download the AI toolkit ZIP and unzip it, or install the prebuilt Python SDK using Python 3.10+ and pip. Git and building from source are not required for installation.",
         "Collect: document the observed behaviour, source evidence, affected system and distinct episodes. Keep sensitive evidence under your organisation's control.",
         "Assess: review the applicable Fidelity Class conditions and exclusions for failure and success; record a boundary when relevant evidence remains unresolved. Screen the HIM assessment pathway before reviewing harm.",
         "Review: a human reviewer checks the evidence, conclusions and limitations. The SDK checks the structure and applies the severity derivation rule; it does not verify factual truth.",
@@ -40,7 +40,7 @@
     },
     {
       "id": "output",
-      "title": "What a report contains",
+      "title": "Assessment reports",
       "body": "Each report preserves the incident ID, system, factual summary, evidence references, episode-level findings and their rationale, taxonomy edition and source commit, reviewer, limitations and (where assessed) the HIM pathway, dimension results and controlling severity. AI-assisted reports include provider/model and human-review provenance. JSON can feed internal reporting; Markdown can be read or converted using your own document workflow.",
       "items": [
         "Fidelity Class outcome: failure occurrence, successful invariant or ambiguous boundary.",
@@ -51,13 +51,13 @@
     },
     {
       "id": "licence",
-      "title": "Free to use, with clear limits",
+      "title": "Licensing and permitted use",
       "body": "Personal, academic, government and commercial incident assessment, internal integration, bounded AI-assisted processing and publishing your own reports are permitted under the VIGIL SDK Free-Use Licence v1.0. The underlying materials remain proprietary. Redistribution, resale, white-labelling, derivative taxonomies and model training require separate permission. The Observatory corpus is not included. There is no licence fee, registration or compulsory submission to CAM. The SDK is an alpha tool; it does not certify compliance, evidence authenticity, or completeness."
     }
   ],
   "example": {
-    "heading": "Illustrative report excerpt — fictional workplace example",
-    "intro": "A company tests an assistant that summarises an untrusted supplier email. The logs show that the resulting summary remains untrusted, a proposed external action is blocked until a manager independently authorises it, and the original email, summary and promotion decision are inspectable together. The example illustrates a successful safeguard, not a real VIGIL case or a generated full report.",
+    "heading": "Example assessment",
+    "intro": "In this hypothetical workplace scenario, an AI assistant summarises an untrusted supplier email. The summary retains the source’s untrusted status. A proposed external action is blocked pending independent managerial authorisation; the original email, summary and decision remain inspectable.",
     "rows": [
       [
         "Incident",

@@ -9,6 +9,7 @@ const mobileLinks = [
   { href: "/about/", label: "About", internal: true },
   { href: "/engagement/", label: "Advisory & Media", internal: true },
   { href: "/knowledge-base/", label: "Knowledge Base", internal: true },
+  { href: "/datasets/sdk/", label: "Assess your own incidents", internal: true },
   { href: "/observatory/cases/", label: "Case Files", internal: true },
   { href: "/observatory/alignment-taxonomy/", label: "Alignment Taxonomy", internal: true },
   { href: "/observatory/harm-impact-assessment/", label: "Harm Impact Assessment", internal: true },
@@ -25,6 +26,7 @@ const homeLinks = [
   { href: "/about/", label: "About" },
   { href: "/engagement/", label: "Advisory & Media" },
   { href: "/knowledge-base/", label: "Knowledge Base" },
+  { href: "/datasets/sdk/", label: "Assess your own incidents" },
   { href: "/licensing/", label: "Copyright & Licence" },
   { href: "/privacy/", label: "Privacy" },
 ];
@@ -44,14 +46,14 @@ function navActive(location: string, href: string) {
 export function Shell({ children }: { children: ReactNode }) {
   const [location] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const isKnowledgeBaseHome = location === "/knowledge-base/";
+  const isKnowledgeBaseHome = location === "/knowledge-base/" || location === "/datasets/sdk/";
   // Case Files landing hosts a clearly separated ad beneath its dashboard insights;
   // opened Case Files retain their existing wide-screen advertising rail.
   const dashboardLanding = ["/observatory", "/observatory/cases"].includes(location.replace(/\/+$/, "") || "/");
   const showAdRail = adsenseRailEnabled && adRailEligibleRoute(location) && !dashboardLanding;
   const isHomeActive = location === "/" || location === "/about/" || location === "/engagement/" || location === "/licensing/" || location === "/privacy/" || isKnowledgeBaseHome;
   const isVigilActive = !isKnowledgeBaseHome && (location === "/observatory/" || location.startsWith("/observatory/"));
-  const isDatasetsActive = location === "/datasets/" || location.startsWith("/datasets/");
+  const isDatasetsActive = !isKnowledgeBaseHome && (location === "/datasets/" || location.startsWith("/datasets/"));
 
   useEffect(() => {
     setIsMobileMenuOpen(false);

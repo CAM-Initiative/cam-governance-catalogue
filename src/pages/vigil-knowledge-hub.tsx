@@ -73,6 +73,7 @@ const knowledgeRail = [
   { href: "#cases", label: "Case File method" },
   { href: "#taxonomy", label: "Classification" },
   { href: "#harm-impact", label: "Harm Impact Assessment" },
+  { href: "#assess-your-own-incidents", label: "Assess your own incidents" },
   { href: "#datasets", label: "Datasets" },
   { href: "#policy", label: "Policy" },
   { href: "#architecture", label: "CAELESTIS Architecture Model" },
@@ -197,6 +198,19 @@ export default function VigilKnowledgeHub() {
               </div>
               <div className="cam-action-row">
                 <Link className="cam-action cam-action-secondary" href="/observatory/harm-impact-assessment/">Open Harm Impact Assessment <ArrowRight aria-hidden="true" /></Link>
+              </div>
+            </section>
+
+            <section id="assess-your-own-incidents" className="document-section vigil-about-section" aria-labelledby="knowledge-sdk-heading">
+              <div className="document-section-heading">
+                <p>VIGIL Alignment SDK</p>
+                <h2 id="knowledge-sdk-heading">Assess your own incidents</h2>
+              </div>
+              <div className="document-reading">
+                <p>Apply the VIGIL Alignment Taxonomy and twelve-dimensional Harm Impact Methodology to your organisation’s own evidence. The AI assessment toolkit supports your authorised AI environment, while the Python SDK provides structured validation, severity derivation and JSON or Markdown reporting. Both are available under the VIGIL SDK Free-Use Licence.</p>
+              </div>
+              <div className="cam-action-row">
+                <Link className="cam-action cam-action-secondary" href="/datasets/sdk/">Assessment guide and downloads <ArrowRight aria-hidden="true" /></Link>
               </div>
             </section>
 
