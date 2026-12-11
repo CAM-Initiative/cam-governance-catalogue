@@ -19,6 +19,7 @@ on:
       - "scripts/check-runtime-bindings.mjs"
       - "scripts/test-vigil-dashboard-jurisdictions.mjs"
       - "scripts/test-vigil-public-surfaces.mjs"
+      - "scripts/check-live-website.mjs"
       - "scripts/test-vigil-observatory.mjs"
       # A test-only change can advance the PR while an earlier build is pushing.
       # Trigger a new deterministic rebuild so that the current source HEAD
@@ -115,6 +116,21 @@ jobs:
 
       - name: Verify dashboard classification counting
         run: node --test scripts/test-vigil-dashboard.mjs scripts/test-vigil-dashboard-jurisdictions.mjs
+
+      - name: Run browser smoke tests against rebuilt publication
+        env:
+          HEALTH_ORIGIN: http://127.0.0.1:4173
+          HEALTH_EXPECTED_HTML: ${{ github.workspace }}/docs/observatory/cases/index.html
+        run: |
+          mkdir -p "$RUNNER_TEMP/vigil-preview"
+          npm install --prefix "$RUNNER_TEMP/vigil-preview" --no-save --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/vigil-preview/node_modules/.bin/playwright" install --with-deps chromium webkit
+          cp scripts/check-live-website.mjs "$RUNNER_TEMP/vigil-preview/check-live-website.mjs"
+          python -m http.server 4173 --bind 127.0.0.1 --directory docs > "$RUNNER_TEMP/vigil-preview/server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do curl -fsS "$HEALTH_ORIGIN/" >/dev/null && break; sleep 1; done
+          node "$RUNNER_TEMP/vigil-preview/check-live-website.mjs"
 
       - name: Commit rebuilt docs output
         id: publish
