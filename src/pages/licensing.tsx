@@ -9,6 +9,7 @@ const licensingRail = [
   { href: "#ownership", label: "Publisher, author and licensor" },
   { href: "#vigil-materials", label: "VIGIL Observatory materials" },
   { href: "#licence-instrument", label: "Licence instrument" },
+  { href: "#sdk-free-use", label: "VIGIL SDK Free-Use Licence" },
   { href: "#third-party-sources", label: "Third-party sources" },
   { href: "#permissions", label: "Permissions" },
   { href: "#citation", label: "Suggested citation" },
@@ -53,7 +54,7 @@ export default function Licensing() {
           <header className="document-hero public-reference-hero">
             <p className="public-reference-kicker">CAM Initiative</p>
             <h1>Copyright &amp; Licence</h1>
-            <p>Public access supports inspection, citation, research reference and public-interest discussion. It does not make VIGIL Observatory or other CAM Initiative materials open-licensed.</p>
+            <p>Public access supports inspection, citation, research reference and public-interest discussion. It does not make VIGIL Observatory or other CAM Initiative materials open-licensed. The VIGIL Alignment SDK has a specific free-use licence for incident assessment and reporting.</p>
             <p className="public-reference-meta">© 2026 CAM Initiative. All rights reserved.</p>
           </header>
 
@@ -68,36 +69,45 @@ export default function Licensing() {
             <div className="public-reference-reading">
               <p>The VIGIL Observatory Alignment Taxonomy, Incident records, taxonomy structures, Fidelity Families, Fidelity Classes, names, definitions, invariants, recognition criteria, classification boundaries, relationships, explanatory prose, schemas, indexes, structured arrangements, compilations and generated publications are proprietary VIGIL Observatory Materials where original rights are owned or controlled by CAM Initiative.</p>
               <p><strong>Citation, reference and linking are permitted and encouraged.</strong> Limited quotation is permitted to the extent allowed by applicable law. Citations should clearly attribute <strong>Dr Michelle O&apos;Rourke, CAM Initiative, VIGIL Observatory</strong> and, where relevant, identify the taxonomy version, Incident or record ID and canonical URL.</p>
-              <p>Public access does not grant permission to reproduce substantial parts of VIGIL Observatory, redistribute or republish it, adapt or translate it, create derivative works, systematically extract or reconstruct the corpus, incorporate it into another taxonomy, framework, product, dataset, API or service, or otherwise make substantive commercial or non-commercial reuse without prior written permission.</p>
-              <p>Use of VIGIL Observatory Materials for machine-learning training, fine-tuning, evaluation, benchmarking, retrieval or RAG systems, dataset construction, synthetic-data generation, automated classification, or AI-system development or improvement requires prior written permission.</p>
+              <p>Except as expressly permitted by the VIGIL SDK Free-Use Licence, public access does not grant permission to reproduce substantial parts of VIGIL Observatory, redistribute or republish it, adapt or translate it, create derivative works, systematically extract or reconstruct the corpus, incorporate it into another taxonomy, framework, product, dataset, API or service, or otherwise make substantive commercial or non-commercial reuse without prior written permission.</p>
+              <p>Outside the SDK-specific grant, use of VIGIL Observatory Materials for machine-learning training, fine-tuning, evaluation, benchmarking, retrieval or RAG systems, dataset construction, synthetic-data generation, automated classification, or AI-system development or improvement requires prior written permission.</p>
               <p>No licence is granted by implication, estoppel, public availability, website access or repository access. These restrictions apply only to rights owned or controlled by CAM Initiative and do not limit fair dealing, fair use or other non-waivable legal exceptions.</p>
             </div>
           </ReferenceSection>
 
           <ReferenceSection id="licence-instrument" number="03" eyebrow="Licence instrument" title="VIGIL Observatory Proprietary Licence">
             <div className="public-reference-reading">
-              <p>The <strong>VIGIL Observatory Proprietary Licence</strong> is the controlling licence instrument for VIGIL Observatory Materials.</p>
+              <p>The <strong>VIGIL Observatory Proprietary Licence</strong> is the controlling licence instrument for VIGIL Observatory Materials, except within the express grant of the VIGIL SDK Free-Use Licence.</p>
               <p>The CAM Initiative website repository does not maintain a separate website or interface licence. Its <code>LICENSE.md</code> is intentionally a pointer to the VIGIL Observatory licence and does not grant additional permissions.</p>
               <p>Website source code, interface assets and other CAM Initiative materials outside the scope of the VIGIL Observatory Proprietary Licence remain all rights reserved unless a specific notice expressly states otherwise.</p>
               <p><a href="https://github.com/CAM-Initiative/Vigil/blob/main/LICENSE.md" target="_blank" rel="noreferrer">Read the VIGIL Observatory Proprietary Licence →</a></p>
             </div>
           </ReferenceSection>
 
-          <ReferenceSection id="third-party-sources" number="04" eyebrow="Third-party sources" title="Source material keeps its own rights">
+          <ReferenceSection id="sdk-free-use" number="04" eyebrow="VIGIL Alignment SDK" title="VIGIL SDK Free-Use Licence v1.0">
+            <div className="public-reference-reading">
+              <p><strong>Free to use for incident assessment and reporting; proprietary, not open source.</strong> The SDK-specific licence permits personal, academic, government and commercial use of the official SDK and its embedded Alignment Taxonomy and Harm Impact Matrix. Organisations may integrate it into internal workflows, use their own authorised AI assistants, and publish their own assessment reports with attribution, version provenance and limitations.</p>
+              <p>No registration, licence fee or compulsory incident submission is required. Third-party AI provider fees and data handling terms remain the user's responsibility. Provider processing is limited to the permitted assessment purpose; model training and unrelated reuse are not authorised.</p>
+              <p>Redistribution, resale, white-labelling, derivative taxonomies, incorporation into products for resale, unrelated retrieval and model training require separate permission. The licence does not extend to the Observatory incident corpus or third-party source material, nor does it grant certification, endorsement or new reliance rights.</p>
+              <p><a href="https://github.com/CAM-Initiative/Vigil/blob/main/sdk/python/SDK-LICENCE.md" target="_blank" rel="noreferrer">Read the VIGIL SDK Free-Use Licence v1.0 →</a> · <a href="/datasets/#alignment-sdk">View the SDK and installation guide</a></p>
+            </div>
+          </ReferenceSection>
+
+          <ReferenceSection id="third-party-sources" number="05" eyebrow="Third-party sources" title="Source material keeps its own rights">
             <div className="public-reference-reading">
               <p>VIGIL Observatory references third-party articles, papers, standards, government publications, provider material, screenshots, platform outputs and other evidence. Those materials remain subject to the rights and licence terms of their respective owners.</p>
               <p>A VIGIL Observatory citation or evidence link does not transfer third-party rights to CAM Initiative and does not grant permission to reproduce the underlying source.</p>
             </div>
           </ReferenceSection>
 
-          <ReferenceSection id="permissions" number="05" eyebrow="Permissions" title="Licence enquiries">
+          <ReferenceSection id="permissions" number="06" eyebrow="Permissions" title="Licence enquiries">
             <div className="public-reference-reading">
-              <p>For commercial use, substantive reuse, model-training or evaluation use, bulk extraction, paid integration, derivative taxonomy work, sublicensing or other permissions beyond public access, citation and reference, contact <a href="mailto:research@cam-initiative.org">research@cam-initiative.org</a>.</p>
-              <p>The linked VIGIL Observatory Proprietary Licence is controlling for VIGIL Observatory Materials. This page is a public-facing summary and does not create a separate licence or expand the permissions in that instrument.</p>
+              <p>For use outside the SDK free-use grant, including substantive commercial reuse, model-training or evaluation use, bulk extraction, paid integration, derivative taxonomy work, sublicensing or other permissions beyond public access, citation and reference, contact <a href="mailto:research@cam-initiative.org">research@cam-initiative.org</a>.</p>
+              <p>The linked proprietary licence and SDK-specific free-use licence control their respective scopes. This page summarises those instruments and does not expand their permissions.</p>
             </div>
           </ReferenceSection>
 
-          <ReferenceSection id="citation" number="06" eyebrow="Citation" title="Suggested general citation">
+          <ReferenceSection id="citation" number="07" eyebrow="Citation" title="Suggested general citation">
             <div className="public-reference-reading">
               <div className="vigil-about-citation-card">
                 <div><p>{citation}</p></div>

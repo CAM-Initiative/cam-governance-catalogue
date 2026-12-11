@@ -46,7 +46,10 @@ export default function About() {
                 <p><strong>CAM Initiative is operated by Phoenix Covenant Pty Ltd trading as CAM Initiative (ABN 14 692 195 529)</strong>, an Australian private company active from <strong>27 October 2025</strong> and based in Western Australia.</p>
                 <p>The CAM Initiative was founded by <strong>Dr Michelle Vivian O&apos;Rourke</strong>. Dr O&apos;Rourke completed a PhD in analytical chemistry at La Trobe University in Melbourne, Victoria. She is a mother of two and works professionally in environmental health and contaminated-land practice.</p>
               </div>
-              <a className="cam-action cam-action-primary" href="mailto:ethics@cam-initiative.org">Contact</a>
+              <div className="cam-action-row">
+                <a className="cam-action cam-action-primary" href="mailto:ethics@cam-initiative.org">Contact</a>
+                <Link className="cam-action cam-action-secondary" href="/engagement/">Advisory &amp; Media <ArrowRight aria-hidden="true" /></Link>
+              </div>
             </div>
 
             <figure className="about-founder-portrait">

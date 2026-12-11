@@ -29,6 +29,7 @@ import Licensing from "@/pages/licensing";
 import VigilSeverityMethodology from "@/pages/vigil-severity-methodology";
 import Policy from "@/pages/policy";
 import Privacy from "@/pages/privacy";
+import Engagement from "@/pages/engagement";
 
 function Router() {
   const [location] = useLocation();
@@ -54,6 +55,7 @@ function Router() {
       <Route path="/datasets" component={Datasets} />
       <Route path="/policy" component={Policy} />
       <Route path="/privacy" component={Privacy} />
+      <Route path="/engagement" component={Engagement} />
 
       {/* CAM-wide reference hub. */}
       <Route path="/knowledge-base" component={VigilKnowledgeHub} />
