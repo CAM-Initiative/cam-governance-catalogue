@@ -1734,8 +1734,8 @@ test("homepage links directly to the Alignment SDK download section", async () =
     read("scripts/prepare-github-pages.js"),
     read("src/pages/datasets.tsx"),
   ]);
-  assert.match(home, /className="premium-inline-link" href="\/datasets\/#alignment-sdk">VIGIL Alignment SDK/);
-  assert.match(pages, /<a href="\/datasets\/#alignment-sdk">VIGIL Alignment SDK<\/a>/);
+  assert.match(home, /className="premium-hero-actions"[\s\S]*?<a href="\/datasets\/#alignment-sdk" className="premium-secondary" aria-label="Assess your own incidents with the free VIGIL SDK">Assess your own incidents<\/a>[\s\S]*?<\/div>/);
+  assert.match(pages, /<a href="\/datasets\/#alignment-sdk">Assess your own incidents with the free VIGIL SDK<\/a>/);
   assert.match(datasets, /window\.location\.hash === "#alignment-sdk"[\s\S]*?getElementById\("alignment-sdk"\)\?\.scrollIntoView/);
 });
 

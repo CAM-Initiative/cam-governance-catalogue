@@ -189,7 +189,7 @@ const homepageCrawlFallback = `<main data-static-crawl-fallback="home" style="ma
       <li><a href="/observatory/harm-impact-assessment/">Harm Impact Assessment</a></li>
       <li><a href="/knowledge-base/">Knowledge Base</a></li>
       <li><a href="/datasets/">Governance Datasets</a></li>
-      <li><a href="/datasets/#alignment-sdk">VIGIL Alignment SDK</a></li>
+      <li><a href="/datasets/#alignment-sdk">Assess your own incidents with the free VIGIL SDK</a></li>
       <li><a href="/policy/">Policy and Publications</a></li>
       <li><a href="/licensing/">Licensing and Reuse</a></li>
     </ul>
