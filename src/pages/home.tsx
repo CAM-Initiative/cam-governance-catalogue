@@ -189,7 +189,7 @@ function PremiumHero() {
           <div className="premium-hero-actions">
             <a href="/observatory/cases/" className="premium-primary">Explore the evidence <ArrowRight aria-hidden="true" /></a>
             <a href="/observatory/alignment-taxonomy/" className="premium-secondary">See the taxonomy</a>
-            <a href="/datasets/#alignment-sdk" className="premium-secondary" aria-label="Assess your own incidents with the free VIGIL SDK">Assess your own incidents</a>
+            <a href="/datasets/sdk/" className="premium-secondary" aria-label="Assess your own incidents with the free VIGIL SDK">Assess your own incidents</a>
           </div>
         </motion.div>
 
