@@ -33,6 +33,7 @@ const datasetRail = [
   { href: "#release", label: "VIGIL research archive" },
   { href: "#harm-impact", label: "Harm Impact Matrix" },
   { href: "#taxonomy", label: "Alignment Taxonomy" },
+  { href: "#alignment-sdk", label: "Alignment SDK" },
   { href: "#standards", label: "AI Governance Standards" },
   { href: "#caelestis", label: "CAELESTIS archive" },
 ];
@@ -176,15 +177,15 @@ export default function Datasets() {
         titleId="datasets-heading"
         kicker="CAM Initiative"
         title="Datasets"
-        description={<>Downloadable governance reference datasets and archival releases maintained by the CAM Initiative. Access and download do not imply unrestricted reuse; see <a href="/licensing/">Copyright &amp; Licence</a> for the applicable terms.</>}
+        description={<>Downloadable governance reference datasets, assessment tools and archival releases maintained by the CAM Initiative. Access and download do not imply unrestricted reuse; see <a href="/licensing/">Copyright &amp; Licence</a> for the applicable terms.</>}
         contextLabel="Collection context"
         mode="collection"
         visual="datasets"
         artworkSrc={VIGIL_MASTHEAD_ARTWORK.datasets}
         metadata={[
           { label: "Status", value: "Beta" },
-          { label: "Public resources", value: "6" },
-          { label: "Formats", value: "JSON · PDF · Archive", mono: true },
+          { label: "Public resources", value: "7" },
+          { label: "Formats", value: "JSON · PDF · Python · Archive", mono: true },
           { label: "Maintainer", value: "CAM Initiative" },
         ]}
       />
@@ -235,6 +236,16 @@ export default function Datasets() {
             downloadLabel="Download PDF reference"
           />
           {taxonomyDownloadState === "error" ? <p className="vigil-baseline-download-error">The taxonomy reference PDF could not be downloaded. Please try again.</p> : null}
+
+          <DatasetSection
+            id="alignment-sdk"
+            eyebrow="VIGIL Observatory"
+            title="VIGIL Alignment SDK"
+            description="A Python toolkit designed for organisations to assess their own AI incidents using the VIGIL Alignment Taxonomy and Harm Impact Matrix. Record evidence-based alignment findings, derive severity across twelve harm dimensions, and generate structured JSON or Markdown reports. A portable workflow supports AI-assisted assessment in an organisation's own ChatGPT, Claude or local model environment. The SDK itself does not transmit incident data to CAM Initiative. The tool is intended for free use; the alpha source and documentation are available for inspection, with public package distribution subject to approved SDK-specific terms."
+            status="Version 0.1.0 · Alpha source preview"
+            downloadHref="https://github.com/CAM-Initiative/Vigil/blob/main/sdk/python/README.md"
+            downloadLabel="View SDK and installation guide"
+          />
 
           <DatasetSection
             id="standards"
