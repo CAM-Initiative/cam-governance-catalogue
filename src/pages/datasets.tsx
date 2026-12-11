@@ -247,11 +247,12 @@ export default function Datasets() {
             id="alignment-sdk"
             eyebrow="VIGIL Observatory"
             title="VIGIL Alignment SDK"
-            description="A Python toolkit designed for organisations to assess their own AI incidents using the VIGIL Alignment Taxonomy and Harm Impact Matrix. Record evidence-based alignment findings, derive severity across twelve harm dimensions, and generate structured JSON or Markdown reports. A portable workflow supports AI-assisted assessment in an organisation's own ChatGPT, Claude or local model environment. The SDK itself does not transmit incident data to CAM Initiative. The tool is intended for free use; the alpha source and documentation are available for inspection, with public package distribution subject to approved SDK-specific terms."
-            status="Version 0.1.0 · Alpha source preview"
+            description="A Python toolkit designed for organisations to assess their own AI incidents using the VIGIL Alignment Taxonomy and Harm Impact Matrix. Record evidence-based alignment findings, derive severity across twelve harm dimensions, and generate structured JSON or Markdown reports. A portable workflow supports AI-assisted assessment in an organisation's own ChatGPT, Claude or local model environment. The SDK itself does not transmit incident data to CAM Initiative. Free to use under the VIGIL SDK Free-Use Licence v1.0, including commercial internal assessment and reporting. The alpha source and build instructions are available; a prebuilt public package is not yet available."
+            status="Version 0.1.0 · Alpha · Free to use"
             downloadHref="https://github.com/CAM-Initiative/Vigil/blob/main/sdk/python/README.md"
             downloadLabel="View SDK and installation guide"
           />
+          <p className="document-reading"><a href="/licensing/#sdk-free-use">VIGIL SDK Free-Use Licence v1.0</a> · Limited proprietary licence; not open source.</p>
 
           <DatasetSection
             id="standards"

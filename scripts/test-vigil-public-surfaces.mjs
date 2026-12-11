@@ -1718,11 +1718,11 @@ test("Advisory and media engagement has shared public copy, navigation and crawl
 });
 
 
-test("Datasets exposes the VIGIL Alignment SDK as a source preview", async () => {
+test("Datasets exposes the VIGIL Alignment SDK and free-use terms", async () => {
   const page = await read("src/pages/datasets.tsx");
   assert.match(page, /href: "#alignment-sdk", label: "Alignment SDK"/);
   assert.match(page, /id="alignment-sdk"[\s\S]*?title="VIGIL Alignment SDK"/);
-  assert.match(page, /Version 0\.1\.0 · Alpha source preview/);
+  assert.match(page, /Version 0\.1\.0 · Alpha · Free to use/);
   assert.match(page, /https:\/\/github\.com\/CAM-Initiative\/Vigil\/blob\/main\/sdk\/python\/README\.md/);
   assert.match(page, /View SDK and installation guide/);
 });
@@ -1737,4 +1737,14 @@ test("homepage links directly to the Alignment SDK download section", async () =
   assert.match(home, /className="premium-inline-link" href="\/datasets\/#alignment-sdk">VIGIL Alignment SDK/);
   assert.match(pages, /<a href="\/datasets\/#alignment-sdk">VIGIL Alignment SDK<\/a>/);
   assert.match(datasets, /window\.location\.hash === "#alignment-sdk"[\s\S]*?getElementById\("alignment-sdk"\)\?\.scrollIntoView/);
+});
+
+
+test("SDK free-use grant is distinct from the Observatory proprietary corpus licence", async () => {
+  const [licensing, datasets] = await Promise.all([read("src/pages/licensing.tsx"), read("src/pages/datasets.tsx")]);
+  assert.match(licensing, /id="sdk-free-use"[\s\S]*?VIGIL SDK Free-Use Licence v1\.0/);
+  assert.match(licensing, /SDK-LICENCE\.md/);
+  assert.match(licensing, /does not extend to the Observatory incident corpus/);
+  assert.match(datasets, /href="\/licensing\/#sdk-free-use"/);
+  assert.match(datasets, /a prebuilt public package is not yet available/);
 });
