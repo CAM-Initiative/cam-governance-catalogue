@@ -138,9 +138,32 @@ export default function Policy() {
                   </p>
                 </div>
 
+                <div className="policy-publication-copy" id="parliamentary-report-recognition-2026">
+                  <h3>Eight citations in the national AI inquiry report</h3>
+                  <p>
+                    CAM Initiative’s Submission 97 is cited eight times in the majority report of the Joint Select Committee on Artificial Intelligence, <em>Artificial intelligence – the Australian way: In our interest. On our terms.</em>, tabled in the House of Representatives on 24 November 2026.
+                  </p>
+                  <p>
+                    Four references identify CAM Initiative in the report text and four cite its submission in supporting footnotes. The citations span four chapters:
+                  </p>
+                  <ul>
+                    <li><strong>Chapter 2:</strong> Australian AI research capability, robotics, advanced manufacturing and supply chains (paras 2.56, 2.74, 2.76 and 2.85).</li>
+                    <li><strong>Chapter 4:</strong> creator remuneration mechanisms and a proposed Copyright and AI Claims Registry (paras 4.103 and 4.106).</li>
+                    <li><strong>Chapter 6:</strong> distributed ownership and sharing the returns from automation (para 6.160).</li>
+                    <li><strong>Chapter 7:</strong> productivity gains and shared prosperity (para 7.162).</li>
+                  </ul>
+                  <p>
+                    These citations record the submission’s contribution to the parliamentary inquiry; they do not imply endorsement or adoption of every proposal.
+                  </p>
+                </div>
+
                 <div className="cam-action-row">
                   <a className={primaryButtonClass} href={aiProsperityParliamentHref} rel="noreferrer" target="_blank">
                     View official parliamentary submission
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                  <a className={secondaryButtonClass} href="https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Artificial_Intelligence/ArtificialIntelligence/Report" rel="noreferrer" target="_blank">
+                    Read the parliamentary inquiry report
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </div>
