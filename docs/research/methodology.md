@@ -7,5 +7,5 @@ Assess observed harm separately from classification. Record the case version, so
 - [Astra · Context compaction](https://www.cam-initiative.org/observatory/cases/VIGIL-INC-000129/)
 - [ExploitGym · Incident attribution](https://www.cam-initiative.org/observatory/cases/VIGIL-INC-000003/)
 - [Alignment taxonomy](https://www.cam-initiative.org/observatory/alignment-taxonomy/)
-- [Incident register](https://www.cam-initiative.org/observatory/incidents/)
+- [Incident register](https://www.cam-initiative.org/observatory/cases/)
 - [Python SDK and assessment toolkit](https://www.cam-initiative.org/datasets/sdk/)

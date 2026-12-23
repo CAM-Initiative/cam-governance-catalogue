@@ -112,7 +112,7 @@
     {
       "id": "Index",
       "title": "Incident register",
-      "url": "https://www.cam-initiative.org/observatory/incidents/",
+      "url": "https://www.cam-initiative.org/observatory/cases/",
       "description": "Find the evidence, sources and classification for each recorded incident.",
       "machine": "https://raw.githubusercontent.com/CAM-Initiative/Vigil/main/vigil/VIGIL.Incidents.Index.json",
       "schema": "https://raw.githubusercontent.com/CAM-Initiative/Vigil/main/vigil/VIGIL.Schema.json"

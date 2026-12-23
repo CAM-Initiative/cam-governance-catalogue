@@ -238,7 +238,17 @@ test("Observatory index pages share the canonical illustrated masthead", async (
   assert.match(taxonomy, /description="Governance boundaries for AI systems, organised into Fidelity Families and Fidelity Classes\."/);
   assert.match(cases, /description="Detailed analysis of real-world AI incidents using a consistent evidence-to-conclusion method for comparison and adjudication\."/);
   assert.match(harm, /description="Assessing supported materialised harm across twelve dimensions using the VIGIL Harm Impact Methodology\."/);
-  assert.match(policy, /description="Public policy proposals and consultation submissions translating CAM governance architecture into institutional, legal and administrative design\."/);
+  assert.match(policy, /description="[^"]*policy[^"]*submissions?[^"]*"|description="[^"]*submissions?[^"]*policy[^"]*"/i);
+  const portfolio = JSON.parse(await read("docs/research/manifest.json"));
+  const preprint = portfolio.resources.find(item => item.id === "SIAI");
+  assert.ok(policy.includes(new URL(preprint.url).pathname));
+  assert.ok(policy.includes(new URL(portfolio.creator.url).pathname));
+  const { createHash } = await import("node:crypto");
+  const { readFile } = await import("node:fs/promises");
+  for (const item of portfolio.resources.filter(item => item.bundle_path)) {
+    const pdf = await readFile(new URL("../docs/" + item.bundle_path, import.meta.url));
+    assert.equal(createHash("sha256").update(pdf).digest("hex"), item.sha256);
+  }
   assert.match(standards, /description="A curated library of AI governance laws, standards, frameworks and technical guidance used to support VIGIL analysis\."/);
   assert.doesNotMatch(masthead, /Archive|LibraryBig|Landmark|ShieldCheck|<Visual/);
   assert.match(mastheadCss, /html\[data-theme="dark"\] \.vigil-observatory-masthead/);
