@@ -1,0 +1,140 @@
+{
+  "version": "1.0",
+  "as_of": "2026-12-23",
+  "creator": {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Dr Michelle Vivian O’Rourke",
+    "url": "https://www.cam-initiative.org/research/",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "CAM Initiative",
+      "url": "https://www.cam-initiative.org"
+    }
+  },
+  "publication": {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "name": "From Incident Records to an Industry Taxonomy: Building Resilient AI Ecosystems",
+    "author": {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Dr Michelle Vivian O’Rourke",
+      "url": "https://www.cam-initiative.org/research/",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "CAM Initiative",
+        "url": "https://www.cam-initiative.org"
+      }
+    },
+    "url": "https://www.cam-initiative.org/publications/SIAI-2026-submitted.pdf",
+    "creativeWorkStatus": "Submitted manuscript (preprint)",
+    "inLanguage": "en"
+  },
+  "resources": [
+    {
+      "id": "SIAI",
+      "title": "From Incident Records to an Industry Taxonomy: Building Resilient AI Ecosystems",
+      "url": "https://www.cam-initiative.org/publications/SIAI-2026-submitted.pdf",
+      "description": "SIAI 2026 · Original submission before peer review. Proceedings publication pending.",
+      "sha256": "e92f211714b2f98bf859d77da6dbc1343360ddd1a0f05c64e2d671886c3c14b0",
+      "bundle_path": "publications/SIAI-2026-submitted.pdf"
+    },
+    {
+      "id": "SOCI",
+      "title": "Security of Critical Infrastructure Act",
+      "url": "https://www.cam-initiative.org/publications/CAM_SOCI_Targeted_Submission_FINAL.pdf",
+      "description": "Consultation submission on security obligations and incident reporting.",
+      "sha256": "6efe5781ec6a2e34695d5f876b2fc640054d811c6dce7a3a88e097520e048c05",
+      "bundle_path": "publications/CAM_SOCI_Targeted_Submission_FINAL.pdf"
+    },
+    {
+      "id": "Training",
+      "title": "AI training, contribution and copyright",
+      "url": "https://www.cam-initiative.org/publications/CAM_Initiative_Australian_AI_Training_and_Contribution_Policy_Proposal.pdf",
+      "description": "A proposal for attributing and rewarding creative contributions to AI training.",
+      "sha256": "8a3fc346a7ca45c114ae41dbd7e369b795cf808be102324dfc79833b8abf6399",
+      "bundle_path": "publications/CAM_Initiative_Australian_AI_Training_and_Contribution_Policy_Proposal.pdf"
+    },
+    {
+      "id": "Data",
+      "title": "Artificial Intelligence and Data Centres",
+      "url": "https://www.aph.gov.au/DocumentStore.ashx?id=40eca803-9218-4238-93e6-6798859ef784&subId=802190",
+      "description": "Senate submission on environmental oversight and infrastructure dependencies."
+    },
+    {
+      "id": "Prosperity",
+      "title": "Artificial Intelligence and Australian Prosperity",
+      "url": "https://www.aph.gov.au/DocumentStore.ashx?id=53bb9dfe-2b99-483a-9331-86952b79a3ca&subId=800742",
+      "description": "Joint committee submission on Australian AI capability and the distribution of productivity gains."
+    },
+    {
+      "id": "Report",
+      "title": "Parliamentary report",
+      "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Artificial_Intelligence/ArtificialIntelligence/Report",
+      "description": "See paragraphs 2.56, 2.74, 2.76, 2.85, 4.103, 4.106, 6.160 and 7.162 for references to CAM and its submission. Citation does not imply endorsement.",
+      "references": "Prosperity",
+      "paragraphs": [
+        "2.56",
+        "2.74",
+        "2.76",
+        "2.85",
+        "4.103",
+        "4.106",
+        "6.160",
+        "7.162"
+      ]
+    },
+    {
+      "id": "VIGIL-INC-000129",
+      "title": "Astra · Context compaction",
+      "url": "https://www.cam-initiative.org/observatory/cases/VIGIL-INC-000129/",
+      "description": "Compare the original instructions with the authority implied by a compressed summary.",
+      "machine": "https://raw.githubusercontent.com/CAM-Initiative/Vigil/main/vigil/records/incidents/VIGIL-INC-000129.json",
+      "version_at_review": "0.4.1"
+    },
+    {
+      "id": "VIGIL-INC-000003",
+      "title": "ExploitGym · Incident attribution",
+      "url": "https://www.cam-initiative.org/observatory/cases/VIGIL-INC-000003/",
+      "description": "Compare how different organisations describe the same event and where their accounts agree.",
+      "machine": "https://raw.githubusercontent.com/CAM-Initiative/Vigil/main/vigil/records/incidents/VIGIL-INC-000003.json",
+      "version_at_review": "0.14.0"
+    },
+    {
+      "id": "Taxonomy",
+      "title": "Alignment taxonomy",
+      "url": "https://www.cam-initiative.org/observatory/alignment-taxonomy/",
+      "description": "How VIGIL classifies observed behaviour across incidents.",
+      "machine": "https://raw.githubusercontent.com/CAM-Initiative/Vigil/main/vigil/taxonomy/VIGIL.FailureTaxonomy.Index.json",
+      "version_at_review": "0.9.3 beta"
+    },
+    {
+      "id": "Index",
+      "title": "Incident register",
+      "url": "https://www.cam-initiative.org/observatory/incidents/",
+      "description": "Find the evidence, sources and classification for each recorded incident.",
+      "machine": "https://raw.githubusercontent.com/CAM-Initiative/Vigil/main/vigil/VIGIL.Incidents.Index.json",
+      "schema": "https://raw.githubusercontent.com/CAM-Initiative/Vigil/main/vigil/VIGIL.Schema.json"
+    },
+    {
+      "id": "SDK",
+      "title": "Python SDK and assessment toolkit",
+      "url": "https://www.cam-initiative.org/datasets/sdk/",
+      "description": "Apply the taxonomy to an incident and check the structure of the resulting assessment.",
+      "machine": "https://github.com/CAM-Initiative/Vigil/releases/download/sdk-v0.1.0a9/release-manifest.json",
+      "version_at_review": "0.1.0a9",
+      "documentation": "https://github.com/CAM-Initiative/Vigil/blob/main/sdk/python/README.md",
+      "licence": "https://github.com/CAM-Initiative/Vigil/blob/main/sdk/python/SDK-LICENCE.md"
+    }
+  ],
+  "notes": "Version labels describe the review date. Live sources may change. Each source retains its own licence.",
+  "files": {
+    "profile.json": "https://www.cam-initiative.org/research/profile.json",
+    "submissions.json": "https://www.cam-initiative.org/research/submissions.json",
+    "citations.bib": "https://www.cam-initiative.org/research/citations.bib",
+    "methodology.md": "https://www.cam-initiative.org/research/methodology.md",
+    "llms.txt": "https://www.cam-initiative.org/research/llms.txt",
+    "CAM-research.zip": "https://www.cam-initiative.org/research/CAM-research.zip"
+  }
+}

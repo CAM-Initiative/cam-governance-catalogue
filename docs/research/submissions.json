@@ -1,0 +1,47 @@
+[
+  {
+    "id": "SOCI",
+    "title": "Security of Critical Infrastructure Act",
+    "url": "https://www.cam-initiative.org/publications/CAM_SOCI_Targeted_Submission_FINAL.pdf",
+    "description": "Consultation submission on security obligations and incident reporting.",
+    "sha256": "6efe5781ec6a2e34695d5f876b2fc640054d811c6dce7a3a88e097520e048c05",
+    "bundle_path": "publications/CAM_SOCI_Targeted_Submission_FINAL.pdf"
+  },
+  {
+    "id": "Training",
+    "title": "AI training, contribution and copyright",
+    "url": "https://www.cam-initiative.org/publications/CAM_Initiative_Australian_AI_Training_and_Contribution_Policy_Proposal.pdf",
+    "description": "A proposal for attributing and rewarding creative contributions to AI training.",
+    "sha256": "8a3fc346a7ca45c114ae41dbd7e369b795cf808be102324dfc79833b8abf6399",
+    "bundle_path": "publications/CAM_Initiative_Australian_AI_Training_and_Contribution_Policy_Proposal.pdf"
+  },
+  {
+    "id": "Data",
+    "title": "Artificial Intelligence and Data Centres",
+    "url": "https://www.aph.gov.au/DocumentStore.ashx?id=40eca803-9218-4238-93e6-6798859ef784&subId=802190",
+    "description": "Senate submission on environmental oversight and infrastructure dependencies."
+  },
+  {
+    "id": "Prosperity",
+    "title": "Artificial Intelligence and Australian Prosperity",
+    "url": "https://www.aph.gov.au/DocumentStore.ashx?id=53bb9dfe-2b99-483a-9331-86952b79a3ca&subId=800742",
+    "description": "Joint committee submission on Australian AI capability and the distribution of productivity gains."
+  },
+  {
+    "id": "Report",
+    "title": "Parliamentary report",
+    "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Artificial_Intelligence/ArtificialIntelligence/Report",
+    "description": "See paragraphs 2.56, 2.74, 2.76, 2.85, 4.103, 4.106, 6.160 and 7.162 for references to CAM and its submission. Citation does not imply endorsement.",
+    "references": "Prosperity",
+    "paragraphs": [
+      "2.56",
+      "2.74",
+      "2.76",
+      "2.85",
+      "4.103",
+      "4.106",
+      "6.160",
+      "7.162"
+    ]
+  }
+]

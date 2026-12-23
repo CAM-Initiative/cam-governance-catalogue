@@ -17,6 +17,7 @@ const secondaryButtonClass =
   "cam-action cam-action-secondary";
 
 const policyRail = [
+  { href: "#siai-2026", label: "From Incident Records to an Industry Taxonomy", meta: "SIAI 2026" },
   { href: "#parliamentary-submission-ai-data-centres-2026", label: "Artificial Intelligence and Data Centres", meta: "PS 02/2026" },
   { href: "#parliamentary-submission-ai-prosperity-2026", label: "Artificial Intelligence and Australian Prosperity", meta: "PS 01/2026" },
   { href: "#consultation-submission-01-2026", label: "SOCI Act Consultation Submission", meta: "CS 01/2026" },
@@ -31,14 +32,14 @@ export default function Policy() {
           titleId="policy-heading"
           kicker="CAM Initiative · Public policy"
           title="Policy Papers & Submissions"
-          description="Public policy proposals and consultation submissions translating CAM governance architecture into institutional, legal and administrative design."
+          description="Research papers, parliamentary submissions and policy proposals on AI governance and public accountability."
           artworkSrc={VIGIL_MASTHEAD_ARTWORK.policy}
           contextLabel="Library context"
           mode="collection"
           visual="policy"
           metadata={[
             { label: "Collection", value: "Policy & submissions" },
-            { label: "Published", value: policyRail.length },
+            { label: "Documents", value: policyRail.length },
             { label: "Publisher", value: "CAM Initiative" },
             { label: "Access", value: "Public" },
           ]}
@@ -53,6 +54,26 @@ export default function Policy() {
 
           <div className="document-content">
             <section className="policy-publications" aria-label="Policy publications">
+            <article className="policy-publication" id="siai-2026">
+              <div className="policy-publication-banner">
+                <div className="policy-publication-banner-row">
+                  <p className="policy-kicker">Research paper · SIAI 2026</p>
+                  <span className="policy-publication-status">Preprint · Original submission</span>
+                </div>
+              </div>
+              <div className="policy-publication-body">
+                <h2 className="policy-publication-title">From Incident Records to an Industry Taxonomy: Building Resilient AI Ecosystems</h2>
+                <p className="policy-publication-subtitle">Dr Michelle Vivian O’Rourke · International Conference on the Social Impact of AI</p>
+                <div className="policy-publication-copy">
+                  <p>When two organisations describe the same AI incident differently, what can a reviewer still verify? Using the Astra and ExploitGym cases, the paper shows how VIGIL records which safeguards held, which failed and where the evidence remains inconclusive.</p>
+                  <p>This is the manuscript submitted before peer review. It does not include later revisions. Proceedings publication is pending.</p>
+                </div>
+                <div className="cam-action-row">
+                  <a className={primaryButtonClass} href="/publications/SIAI-2026-submitted.pdf">Read the preprint (PDF)</a>
+                  <a className={secondaryButtonClass} href="/research/">Explore the research portfolio</a>
+                </div>
+              </div>
+            </article>
             <motion.article
               className="policy-publication"
               id="parliamentary-submission-ai-data-centres-2026"

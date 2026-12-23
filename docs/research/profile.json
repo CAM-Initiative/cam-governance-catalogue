@@ -1,0 +1,11 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Dr Michelle Vivian O’Rourke",
+  "url": "https://www.cam-initiative.org/research/",
+  "affiliation": {
+    "@type": "Organization",
+    "name": "CAM Initiative",
+    "url": "https://www.cam-initiative.org"
+  }
+}
