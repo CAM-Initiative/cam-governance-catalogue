@@ -188,8 +188,7 @@ function PremiumHero() {
           <p className="premium-hero-deck">A standard adjudication method, a consistent harm methodology, and traceable evidence turn isolated incidents into comparable intelligence about AI behaviour and governance boundaries.</p>
           <div className="premium-hero-actions">
             <a href="/observatory/cases/" className="premium-primary">Explore the evidence <ArrowRight aria-hidden="true" /></a>
-            <a href="/observatory/alignment-taxonomy/" className="premium-secondary">See the taxonomy</a>
-            <a href="/datasets/sdk/" className="premium-secondary" aria-label="Assess your own incidents with the free VIGIL SDK">Assess your own incidents</a>
+            <a href="/research/" className="premium-secondary">Explore the research</a>
           </div>
         </motion.div>
 
@@ -352,7 +351,10 @@ function TaxonomyReveal() {
           </a>
         ))}
       </div>
-      <a className="taxonomy-reveal-link" href="/observatory/alignment-taxonomy/">Explore the alignment taxonomy <ArrowRight aria-hidden="true" /></a>
+      <div className="premium-hero-actions">
+        <a className="premium-primary" href="/observatory/alignment-taxonomy/">Explore the Alignment Taxonomy <ArrowRight aria-hidden="true" /></a>
+        <a className="premium-secondary" href="/datasets/sdk/">Assess your own incidents</a>
+      </div>
     </div>
   );
 }

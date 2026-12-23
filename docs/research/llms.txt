@@ -1,0 +1,15 @@
+# CAM Initiative | Dr Michelle Vivian O’Rourke
+
+[Evidence manifest](https://www.cam-initiative.org/research/manifest.json)
+
+- [From Incident Records to an Industry Taxonomy: Building Resilient AI Ecosystems](https://www.cam-initiative.org/publications/SIAI-2026-submitted.pdf) — SIAI 2026 · Original submission before peer review. Proceedings publication pending.
+- [Security of Critical Infrastructure Act](https://www.cam-initiative.org/publications/CAM_SOCI_Targeted_Submission_FINAL.pdf) — Consultation submission on security obligations and incident reporting.
+- [AI training, contribution and copyright](https://www.cam-initiative.org/publications/CAM_Initiative_Australian_AI_Training_and_Contribution_Policy_Proposal.pdf) — A proposal for attributing and rewarding creative contributions to AI training.
+- [Artificial Intelligence and Data Centres](https://www.aph.gov.au/DocumentStore.ashx?id=40eca803-9218-4238-93e6-6798859ef784&subId=802190) — Senate submission on environmental oversight and infrastructure dependencies.
+- [Artificial Intelligence and Australian Prosperity](https://www.aph.gov.au/DocumentStore.ashx?id=53bb9dfe-2b99-483a-9331-86952b79a3ca&subId=800742) — Joint committee submission on Australian AI capability and the distribution of productivity gains.
+- [Parliamentary report](https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Artificial_Intelligence/ArtificialIntelligence/Report) — See paragraphs 2.56, 2.74, 2.76, 2.85, 4.103, 4.106, 6.160 and 7.162 for references to CAM and its submission. Citation does not imply endorsement.
+- [Astra · Context compaction](https://raw.githubusercontent.com/CAM-Initiative/Vigil/main/vigil/records/incidents/VIGIL-INC-000129.json) — Compare the original instructions with the authority implied by a compressed summary.
+- [ExploitGym · Incident attribution](https://raw.githubusercontent.com/CAM-Initiative/Vigil/main/vigil/records/incidents/VIGIL-INC-000003.json) — Compare how different organisations describe the same event and where their accounts agree.
+- [Alignment taxonomy](https://raw.githubusercontent.com/CAM-Initiative/Vigil/main/vigil/taxonomy/VIGIL.FailureTaxonomy.Index.json) — How VIGIL classifies observed behaviour across incidents.
+- [Incident register](https://raw.githubusercontent.com/CAM-Initiative/Vigil/main/vigil/VIGIL.Incidents.Index.json) — Find the evidence, sources and classification for each recorded incident.
+- [Python SDK and assessment toolkit](https://github.com/CAM-Initiative/Vigil/releases/download/sdk-v0.1.0a9/release-manifest.json) — Apply the taxonomy to an incident and check the structure of the resulting assessment.

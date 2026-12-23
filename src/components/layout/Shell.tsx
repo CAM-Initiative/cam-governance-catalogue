@@ -7,14 +7,14 @@ import { AdSenseRail, adsenseRailEnabled, adRailEligibleRoute } from "@/componen
 const mobileLinks = [
   { href: "/", label: "Home", internal: true },
   { href: "/about/", label: "About", internal: true },
+  { href: "/policy/", label: "Policy", internal: true },
   { href: "/engagement/", label: "Advisory & Media", internal: true },
   { href: "/knowledge-base/", label: "Knowledge Base", internal: true },
-  { href: "/datasets/sdk/", label: "Assess your own incidents", internal: true },
   { href: "/observatory/cases/", label: "Case Files", internal: true },
   { href: "/observatory/alignment-taxonomy/", label: "Alignment Taxonomy", internal: true },
   { href: "/observatory/harm-impact-assessment/", label: "Harm Impact Assessment", internal: true },
-  { href: "/policy/", label: "Policy", internal: true },
   { href: "/observatory/ai-governance-standards/", label: "AI Governance Standards", internal: true },
+  { href: "/datasets/sdk/", label: "Assess your own incidents", internal: true },
   { href: "/datasets/", label: "Datasets", internal: true },
   { href: "/licensing/", label: "Copyright & Licence", internal: true },
   { href: "/privacy/", label: "Privacy", internal: true },
@@ -24,9 +24,9 @@ const mobileLinks = [
 const homeLinks = [
   { href: "/", label: "Overview" },
   { href: "/about/", label: "About" },
+  { href: "/policy/", label: "Policy" },
   { href: "/engagement/", label: "Advisory & Media" },
   { href: "/knowledge-base/", label: "Knowledge Base" },
-  { href: "/datasets/sdk/", label: "Assess your own incidents" },
   { href: "/licensing/", label: "Copyright & Licence" },
   { href: "/privacy/", label: "Privacy" },
 ];
@@ -35,8 +35,8 @@ const vigilLinks = [
   { href: "/observatory/cases/", label: "VIGIL Observatory Case Files", navLabel: "Case Files" },
   { href: "/observatory/alignment-taxonomy/", label: "VIGIL Observatory Alignment Taxonomy", navLabel: "Alignment Taxonomy" },
   { href: "/observatory/harm-impact-assessment/", label: "Harm Impact Assessment", navLabel: "Harm Impact Assessment" },
-  { href: "/policy/", label: "VIGIL Observatory Policy", navLabel: "Policy" },
   { href: "/observatory/ai-governance-standards/", label: "VIGIL Observatory AI Governance Standards", navLabel: "AI Governance Standards" },
+  { href: "/datasets/sdk/", label: "Assess your own incidents", navLabel: "Assess your own incidents" },
 ];
 
 function navActive(location: string, href: string) {
@@ -46,14 +46,14 @@ function navActive(location: string, href: string) {
 export function Shell({ children }: { children: ReactNode }) {
   const [location] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const isKnowledgeBaseHome = location === "/knowledge-base/" || location === "/datasets/sdk/";
+  const currentPath = location.replace(/\/+$/, "") + "/";
   // Case Files landing hosts a clearly separated ad beneath its dashboard insights;
   // opened Case Files retain their existing wide-screen advertising rail.
   const dashboardLanding = ["/observatory", "/observatory/cases"].includes(location.replace(/\/+$/, "") || "/");
   const showAdRail = adsenseRailEnabled && adRailEligibleRoute(location) && !dashboardLanding;
-  const isHomeActive = location === "/" || location === "/about/" || location === "/engagement/" || location === "/licensing/" || location === "/privacy/" || isKnowledgeBaseHome;
-  const isVigilActive = !isKnowledgeBaseHome && (location === "/observatory/" || location.startsWith("/observatory/"));
-  const isDatasetsActive = !isKnowledgeBaseHome && (location === "/datasets/" || location.startsWith("/datasets/"));
+  const isHomeActive = homeLinks.some(({ href }) => currentPath === href);
+  const isVigilActive = currentPath.startsWith("/observatory/") || currentPath === "/datasets/sdk/";
+  const isDatasetsActive = !isVigilActive && currentPath.startsWith("/datasets/");
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
@@ -92,7 +92,7 @@ export function Shell({ children }: { children: ReactNode }) {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className={location === link.href ? "site-nav-dropdown-link is-active" : "site-nav-dropdown-link"}
+                      className={currentPath === link.href ? "site-nav-dropdown-link is-active" : "site-nav-dropdown-link"}
                     >
                       {link.label}
                     </Link>
@@ -115,7 +115,7 @@ export function Shell({ children }: { children: ReactNode }) {
                       key={link.href}
                       href={link.href}
                       aria-label={link.label}
-                      className={navActive(location, link.href) ? "site-nav-dropdown-link is-active" : "site-nav-dropdown-link"}
+                      className={navActive(currentPath, link.href) ? "site-nav-dropdown-link is-active" : "site-nav-dropdown-link"}
                     >
                       {link.navLabel}
                     </Link>
@@ -142,7 +142,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={navActive(location, link.href) ? "site-mobile-nav-link is-active" : "site-mobile-nav-link"}
+                    className={navActive(currentPath, link.href) ? "site-mobile-nav-link is-active" : "site-mobile-nav-link"}
                   >
                     {link.label}
                   </Link>

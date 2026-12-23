@@ -301,6 +301,7 @@ const engagementStaticBody = `<main data-static-crawl-fallback="engagement" styl
 const sdkStaticBody = `<main data-static-crawl-fallback="sdk-guide" style="max-width:72rem;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif"><p>VIGIL Observatory · Workplace assessment</p><h1>${escapeHtml(sdkGuide.title)}</h1><p>${escapeHtml(sdkGuide.description)}</p><p>${escapeHtml(sdkGuide.status)} · ${escapeHtml(sdkGuide.release.version)}</p><p><a href="${escapeHtml(sdkGuide.release.toolkit)}">Download AI toolkit (ZIP)</a> · <a href="${escapeHtml(sdkGuide.release.python)}">Download Python SDK (WHL)</a> · <a href="${escapeHtml(sdkGuide.release.manifest)}">Release manifest</a> · <a href="${escapeHtml(sdkGuide.release.checksums)}">SHA-256 checksums</a> · <a href="${escapeHtml(sdkGuide.guideUrl)}">Technical documentation</a></p>${sdkGuide.sections.map(section => `<section id="${escapeHtml(section.id)}"><h2>${escapeHtml(section.title)}</h2><p>${escapeHtml(section.body)}</p>${section.items ? listHtml(section.items) : ""}${section.id === "output" ? `<h3>${escapeHtml(sdkGuide.example.heading)}</h3><p>${escapeHtml(sdkGuide.example.intro)}</p><dl>${sdkGuide.example.rows.map(([label,value]) => `<dt><strong>${escapeHtml(label)}</strong></dt><dd>${escapeHtml(value)}</dd>`).join("")}</dl>` : ""}${section.id === "licence" ? `<p><a href="${escapeHtml(sdkGuide.licenceUrl)}">Read the full SDK Free-Use Licence</a></p>` : ""}</section>`).join("")}</main>`;
 
 const staticRouteBodies = new Map([
+  ["/policy", `<main><h1>Policy papers and submissions</h1><p><a href="/publications/SIAI-2026-submitted.pdf">From Incident Records to an Industry Taxonomy: Building Resilient AI Ecosystems</a> · SIAI 2026 · Original preprint</p><a href="/research/">Research portfolio</a></main>`],
   ["/datasets/sdk", sdkStaticBody],
   ["/privacy", privacyStaticBody],
   ["/engagement", engagementStaticBody],
@@ -926,6 +927,7 @@ const latestCaseLastmod = [...sitemapLastmodByRoute.values()].sort().at(-1);
 if (latestCaseLastmod) sitemapLastmodByRoute.set("/observatory/cases", latestCaseLastmod);
 
 const sitemapRoutes = [...new Set([
+  "/research",
   "/",
   ...staticRoutes.map(([route]) => route),
   ...incidentRecords.map((record) => `/observatory/cases/${encodeURIComponent(record.id)}`),
@@ -950,3 +952,9 @@ console.log(`Generated ${taxonomyRoutes.length} crawlable VIGIL Observatory taxo
 console.log(`Generated ${incidentRecords.length} crawlable VIGIL Observatory case entrypoints`);
 console.log(`Generated sitemap with ${sitemapRoutes.length} URLs`);
 console.log("Ensured GitHub Pages bypasses Jekyll: docs/.nojekyll");
+
+// Keep the standalone, script-free research page on the current shared theme.
+const researchPage = join(docsDir, "research", "index.html");
+const themeAsset = baseHtml.match(/href="(\/assets\/index-[^"]+\.css)"/)?.[1];
+if (!themeAsset) throw new Error("Missing shared stylesheet for research page");
+writeFileSync(researchPage, readFileSync(researchPage, "utf8").replace(/href="\/assets\/index-[^"]+\.css"/, `href="${themeAsset}"`));

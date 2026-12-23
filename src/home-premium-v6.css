@@ -121,28 +121,6 @@
   100% { opacity: 1; translate: 0 0; scale: 1; }
 }
 
-.taxonomy-reveal-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-top: 0.35rem;
-  font-family: var(--app-font-mono);
-  font-size: 0.7rem;
-  font-weight: 750;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: hsl(var(--primary));
-  text-decoration: none;
-}
-
-.taxonomy-reveal-link svg {
-  width: 1rem;
-  height: 1rem;
-  transition: transform 180ms ease;
-}
-
-.taxonomy-reveal-link:hover svg { transform: translateX(0.25rem); }
-
 /* ---- Diagnostic instrument: deepen the back gear and add nested machined layers. ---- */
 
 /* A dark recessed track inside the outer gear makes it read as a rear mechanical plate rather than another line. */
@@ -249,6 +227,7 @@
   }
 
   .taxonomy-reveal-copy { max-width: 52rem; }
+  .taxonomy-sticker-stage .premium-hero-actions { margin-left: clamp(1.25rem, 4vw, 2.5rem); }
   .taxonomy-sticker-board { min-height: 31rem; }
   .taxonomy-sticker { max-width: min(17rem, 42vw); }
 
