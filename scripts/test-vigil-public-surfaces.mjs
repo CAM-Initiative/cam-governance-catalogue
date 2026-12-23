@@ -95,9 +95,9 @@ test("CAM Initiative Knowledge Base uses the Home-menu editorial masthead and ex
 test("homepage exposes the current evidence and Alignment Taxonomy surfaces without validator-only copy", async () => {
   const home = await read("src/pages/home.tsx");
   assert.match(home, /Explore the evidence/);
-  assert.match(home, /See the taxonomy/);
+  assert.ok(home.includes('href="/research/"'));
   assert.match(home, /aria-label="VIGIL Fidelity Classes accumulating into the Alignment Taxonomy"/);
-  assert.match(home, /Explore the alignment taxonomy/);
+  assert.match(home, /Explore the alignment taxonomy/i);
   assert.match(home, /Adjudication, not assumption/);
   assert.doesNotMatch(home, /Public-surface validator markers/);
   assert.doesNotMatch(home, /VIGIL AI Governance Failure Taxonomy/);
@@ -882,7 +882,7 @@ test("public brand names prefer VIGIL Observatory over standalone VIGIL labels",
   assert.match(cases, /VIGIL Observatory · Incident investigations/);
   assert.match(datasets, /title="Alignment Taxonomy"/);
   assert.match(home, /aria-label="VIGIL Fidelity Classes accumulating into the Alignment Taxonomy"/);
-  assert.match(home, /Explore the alignment taxonomy/);
+  assert.match(home, /Explore the alignment taxonomy/i);
 });
 
 
@@ -1158,11 +1158,16 @@ test("About, VIGIL navigation, methodology and datasets share the aligned naviga
   const vigilStart = shell.indexOf("const vigilLinks");
   const vigilMenuEnd = shell.indexOf("];", vigilStart);
   const caseFiles = shell.indexOf('navLabel: "Case Files"', vigilStart);
-  const policy = shell.indexOf('navLabel: "Policy"', vigilStart);
+  const sdk = shell.indexOf('href: "/datasets/sdk/"', vigilStart);
   const standards = shell.indexOf('navLabel: "AI Governance Standards"', vigilStart);
-  assert.ok(caseFiles >= vigilStart && policy > caseFiles && standards > policy && standards < vigilMenuEnd);
+  assert.ok(caseFiles >= vigilStart && standards > caseFiles && standards < vigilMenuEnd && sdk > vigilStart && sdk < vigilMenuEnd);
   assert.ok(shell.indexOf('navLabel: "Knowledge Base"', vigilStart) === -1 || shell.indexOf('navLabel: "Knowledge Base"', vigilStart) > vigilMenuEnd);
-  assert.doesNotMatch(shell, /const homeLinks = \[[\s\S]*?label: "Policy"/);
+  const homeMenu = shell.slice(homeStart, homeEnd);
+  const links = [...homeMenu.matchAll(/href: "([^"]+)"/g)].map(match => match[1]);
+  assert.ok(links.includes("/about/"));
+  assert.equal(links[links.indexOf("/about/") + 1], "/policy/");
+  assert.ok(!links.includes("/datasets/sdk/"));
+  assert.ok(!shell.slice(vigilStart, vigilMenuEnd).includes("/policy/"));
   assert.match(shell, /href="\/observatory\/cases\/"[\s\S]*VIGIL Observatory/);
 
   assert.match(severity, /<VigilObservatoryMasthead[\s\S]*title="Harm Impact Assessment"[\s\S]*contextLabel="Methodology context"/);
