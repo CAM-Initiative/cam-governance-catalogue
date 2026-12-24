@@ -1,6 +1,6 @@
 {
   "source": "VIGIL canonical Incident jurisdictional_context.primary_jurisdiction",
-  "record_count": 247,
+  "record_count": 253,
   "records": [
     {
       "id": "VIGIL-INC-000001",
@@ -494,7 +494,7 @@
     },
     {
       "id": "VIGIL-INC-000106",
-      "version": "0.1.20",
+      "version": "0.2.0",
       "jurisdiction": "United States / global scientific research ecosystem"
     },
     {
@@ -734,7 +734,7 @@
     },
     {
       "id": "VIGIL-INC-000156",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "jurisdiction": "United States / California"
     },
     {
@@ -949,7 +949,7 @@
     },
     {
       "id": "VIGIL-INC-000199",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "jurisdiction": "Cross-border"
     },
     {
@@ -1235,6 +1235,36 @@
     {
       "id": "VIGIL-INC-000256",
       "version": "0.1.2",
+      "jurisdiction": ""
+    },
+    {
+      "id": "VIGIL-INC-000257",
+      "version": "0.1.2",
+      "jurisdiction": ""
+    },
+    {
+      "id": "VIGIL-INC-000258",
+      "version": "0.1.1",
+      "jurisdiction": ""
+    },
+    {
+      "id": "VIGIL-INC-000259",
+      "version": "0.1.0",
+      "jurisdiction": "Maryland, United States"
+    },
+    {
+      "id": "VIGIL-INC-000260",
+      "version": "0.1.0",
+      "jurisdiction": "Maryland, United States"
+    },
+    {
+      "id": "VIGIL-INC-000261",
+      "version": "0.1.2",
+      "jurisdiction": ""
+    },
+    {
+      "id": "VIGIL-INC-000262",
+      "version": "0.1.0",
       "jurisdiction": ""
     }
   ]

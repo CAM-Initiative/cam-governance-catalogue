@@ -1,5 +1,5 @@
 {
-  "assessed_record_count": 160,
+  "assessed_record_count": 164,
   "entries": [
     {
       "d": [
@@ -1379,7 +1379,7 @@
       ],
       "id": "VIGIL-INC-000156",
       "p": "specific_consequence",
-      "v": "0.5.1"
+      "v": "0.5.2"
     },
     {
       "d": [
@@ -1675,7 +1675,7 @@
       ],
       "id": "VIGIL-INC-000199",
       "p": "specific_consequence",
-      "v": "0.3.0"
+      "v": "0.4.0"
     },
     {
       "d": [
@@ -2016,6 +2016,66 @@
       "id": "VIGIL-INC-000252",
       "p": "specific_consequence",
       "v": "0.2.0"
+    },
+    {
+      "d": [
+        [
+          "privacy-confidentiality",
+          "S2"
+        ]
+      ],
+      "id": "VIGIL-INC-000257",
+      "p": "specific_consequence",
+      "v": "0.1.2"
+    },
+    {
+      "d": [
+        [
+          "physical-health-safety",
+          "S3"
+        ],
+        [
+          "psychological-wellbeing",
+          "S4"
+        ],
+        [
+          "financial-economic",
+          "S3"
+        ],
+        [
+          "relational-integrity-autonomy",
+          "S4"
+        ]
+      ],
+      "id": "VIGIL-INC-000259",
+      "p": "specific_consequence",
+      "v": "0.1.0"
+    },
+    {
+      "d": [
+        [
+          "physical-health-safety",
+          "S5"
+        ],
+        [
+          "psychological-wellbeing",
+          "S5"
+        ]
+      ],
+      "id": "VIGIL-INC-000260",
+      "p": "specific_consequence",
+      "v": "0.1.0"
+    },
+    {
+      "d": [
+        [
+          "property-asset-damage",
+          "S2"
+        ]
+      ],
+      "id": "VIGIL-INC-000262",
+      "p": "specific_consequence",
+      "v": "0.1.0"
     }
   ],
   "generated_notice": "Deterministically projected from canonical VIGIL Harm Impact assessments. Only assessment_status=assessed dimensions are included. Omitted dimensions are not findings of no harm.",
@@ -2030,7 +2090,7 @@
       "vigil/records/incidents/"
     ]
   },
-  "record_count": 247,
+  "record_count": 253,
   "registry_type": "vigil_harm_dimensions",
   "source": "vigil/records/incidents/",
   "version": 1
