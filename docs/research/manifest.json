@@ -70,9 +70,9 @@
     },
     {
       "id": "Report",
-      "title": "Parliamentary report",
+      "title": "Artificial Intelligence – the Australian way: In our interest. On our terms.",
       "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Artificial_Intelligence/ArtificialIntelligence/Report",
-      "description": "See paragraphs 2.56, 2.74, 2.76, 2.85, 4.103, 4.106, 6.160 and 7.162 for references to CAM and its submission. Citation does not imply endorsement.",
+      "description": "The Joint Select Committee on Artificial Intelligence cited CAM Initiative’s Submission 97 eight times across four chapters.",
       "references": "Prosperity",
       "paragraphs": [
         "2.56",
@@ -83,6 +83,76 @@
         "4.106",
         "6.160",
         "7.162"
+      ],
+      "source_credit": "Joint Select Committee on Artificial Intelligence, November 2026. © Commonwealth of Australia 2026.",
+      "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "unmodified_pdf": "https://www.cam-initiative.org/research/Artificial-Intelligence-the-Australian-Way.pdf",
+      "sha256": "233dc025862b4c8d78c941588d72245e87358990c7057d0f771f74332ce5bc8b",
+      "locations": [
+        {
+          "paragraph": "2.56",
+          "topic": "AI research expertise",
+          "printed_page": 23,
+          "pdf_page": 77,
+          "footnote": 64,
+          "url": "https://www.cam-initiative.org/research/Artificial-Intelligence-the-Australian-Way.pdf#page=77"
+        },
+        {
+          "paragraph": "2.74",
+          "topic": "Robotics and advanced manufacturing",
+          "printed_page": 26,
+          "pdf_page": 80,
+          "footnote": 81,
+          "url": "https://www.cam-initiative.org/research/Artificial-Intelligence-the-Australian-Way.pdf#page=80"
+        },
+        {
+          "paragraph": "2.76",
+          "topic": "Local supply chains and component manufacturing",
+          "printed_page": 26,
+          "pdf_page": 80,
+          "footnote": 83,
+          "url": "https://www.cam-initiative.org/research/Artificial-Intelligence-the-Australian-Way.pdf#page=80"
+        },
+        {
+          "paragraph": "2.85",
+          "topic": "Australian industry capability",
+          "printed_page": 28,
+          "pdf_page": 82,
+          "footnote": 94,
+          "url": "https://www.cam-initiative.org/research/Artificial-Intelligence-the-Australian-Way.pdf#page=82"
+        },
+        {
+          "paragraph": "4.103",
+          "topic": "Payments to creators",
+          "printed_page": 115,
+          "pdf_page": 169,
+          "footnote": 103,
+          "url": "https://www.cam-initiative.org/research/Artificial-Intelligence-the-Australian-Way.pdf#page=169"
+        },
+        {
+          "paragraph": "4.106",
+          "topic": "Copyright and AI claims registry",
+          "printed_page": 115,
+          "pdf_page": 169,
+          "footnote": 106,
+          "url": "https://www.cam-initiative.org/research/Artificial-Intelligence-the-Australian-Way.pdf#page=169"
+        },
+        {
+          "paragraph": "6.160",
+          "topic": "Sharing ownership and returns from automation",
+          "printed_page": 182,
+          "pdf_page": 236,
+          "footnote": 174,
+          "url": "https://www.cam-initiative.org/research/Artificial-Intelligence-the-Australian-Way.pdf#page=236"
+        },
+        {
+          "paragraph": "7.162",
+          "topic": "Turning productivity gains into shared prosperity",
+          "printed_page": 221,
+          "pdf_page": 275,
+          "footnote": 168,
+          "url": "https://www.cam-initiative.org/research/Artificial-Intelligence-the-Australian-Way.pdf#page=275"
+        }
       ]
     },
     {
