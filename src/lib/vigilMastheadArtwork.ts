@@ -1,7 +1,7 @@
 /* Pinned snapshots keep fascia URLs immutable and allow each appearance to
    preserve its approved artwork. Light mode uses the current white-background
    Registry images; dark mode retains the earlier parchment originals. */
-export const VIGIL_FASCIA_REGISTRY_REVISION = "f0cc570ad50dfc139923bcadf0f7730e0bcfd321";
+export const VIGIL_FASCIA_REGISTRY_REVISION = "77e84faece267932f749e58dbc54728283fabffc";
 export const VIGIL_FASCIA_DARK_REGISTRY_REVISION = "c84a2bf10274e043f644df22563f76af5d2c618a";
 
 const fasciaBase =

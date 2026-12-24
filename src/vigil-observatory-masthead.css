@@ -806,3 +806,32 @@ html[data-theme="dark"] .vigil-observatory-masthead.has-artwork .vigil-observato
     transition: none;
   }
 }
+
+/* The Registry plates reserve the left third for the illustration. Size that
+   field independently of the title height so full objects stay in frame. */
+@media (min-width: 821px) {
+  html:not([data-theme="dark"]) .vigil-observatory-masthead.has-artwork {
+    --plate-width: 0.72;
+    --plate-centre: 50%;
+    --plate-inset: 4%;
+  }
+
+  html:not([data-theme="dark"]) .vigil-observatory-masthead.has-artwork[data-visual="datasets"] {
+    --plate-width: 0.86;
+    --plate-centre: 56%;
+    --plate-inset: 2%;
+  }
+
+  html:not([data-theme="dark"]) .vigil-observatory-masthead.has-artwork[data-mode="record"] {
+    --plate-width: 0.60;
+    --plate-inset: 3%;
+  }
+
+  html:not([data-theme="dark"]) .vigil-observatory-masthead.has-artwork .vigil-observatory-masthead-artwork {
+    inset: 50% auto auto min(var(--plate-inset), 3.5rem);
+    width: calc(min(100%, 87rem) * var(--plate-width));
+    height: auto;
+    transform: translateY(calc(-1 * var(--plate-centre)));
+    mask-image: linear-gradient(to right, transparent, black 4%, black 31%, transparent 55%);
+  }
+}
